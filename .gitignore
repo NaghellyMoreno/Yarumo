@@ -1,0 +1,83 @@
+# ============================================================
+# SECRETOS — nunca al repositorio (sección 7.2 y 13.2)
+# ============================================================
+local.properties
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+keystore.properties
+*.pem
+*.p12
+*.key
+secrets/
+**/*service_role*
+**/*service-role*
+google-services.json
+
+# Supabase CLI: estado local y variables
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+supabase/.env.*
+!supabase/.env.example
+
+# ============================================================
+# DATOS REALES — nunca al repositorio (AGENTS.md regla 10)
+# ============================================================
+datos-reales/
+**/datos-reales/
+
+# ============================================================
+# Android / Gradle / Kotlin
+# ============================================================
+.gradle/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+.kotlin/
+/android/app/release/
+/android/app/debug/
+
+# IntelliJ / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# ============================================================
+# Python / uv
+# ============================================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+
+# ============================================================
+# macOS
+# ============================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editores
+.vscode/
+*.swp
