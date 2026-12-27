@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Yarumo</string>
+
+    <!-- Barra de navegación inferior y menú -->
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_especialidades">Especialidades</string>
+    <string name="nav_pendientes">Pendientes</string>
+    <string name="nav_archivos">Archivos</string>
+    <string name="menu_abrir">Abrir menú</string>
+
+    <!-- Pantallas -->
+    <string name="bloqueo_titulo">Bloqueo</string>
+    <string name="bloqueo_texto">Aquí vas a desbloquear la app con tu PIN o tu huella.</string>
+    <string name="selector_paciente_titulo">Selector de paciente</string>
+    <string name="selector_paciente_texto">Aquí vas a elegir el paciente que quieres consultar.</string>
+    <string name="inicio_paciente_titulo">Inicio del paciente</string>
+    <string name="inicio_paciente_texto">Aquí vas a ver el resumen general, las alertas y los próximos pendientes.</string>
+    <string name="especialidades_titulo">Especialidades</string>
+    <string name="especialidades_texto">Aquí vas a ver la información organizada por especialidad.</string>
+    <string name="pendientes_titulo">Pendientes</string>
+    <string name="pendientes_texto">Aquí vas a ver las citas, los exámenes y las tareas por hacer.</string>
+    <string name="archivos_titulo">Imágenes y archivos</string>
+    <string name="archivos_texto">Aquí vas a encontrar las fotos, los PDF y los demás archivos.</string>
+    <string name="antecedentes_titulo">Antecedentes familiares</string>
+    <string name="antecedentes_texto">Aquí vas a ver los antecedentes por pariente y por especialidad.</string>
+    <string name="arbol_titulo">Árbol genealógico</string>
+    <string name="arbol_texto">Aquí vas a ver el árbol de la familia.</string>
+    <string name="familia_titulo">Familia y accesos</string>
+    <string name="familia_texto">Aquí vas a administrar quién puede ver la información de cada paciente.</string>
+    <string name="ajustes_titulo">Ajustes</string>
+    <string name="ajustes_texto">Aquí vas a configurar la sincronización, el bloqueo y el espacio en el celular.</string>
+</resources>
