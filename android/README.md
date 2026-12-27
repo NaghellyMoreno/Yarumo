@@ -8,7 +8,7 @@ Por ahora (T-10) tiene el tema, la navegación y pantallas vacías.
 ```
 android/
 ├── app/           # Presentación: tema, navegación y pantallas en feature/<funcionalidad>
-├── core-domain/   # Kotlin puro: entidades, casos de uso, interfaces (desde T-11)
+├── core-domain/   # Kotlin puro: entidades, reglas de acceso, casos de uso e interfaces de repositorio
 └── core-data/     # Room + SQLCipher (T-12), Supabase y sincronización (etapa 2)
 ```
 

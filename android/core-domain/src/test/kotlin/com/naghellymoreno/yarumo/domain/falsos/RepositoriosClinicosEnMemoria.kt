@@ -1,0 +1,90 @@
+package com.naghellymoreno.yarumo.domain.falsos
+
+import com.naghellymoreno.yarumo.domain.modelo.Antecedente
+import com.naghellymoreno.yarumo.domain.modelo.Documento
+import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
+import com.naghellymoreno.yarumo.domain.modelo.ESPECIALIDADES_INICIALES
+import com.naghellymoreno.yarumo.domain.modelo.Especialidad
+import com.naghellymoreno.yarumo.domain.modelo.EspecialidadId
+import com.naghellymoreno.yarumo.domain.modelo.GrupoId
+import com.naghellymoreno.yarumo.domain.modelo.MetadatosDocumento
+import com.naghellymoreno.yarumo.domain.modelo.Pendiente
+import com.naghellymoreno.yarumo.domain.modelo.PendienteId
+import com.naghellymoreno.yarumo.domain.modelo.PersonaId
+import com.naghellymoreno.yarumo.domain.modelo.TIPOS_DOCUMENTO_INICIALES
+import com.naghellymoreno.yarumo.domain.modelo.TipoDocumento
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAntecedentes
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioDocumentos
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPendientes
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPersonas
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
+
+class RepositorioEspecialidadesEnMemoria : RepositorioEspecialidades {
+    private val especialidades = MutableStateFlow(ESPECIALIDADES_INICIALES.associateBy { it.id })
+
+    override fun observarTodas(): Flow<List<Especialidad>> =
+        especialidades.map { mapa -> mapa.values.sortedBy { it.orden } }
+
+    override fun observar(id: EspecialidadId): Flow<Especialidad?> = especialidades.map { it[id] }
+
+    override suspend fun guardar(especialidad: Especialidad) =
+        especialidades.update { it + (especialidad.id to especialidad) }
+}
+
+class RepositorioDocumentosEnMemoria : RepositorioDocumentos {
+    private val documentos = MutableStateFlow<Map<DocumentoId, Documento>>(emptyMap())
+    val todos get() = documentos.value.values.toList()
+
+    override fun observarTipos(): Flow<List<TipoDocumento>> = flowOf(TIPOS_DOCUMENTO_INICIALES)
+
+    override fun observar(id: DocumentoId): Flow<Documento?> = documentos.map { it[id] }
+
+    override fun observarDelPaciente(pacienteId: PersonaId): Flow<List<Documento>> =
+        documentos.map { mapa -> mapa.values.filter { it.pacienteId == pacienteId } }
+
+    override suspend fun agregar(documento: Documento) =
+        documentos.update { it + (documento.id to documento) }
+
+    override suspend fun actualizarMetadatos(id: DocumentoId, metadatos: MetadatosDocumento) =
+        documentos.update { it + (id to it.getValue(id).copy(metadatos = metadatos)) }
+}
+
+class RepositorioPendientesEnMemoria : RepositorioPendientes {
+    private val pendientes = MutableStateFlow<Map<PendienteId, Pendiente>>(emptyMap())
+    val todos get() = pendientes.value.values.toList()
+
+    override fun observar(id: PendienteId): Flow<Pendiente?> = pendientes.map { it[id] }
+
+    override fun observarDelPaciente(pacienteId: PersonaId): Flow<List<Pendiente>> =
+        pendientes.map { mapa -> mapa.values.filter { it.pacienteId == pacienteId } }
+
+    override suspend fun guardar(pendiente: Pendiente) =
+        pendientes.update { it + (pendiente.id to pendiente) }
+}
+
+class RepositorioAntecedentesEnMemoria(
+    private val personas: RepositorioPersonas,
+) : RepositorioAntecedentes {
+    private val antecedentes = MutableStateFlow<List<Antecedente>>(emptyList())
+    val todos get() = antecedentes.value
+
+    override fun observarDePersona(personaId: PersonaId): Flow<List<Antecedente>> =
+        antecedentes.map { lista -> lista.filter { it.personaId == personaId } }
+
+    override fun observarDelGrupoPorEspecialidad(
+        grupoId: GrupoId,
+        especialidadId: EspecialidadId,
+    ): Flow<List<Antecedente>> =
+        combine(antecedentes, personas.observarDelGrupo(grupoId)) { lista, delGrupo ->
+            val ids = delGrupo.map { it.id }.toSet()
+            lista.filter { it.personaId in ids && it.especialidadId == especialidadId }
+        }
+
+    override suspend fun guardar(antecedente: Antecedente) = antecedentes.update { it + antecedente }
+}

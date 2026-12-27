@@ -33,8 +33,31 @@ sealed interface ErrorDominio {
     data object FinAntesDeInicio : ErrorDominio
 
     data object ParejaVigenteRepetida : ErrorDominio
+
+    // Documentos y pendientes
+    data object NoEsPaciente : ErrorDominio
+
+    data object FormatoNoPermitido : ErrorDominio
+
+    data object ArchivoVacio : ErrorDominio
+
+    data class ArchivoMuyGrande(val maximoBytes: Long) : ErrorDominio
+
+    data object DocumentoDeOtroPaciente : ErrorDominio
+
+    // Antecedentes
+    data object EdadDiagnosticoNegativa : ErrorDominio
+
+    data object EdadDiagnosticoMayorQueEdad : ErrorDominio
 }
 
-enum class Entidad { GRUPO, PERSONA }
+enum class Entidad { GRUPO, PERSONA, ESPECIALIDAD, TIPO_DOCUMENTO, DOCUMENTO, PENDIENTE }
 
-enum class Campo { NOMBRES, FECHA_NACIMIENTO, FECHA_FALLECIMIENTO }
+enum class Campo {
+    NOMBRES,
+    FECHA_NACIMIENTO,
+    FECHA_FALLECIMIENTO,
+    TITULO,
+    FECHA_DOCUMENTO,
+    CONDICION,
+}
