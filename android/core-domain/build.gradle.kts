@@ -19,8 +19,12 @@ kotlin {
 }
 
 dependencies {
+    // Única dependencia permitida: Flow forma parte de las interfaces de repositorio.
+    api(libs.kotlinx.coroutines.core)
+
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
+    testImplementation(libs.kotlinx.coroutines.test)
     testRuntimeOnly(libs.junit.platform.launcher)
 }
 
