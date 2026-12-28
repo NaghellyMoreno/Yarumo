@@ -22,9 +22,8 @@ interface PendienteDao : EscrituraDao<PendienteEntidad> {
     )
     fun observarDelPaciente(pacienteId: UUID): Flow<List<PendienteEntidad>>
 
-    /** Incluye las eliminadas. Solo para escribir: las pantallas usan las lecturas con Flow. */
     @Query("SELECT * FROM pendientes WHERE id = :id")
-    suspend fun obtenerConEliminadas(id: UUID): PendienteEntidad?
+    override suspend fun obtenerConEliminadas(id: UUID): PendienteEntidad?
 
     /** Borrado lógico. Devuelve 0 si la fila no existe o ya estaba eliminada. */
     @Query(

@@ -17,7 +17,7 @@ import java.util.UUID
     ],
 )
 data class PersonaEntidad(
-    @PrimaryKey val id: UUID,
+    @PrimaryKey override val id: UUID,
     @ColumnInfo(name = "grupo_id") val grupoId: UUID,
     val nombres: String,
     val apellidos: String,
@@ -27,5 +27,5 @@ data class PersonaEntidad(
     @ColumnInfo(name = "fecha_fallecimiento") val fechaFallecimiento: LocalDate?,
     @ColumnInfo(name = "es_paciente") val esPaciente: Boolean,
     val notas: String?,
-    @Embedded val sync: ColumnasSync,
-)
+    @Embedded override val sync: ColumnasSync,
+) : FilaSincronizable

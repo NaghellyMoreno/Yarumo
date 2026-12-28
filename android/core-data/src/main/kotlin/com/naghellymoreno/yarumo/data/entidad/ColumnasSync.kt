@@ -2,6 +2,7 @@ package com.naghellymoreno.yarumo.data.entidad
 
 import androidx.room.ColumnInfo
 import java.time.Instant
+import java.util.UUID
 
 /** Columnas de sincronización que lleva toda tabla sincronizable (sección 7). */
 data class ColumnasSync(
@@ -13,3 +14,9 @@ data class ColumnasSync(
     /** Lo asigna el servidor. Es nulo hasta que la fila baja por primera vez. */
     @ColumnInfo(name = "seq_servidor") val seqServidor: Long? = null,
 )
+
+/** Lo que tienen en común las filas de toda tabla sincronizable. */
+interface FilaSincronizable {
+    val id: UUID
+    val sync: ColumnasSync
+}

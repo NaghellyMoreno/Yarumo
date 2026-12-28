@@ -21,9 +21,8 @@ interface PersonaDao : EscrituraDao<PersonaEntidad> {
     )
     fun observarDelGrupo(grupoId: UUID): Flow<List<PersonaEntidad>>
 
-    /** Incluye las eliminadas. Solo para escribir: las pantallas usan las lecturas con Flow. */
     @Query("SELECT * FROM personas WHERE id = :id")
-    suspend fun obtenerConEliminadas(id: UUID): PersonaEntidad?
+    override suspend fun obtenerConEliminadas(id: UUID): PersonaEntidad?
 
     /** Borrado lógico. Devuelve 0 si la fila no existe o ya estaba eliminada. */
     @Query(

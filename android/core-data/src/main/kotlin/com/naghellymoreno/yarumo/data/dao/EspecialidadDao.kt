@@ -15,9 +15,8 @@ interface EspecialidadDao : EscrituraDao<EspecialidadEntidad> {
     @Query("SELECT * FROM especialidades WHERE id = :id AND eliminado_en IS NULL")
     fun observar(id: UUID): Flow<EspecialidadEntidad?>
 
-    /** Incluye las eliminadas. Solo para escribir: las pantallas usan las lecturas con Flow. */
     @Query("SELECT * FROM especialidades WHERE id = :id")
-    suspend fun obtenerConEliminadas(id: UUID): EspecialidadEntidad?
+    override suspend fun obtenerConEliminadas(id: UUID): EspecialidadEntidad?
 
     /** Borrado lógico. Devuelve 0 si la fila no existe o ya estaba eliminada. */
     @Query(

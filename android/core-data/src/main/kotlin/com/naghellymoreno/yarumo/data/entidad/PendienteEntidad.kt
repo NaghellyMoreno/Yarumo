@@ -20,7 +20,7 @@ import java.util.UUID
     ],
 )
 data class PendienteEntidad(
-    @PrimaryKey val id: UUID,
+    @PrimaryKey override val id: UUID,
     @ColumnInfo(name = "paciente_id") val pacienteId: UUID,
     @ColumnInfo(name = "especialidad_id") val especialidadId: UUID,
     val tipo: TipoPendiente,
@@ -32,5 +32,5 @@ data class PendienteEntidad(
     /** Extracción de IA que lo propuso (etapa 4). El dominio aún no la usa. */
     @ColumnInfo(name = "extraccion_id") val extraccionId: UUID?,
     @ColumnInfo(name = "documento_origen_id") val documentoOrigenId: UUID?,
-    @Embedded val sync: ColumnasSync,
-)
+    @Embedded override val sync: ColumnasSync,
+) : FilaSincronizable

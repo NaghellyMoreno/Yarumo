@@ -18,10 +18,10 @@ import java.util.UUID
     ],
 )
 data class AccesoEntidad(
-    @PrimaryKey val id: UUID,
+    @PrimaryKey override val id: UUID,
     @ColumnInfo(name = "paciente_id") val pacienteId: UUID,
     @ColumnInfo(name = "usuario_id") val usuarioId: UUID,
     val rol: Rol,
     val estado: EstadoAcceso,
-    @Embedded val sync: ColumnasSync,
-)
+    @Embedded override val sync: ColumnasSync,
+) : FilaSincronizable

@@ -47,9 +47,8 @@ interface DocumentoDao : EscrituraDao<DocumentoEntidad> {
         ahora: Instant,
     ): Int
 
-    /** Incluye las eliminadas. Solo para escribir: las pantallas usan las lecturas con Flow. */
     @Query("SELECT * FROM documentos WHERE id = :id")
-    suspend fun obtenerConEliminadas(id: UUID): DocumentoEntidad?
+    override suspend fun obtenerConEliminadas(id: UUID): DocumentoEntidad?
 
     /** Borrado lógico. Devuelve 0 si la fila no existe o ya estaba eliminada. */
     @Query(

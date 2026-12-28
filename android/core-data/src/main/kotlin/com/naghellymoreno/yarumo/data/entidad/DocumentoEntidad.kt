@@ -19,7 +19,7 @@ import java.util.UUID
     ],
 )
 data class DocumentoEntidad(
-    @PrimaryKey val id: UUID,
+    @PrimaryKey override val id: UUID,
     @ColumnInfo(name = "paciente_id") val pacienteId: UUID,
     @ColumnInfo(name = "especialidad_id") val especialidadId: UUID,
     @ColumnInfo(name = "tipo_id") val tipoId: UUID,
@@ -34,5 +34,5 @@ data class DocumentoEntidad(
     val privado: Boolean,
     @ColumnInfo(name = "estado_proceso") val estadoProceso: EstadoProceso,
     @ColumnInfo(name = "creado_por") val creadoPor: UUID,
-    @Embedded val sync: ColumnasSync,
-)
+    @Embedded override val sync: ColumnasSync,
+) : FilaSincronizable

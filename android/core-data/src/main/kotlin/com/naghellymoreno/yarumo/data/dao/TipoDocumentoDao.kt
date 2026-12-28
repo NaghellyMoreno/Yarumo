@@ -13,9 +13,8 @@ interface TipoDocumentoDao : EscrituraDao<TipoDocumentoEntidad> {
     @Query("SELECT * FROM tipos_documento WHERE eliminado_en IS NULL ORDER BY id")
     fun observarTodos(): Flow<List<TipoDocumentoEntidad>>
 
-    /** Incluye las eliminadas. Solo para escribir: las pantallas usan las lecturas con Flow. */
     @Query("SELECT * FROM tipos_documento WHERE id = :id")
-    suspend fun obtenerConEliminadas(id: UUID): TipoDocumentoEntidad?
+    override suspend fun obtenerConEliminadas(id: UUID): TipoDocumentoEntidad?
 
     /** Borrado lógico. Devuelve 0 si la fila no existe o ya estaba eliminada. */
     @Query(

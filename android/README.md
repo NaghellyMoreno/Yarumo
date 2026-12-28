@@ -1,7 +1,8 @@
 # android/
 
 App Android de Yarumo, en Kotlin con Jetpack Compose y Material 3.
-Por ahora (T-10) tiene el tema, la navegación y pantallas vacías.
+Por ahora tiene la navegación con pantallas vacías (T-10), el dominio (T-11) y la base local
+cifrada (T-12), que las pantallas usarán desde T-13.
 
 ## Estructura
 
@@ -9,7 +10,7 @@ Por ahora (T-10) tiene el tema, la navegación y pantallas vacías.
 android/
 ├── app/           # Presentación: tema, navegación y pantallas en feature/<funcionalidad>
 ├── core-domain/   # Kotlin puro: entidades, reglas de acceso, casos de uso e interfaces de repositorio
-└── core-data/     # Room + SQLCipher (T-12), Supabase y sincronización (etapa 2)
+└── core-data/     # Room + SQLCipher; Supabase y sincronización en la etapa 2
 ```
 
 Regla de dependencias (sección 5.2): `presentación → dominio ← datos`.
@@ -35,10 +36,18 @@ sdk.dir=/Users/<tu_usuario>/Library/Android/sdk
 Desde la carpeta `android/`:
 
 ```bash
-./gradlew :core-domain:test :app:testDebugUnitTest assembleDebug
+./gradlew :core-domain:test :core-data:testDebugUnitTest :app:testDebugUnitTest assembleDebug
 ```
 
-El APK queda en `app/build/outputs/apk/debug/app-debug.apk`.
+Hay un APK por arquitectura en `app/build/outputs/apk/debug/`: `arm64-v8a` para la mayoría de
+celulares y `armeabi-v7a` para los de 32 bits. No hay APK para emuladores x86.
+
+Las pruebas de la base se ejecutan en un celular conectado y desbloqueado. En Xiaomi, Redmi y POCO
+hay que aceptar la instalación en la pantalla:
+
+```bash
+./gradlew :core-data:connectedDebugAndroidTest
+```
 
 Para generar el APK release, reducido con R8:
 
@@ -46,8 +55,8 @@ Para generar el APK release, reducido con R8:
 ./gradlew :app:assembleRelease
 ```
 
-Queda en `app/build/outputs/apk/release/app-release-unsigned.apk`. Está **sin firmar**,
-así que no se puede instalar todavía.
+Quedan en `app/build/outputs/apk/release/`, uno por arquitectura. Están **sin firmar**,
+así que no se pueden instalar todavía.
 
 ## Instalar en el celular
 
@@ -75,7 +84,17 @@ Todas están en `gradle/libs.versions.toml`. Conviene subirlas juntas y con cuid
 - **Kotlin 2.4.21**, no 2.5.0: Hilt 2.61 y KSP 2.3.16 no declaran soporte para 2.5.
 - **AGP 9.3.3 y Gradle 9.7.0**: siguen el rango documentado para Kotlin 2.4.21
   (AGP hasta 9.3.1, de la que 9.3.3 es un parche, y Gradle hasta 9.7.0).
+- **Room 2.8.5**, no 3.0: Room 3 ya no usa `SupportSQLite`, la integración clásica de SQLCipher.
 - **Compose BOM 2026.09.00**: los siguientes exigen compilar con el SDK 37.1.
+
+## Base local
+
+- El esquema de cada versión se guarda en `core-data/schemas/` y va al repositorio. Todo cambio de
+  esquema sube la versión de `YarumoDatabase` y agrega una migración con su prueba.
+- La base está cifrada con SQLCipher. Su clave se genera en el celular y se guarda cifrada con una
+  llave del Android Keystore. Si la clave se pierde, la app falla y no borra la base.
+- Los repositorios escriben con `EscrituraConOutbox`, que guarda la fila y su registro en `outbox`
+  en la misma transacción.
 
 ## Reglas clave
 

@@ -12,9 +12,8 @@ interface GrupoFamiliarDao : EscrituraDao<GrupoFamiliarEntidad> {
     @Query("SELECT * FROM grupos_familiares WHERE id = :id AND eliminado_en IS NULL")
     fun observar(id: UUID): Flow<GrupoFamiliarEntidad?>
 
-    /** Incluye las eliminadas. Solo para escribir: las pantallas usan las lecturas con Flow. */
     @Query("SELECT * FROM grupos_familiares WHERE id = :id")
-    suspend fun obtenerConEliminadas(id: UUID): GrupoFamiliarEntidad?
+    override suspend fun obtenerConEliminadas(id: UUID): GrupoFamiliarEntidad?
 
     /** Borrado lógico. Devuelve 0 si la fila no existe o ya estaba eliminada. */
     @Query(

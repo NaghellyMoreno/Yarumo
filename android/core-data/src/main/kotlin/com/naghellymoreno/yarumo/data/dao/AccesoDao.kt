@@ -16,9 +16,8 @@ interface AccesoDao : EscrituraDao<AccesoEntidad> {
     @Query("SELECT * FROM accesos WHERE usuario_id = :usuarioId AND eliminado_en IS NULL ORDER BY id")
     fun observarDelUsuario(usuarioId: UUID): Flow<List<AccesoEntidad>>
 
-    /** Incluye las eliminadas. Solo para escribir: las pantallas usan las lecturas con Flow. */
     @Query("SELECT * FROM accesos WHERE id = :id")
-    suspend fun obtenerConEliminadas(id: UUID): AccesoEntidad?
+    override suspend fun obtenerConEliminadas(id: UUID): AccesoEntidad?
 
     /** Borrado lógico. Devuelve 0 si la fila no existe o ya estaba eliminada. */
     @Query(

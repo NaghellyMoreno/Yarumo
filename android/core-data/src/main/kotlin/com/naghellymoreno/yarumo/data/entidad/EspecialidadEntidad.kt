@@ -13,9 +13,9 @@ import java.util.UUID
     ],
 )
 data class EspecialidadEntidad(
-    @PrimaryKey val id: UUID,
+    @PrimaryKey override val id: UUID,
     val nombre: String,
     val orden: Int,
     val activa: Boolean,
-    @Embedded val sync: ColumnasSync,
-)
+    @Embedded override val sync: ColumnasSync,
+) : FilaSincronizable

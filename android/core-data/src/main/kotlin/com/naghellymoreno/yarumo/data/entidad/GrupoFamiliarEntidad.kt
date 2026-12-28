@@ -13,7 +13,7 @@ import java.util.UUID
     ],
 )
 data class GrupoFamiliarEntidad(
-    @PrimaryKey val id: UUID,
+    @PrimaryKey override val id: UUID,
     val nombre: String,
-    @Embedded val sync: ColumnasSync,
-)
+    @Embedded override val sync: ColumnasSync,
+) : FilaSincronizable

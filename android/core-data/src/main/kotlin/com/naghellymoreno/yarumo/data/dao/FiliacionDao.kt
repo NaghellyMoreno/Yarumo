@@ -21,9 +21,8 @@ interface FiliacionDao : EscrituraDao<FiliacionEntidad> {
     )
     fun observarDelGrupo(grupoId: UUID): Flow<List<FiliacionEntidad>>
 
-    /** Incluye las eliminadas. Solo para escribir: las pantallas usan las lecturas con Flow. */
     @Query("SELECT * FROM filiaciones WHERE id = :id")
-    suspend fun obtenerConEliminadas(id: UUID): FiliacionEntidad?
+    override suspend fun obtenerConEliminadas(id: UUID): FiliacionEntidad?
 
     /** Borrado lógico. Devuelve 0 si la fila no existe o ya estaba eliminada. */
     @Query(

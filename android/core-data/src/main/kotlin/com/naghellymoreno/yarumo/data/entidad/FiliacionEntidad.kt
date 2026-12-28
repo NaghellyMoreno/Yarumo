@@ -17,9 +17,9 @@ import java.util.UUID
     ],
 )
 data class FiliacionEntidad(
-    @PrimaryKey val id: UUID,
+    @PrimaryKey override val id: UUID,
     @ColumnInfo(name = "hijo_id") val hijoId: UUID,
     @ColumnInfo(name = "progenitor_id") val progenitorId: UUID,
     val tipo: TipoFiliacion,
-    @Embedded val sync: ColumnasSync,
-)
+    @Embedded override val sync: ColumnasSync,
+) : FilaSincronizable

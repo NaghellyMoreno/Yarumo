@@ -17,10 +17,10 @@ import java.util.UUID
     ],
 )
 data class ParejaEntidad(
-    @PrimaryKey val id: UUID,
+    @PrimaryKey override val id: UUID,
     @ColumnInfo(name = "persona_a_id") val personaAId: UUID,
     @ColumnInfo(name = "persona_b_id") val personaBId: UUID,
     val desde: LocalDate?,
     val hasta: LocalDate?,
-    @Embedded val sync: ColumnasSync,
-)
+    @Embedded override val sync: ColumnasSync,
+) : FilaSincronizable

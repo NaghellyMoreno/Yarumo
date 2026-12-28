@@ -21,9 +21,8 @@ interface ParejaDao : EscrituraDao<ParejaEntidad> {
     )
     fun observarDelGrupo(grupoId: UUID): Flow<List<ParejaEntidad>>
 
-    /** Incluye las eliminadas. Solo para escribir: las pantallas usan las lecturas con Flow. */
     @Query("SELECT * FROM parejas WHERE id = :id")
-    suspend fun obtenerConEliminadas(id: UUID): ParejaEntidad?
+    override suspend fun obtenerConEliminadas(id: UUID): ParejaEntidad?
 
     /** Borrado lógico. Devuelve 0 si la fila no existe o ya estaba eliminada. */
     @Query(

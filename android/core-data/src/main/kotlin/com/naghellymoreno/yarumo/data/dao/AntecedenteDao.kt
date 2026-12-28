@@ -33,9 +33,8 @@ interface AntecedenteDao : EscrituraDao<AntecedenteEntidad> {
         especialidadId: UUID,
     ): Flow<List<AntecedenteEntidad>>
 
-    /** Incluye las eliminadas. Solo para escribir: las pantallas usan las lecturas con Flow. */
     @Query("SELECT * FROM antecedentes WHERE id = :id")
-    suspend fun obtenerConEliminadas(id: UUID): AntecedenteEntidad?
+    override suspend fun obtenerConEliminadas(id: UUID): AntecedenteEntidad?
 
     /** Borrado lógico. Devuelve 0 si la fila no existe o ya estaba eliminada. */
     @Query(

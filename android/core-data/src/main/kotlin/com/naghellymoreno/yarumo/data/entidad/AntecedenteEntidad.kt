@@ -17,7 +17,7 @@ import java.util.UUID
     ],
 )
 data class AntecedenteEntidad(
-    @PrimaryKey val id: UUID,
+    @PrimaryKey override val id: UUID,
     @ColumnInfo(name = "persona_id") val personaId: UUID,
     val condicion: String,
     val cie10: String?,
@@ -28,5 +28,5 @@ data class AntecedenteEntidad(
     @ColumnInfo(name = "documento_id") val documentoId: UUID?,
     val privado: Boolean,
     val notas: String?,
-    @Embedded val sync: ColumnasSync,
-)
+    @Embedded override val sync: ColumnasSync,
+) : FilaSincronizable

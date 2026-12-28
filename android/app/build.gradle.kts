@@ -34,6 +34,17 @@ android {
         }
     }
 
+    // Un APK por arquitectura (RNF-03): SQLCipher trae una librería nativa para cada una.
+    // armeabi-v7a es para los celulares de 32 bits. Gradle lo aplica también a debug.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("armeabi-v7a", "arm64-v8a")
+            isUniversalApk = false
+        }
+    }
+
     buildFeatures {
         compose = true
     }

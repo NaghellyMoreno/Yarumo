@@ -14,8 +14,8 @@ import java.util.UUID
     ],
 )
 data class TipoDocumentoEntidad(
-    @PrimaryKey val id: UUID,
+    @PrimaryKey override val id: UUID,
     val nombre: String,
     @ColumnInfo(name = "es_imagen_diagnostica") val esImagenDiagnostica: Boolean,
-    @Embedded val sync: ColumnasSync,
-)
+    @Embedded override val sync: ColumnasSync,
+) : FilaSincronizable
