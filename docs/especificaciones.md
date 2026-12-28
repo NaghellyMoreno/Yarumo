@@ -328,7 +328,8 @@ extracciones      (id, paciente_id, origen_tipo [documento|grabacion],
 procedimientos    (id, paciente_id, especialidad_id, nombre, fecha,
                    lugar, resultado, extraccion_id, documento_id)
 pendientes        (id, paciente_id, especialidad_id, tipo, titulo,
-                   fecha_hora, lugar, notas, estado, extraccion_id)
+                   fecha_hora, lugar, notas, estado, extraccion_id,
+                   documento_origen_id → documentos)
 antecedentes      (id, persona_id, condicion, cie10, edad_diagnostico,
                    especialidad_id, causa_muerte bool,
                    fuente [documento|relato_familiar], documento_id,
