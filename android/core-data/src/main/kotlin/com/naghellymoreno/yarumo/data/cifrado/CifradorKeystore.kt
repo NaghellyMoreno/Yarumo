@@ -8,16 +8,23 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
+/** Cifra datos pequeños. Permite probar en la JVM lo que depende del Keystore. */
+internal interface Cifrador {
+    fun cifrar(datos: ByteArray): ByteArray
+
+    fun descifrar(cifrado: ByteArray): ByteArray
+}
+
 /**
  * Cifra datos pequeños con una llave AES-GCM que nunca sale del Android Keystore.
  *
  * La llave no exige huella ni PIN: la sincronización debe abrir la base en segundo plano.
  * El bloqueo de la app es otra protección (RF-13, T-13).
  */
-internal class CifradorKeystore(private val alias: String) {
+internal class CifradorKeystore(private val alias: String) : Cifrador {
 
     /** Devuelve el vector de inicialización seguido del texto cifrado. */
-    fun cifrar(datos: ByteArray): ByteArray {
+    override fun cifrar(datos: ByteArray): ByteArray {
         val cifrador = Cipher.getInstance(TRANSFORMACION)
         cifrador.init(Cipher.ENCRYPT_MODE, llaveExistente() ?: crearLlave())
         check(cifrador.iv.size == BYTES_IV)
@@ -25,7 +32,7 @@ internal class CifradorKeystore(private val alias: String) {
     }
 
     /** Falla si la llave ya no existe o si los datos fueron alterados. Nunca crea una llave. */
-    fun descifrar(cifrado: ByteArray): ByteArray {
+    override fun descifrar(cifrado: ByteArray): ByteArray {
         val llave = checkNotNull(llaveExistente()) { "La llave no está en el Keystore" }
         val cifrador = Cipher.getInstance(TRANSFORMACION)
         cifrador.init(Cipher.DECRYPT_MODE, llave, GCMParameterSpec(BITS_ETIQUETA, cifrado, 0, BYTES_IV))

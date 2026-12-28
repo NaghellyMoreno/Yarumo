@@ -43,6 +43,8 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
     implementation(libs.sqlcipher.android)
+    // Configuración del bloqueo (T-13).
+    implementation(libs.androidx.datastore.preferences)
     // Para la carga de la outbox. supabase-kt también la usará en la etapa 2.
     implementation(libs.kotlinx.serialization.json)
 
@@ -51,6 +53,7 @@ dependencies {
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
+    testImplementation(libs.kotlinx.coroutines.test)
     testRuntimeOnly(libs.junit.platform.launcher)
 
     // El ejecutor de pruebas de Android usa JUnit 4. Nada de esto llega al APK.

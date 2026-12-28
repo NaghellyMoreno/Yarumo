@@ -16,7 +16,7 @@ enum class DestinoPrincipal(
     ARCHIVOS(Ruta.Archivos, R.string.nav_archivos, R.drawable.ic_archivos),
 }
 
-/** Destinos del menú superior. El bloqueo sale de aquí en T-13, cuando proteja la app. */
+/** Destinos del menú superior. */
 enum class DestinoMenu(
     val ruta: Ruta,
     @StringRes val etiqueta: Int,
@@ -26,5 +26,4 @@ enum class DestinoMenu(
     ARBOL(Ruta.Arbol, R.string.arbol_titulo),
     FAMILIA(Ruta.Familia, R.string.familia_titulo),
     AJUSTES(Ruta.Ajustes, R.string.ajustes_titulo),
-    BLOQUEO(Ruta.Bloqueo, R.string.bloqueo_titulo),
 }

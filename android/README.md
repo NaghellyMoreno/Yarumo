@@ -1,8 +1,8 @@
 # android/
 
 App Android de Yarumo, en Kotlin con Jetpack Compose y Material 3.
-Por ahora tiene la navegación con pantallas vacías (T-10), el dominio (T-11) y la base local
-cifrada (T-12), que las pantallas usarán desde T-13.
+Por ahora tiene la navegación con pantallas vacías (T-10), el dominio (T-11), la base local
+cifrada (T-12) y el bloqueo con PIN y huella (T-13). Las pantallas usarán la base desde T-14.
 
 ## Estructura
 
@@ -95,6 +95,25 @@ Todas están en `gradle/libs.versions.toml`. Conviene subirlas juntas y con cuid
   llave del Android Keystore. Si la clave se pierde, la app falla y no borra la base.
 - Los repositorios escriben con `EscrituraConOutbox`, que guarda la fila y su registro en `outbox`
   en la misma transacción.
+
+## Bloqueo de la app
+
+- `CapaBloqueo` cubre toda la app desde su propia ventana; el bloqueo no es una ruta de navegación.
+  `ControlBloqueo` decide cuándo aparece, según el ciclo de vida de la app.
+- Del PIN solo se guarda su hash (PBKDF2-HMAC-SHA256 con sal), cifrado con el Android Keystore.
+  Las iteraciones se calibran en cada celular para tardar unos 300 ms. En depuración el mismo
+  cálculo es varias veces más lento que en release.
+- La espera por errores usa el tiempo desde el arranque: cambiar la hora no la acorta y reiniciar el
+  celular la empieza de nuevo.
+- Si el archivo de seguridad se daña, la app sigue bloqueada. No hay forma de saltarse el PIN; la
+  recuperación con la cuenta llega en T-32.
+- Las capturas salen en negro, también las de `adb`, salvo que se permitan en Ajustes.
+
+Para medir cuánto tarda el PIN en el celular conectado, sin las demás pruebas:
+
+```bash
+./gradlew :core-data:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.naghellymoreno.yarumo.data.seguridad.TiempoVerificacionPinTest
+```
 
 ## Reglas clave
 
