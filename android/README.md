@@ -115,6 +115,13 @@ Para medir cuánto tarda el PIN en el celular conectado, sin las demás pruebas:
 ./gradlew :core-data:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.naghellymoreno.yarumo.data.seguridad.TiempoVerificacionPinTest
 ```
 
+## Identidad visual
+
+- La paleta está en `ui/theme/Color.kt`, para los temas claro y oscuro. `ContrasteTest` falla si un
+  texto baja del contraste AA.
+- El logo es vectorial: `logo_yarumo.xml` en `drawable/` y en `drawable-night/`. El ícono de la app lo
+  reutiliza, y `logo_yarumo_monocromo.xml` sirve para los íconos temáticos.
+
 ## Reglas clave
 
 - `core-domain` no importa Android, Room, Supabase ni librerías de IA.

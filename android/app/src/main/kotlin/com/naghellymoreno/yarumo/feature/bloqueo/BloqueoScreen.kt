@@ -50,6 +50,7 @@ internal fun BloqueoScreen(viewModel: BloqueoViewModel = hiltViewModel()) {
         onDigito = viewModel::agregarDigito,
         onBorrar = viewModel::borrarDigito,
         onConfirmar = viewModel::confirmar,
+        conLogo = true,
     ) {
         if (estado.puedeUsarHuella) {
             OutlinedButton(
