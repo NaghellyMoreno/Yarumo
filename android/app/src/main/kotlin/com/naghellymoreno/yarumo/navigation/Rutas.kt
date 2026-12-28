@@ -2,12 +2,9 @@ package com.naghellymoreno.yarumo.navigation
 
 import kotlinx.serialization.Serializable
 
-/** Rutas tipadas de la app: una por pantalla. */
+/** Rutas tipadas de la app: una por pantalla. El bloqueo no es una ruta: cubre a las demás. */
 @Serializable
 sealed interface Ruta {
-    @Serializable
-    data object Bloqueo : Ruta
-
     @Serializable
     data object SelectorPaciente : Ruta
 

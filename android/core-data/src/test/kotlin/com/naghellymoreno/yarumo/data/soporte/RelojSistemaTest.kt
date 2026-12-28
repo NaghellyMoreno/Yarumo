@@ -12,9 +12,9 @@ class RelojSistemaTest {
         val original = TimeZone.getDefault()
         try {
             TimeZone.setDefault(TimeZone.getTimeZone("Etc/GMT+12"))
-            val oeste = RelojSistema().hoy()
+            val oeste = RelojSistema(leerMarcaDeArranque = { 1 }).hoy()
             TimeZone.setDefault(TimeZone.getTimeZone("Pacific/Kiritimati"))
-            val este = RelojSistema().hoy()
+            val este = RelojSistema(leerMarcaDeArranque = { 1 }).hoy()
             assertEquals(true, ChronoUnit.DAYS.between(oeste, este) >= 1)
         } finally {
             TimeZone.setDefault(original)

@@ -10,8 +10,6 @@
     <string name="menu_abrir">Abrir menú</string>
 
     <!-- Pantallas -->
-    <string name="bloqueo_titulo">Bloqueo</string>
-    <string name="bloqueo_texto">Aquí vas a desbloquear la app con tu PIN o tu huella.</string>
     <string name="selector_paciente_titulo">Selector de paciente</string>
     <string name="selector_paciente_texto">Aquí vas a elegir el paciente que quieres consultar.</string>
     <string name="inicio_paciente_titulo">Inicio del paciente</string>
@@ -29,5 +27,70 @@
     <string name="familia_titulo">Familia y accesos</string>
     <string name="familia_texto">Aquí vas a administrar quién puede ver la información de cada paciente.</string>
     <string name="ajustes_titulo">Ajustes</string>
-    <string name="ajustes_texto">Aquí vas a configurar la sincronización, el bloqueo y el espacio en el celular.</string>
+
+    <!-- Acciones comunes -->
+    <string name="accion_continuar">Continuar</string>
+    <string name="accion_cancelar">Cancelar</string>
+    <string name="accion_entendido">Entendido</string>
+
+    <!-- Teclado del PIN -->
+    <string name="pin_borrar">Borrar el último dígito</string>
+    <string name="pin_comprobando">Un momento…</string>
+    <plurals name="pin_digitos_escritos">
+        <item quantity="one">%d dígito escrito</item>
+        <item quantity="many">%d dígitos escritos</item>
+        <item quantity="other">%d dígitos escritos</item>
+    </plurals>
+    <string name="pin_error_formato">El PIN debe tener entre 4 y 6 dígitos.</string>
+    <string name="pin_error_obvio">Ese PIN es muy fácil de adivinar. No uses dígitos repetidos ni seguidos, como 1111 o 1234.</string>
+    <string name="pin_error_incorrecto">El PIN no es correcto. Intenta de nuevo.</string>
+    <string name="pin_error_no_coincide">Los dos PIN no coinciden. Empieza de nuevo.</string>
+    <string name="pin_error_almacen">No se pudo completar. Intenta de nuevo.</string>
+
+    <!-- Bloqueo -->
+    <string name="bloqueo_titulo">Escribe tu PIN</string>
+    <string name="bloqueo_entrar">Entrar</string>
+    <string name="bloqueo_usar_huella">Usar huella</string>
+    <string name="bloqueo_espera">Demasiados intentos. Espera un momento para volver a escribir el PIN. Tu información sigue a salvo.</string>
+    <string name="bloqueo_espera_restante">Faltan %1$d:%2$02d</string>
+    <string name="bloqueo_olvide_pin">Olvidé mi PIN</string>
+    <string name="bloqueo_olvide_pin_texto">Vas a poder recuperar el acceso iniciando sesión de nuevo con tu cuenta. Esa función todavía no está disponible.</string>
+    <string name="bloqueo_error">No se pudo leer la configuración de seguridad, así que la app sigue bloqueada. Tu información no se ha borrado. Cierra la app y ábrela de nuevo.</string>
+
+    <!-- Crear el PIN -->
+    <string name="crear_pin_titulo">Crea tu PIN</string>
+    <string name="crear_pin_ayuda">Usa entre 4 y 6 dígitos que no sean fáciles de adivinar.</string>
+    <string name="crear_pin_confirmar_titulo">Confirma tu PIN</string>
+    <string name="crear_pin_confirmar_ayuda">Escríbelo otra vez.</string>
+    <string name="crear_pin_guardar">Guardar PIN</string>
+    <string name="crear_pin_cambiar">Elegir otro PIN</string>
+
+    <!-- Huella -->
+    <string name="ofrecer_huella_titulo">¿Quieres entrar con tu huella?</string>
+    <string name="ofrecer_huella_texto">Es más rápido. Tu PIN siempre va a seguir funcionando.</string>
+    <string name="ofrecer_huella_activar">Activar huella</string>
+    <string name="ofrecer_huella_omitir">Ahora no</string>
+    <string name="huella_titulo_desbloquear">Desbloquea Yarumo</string>
+    <string name="huella_titulo_activar">Confirma tu huella</string>
+    <string name="huella_cancelar">Cancelar</string>
+    <string name="huella_error">No se pudo usar la huella. Usa tu PIN.</string>
+    <string name="huella_error_intentos">Demasiados intentos con la huella. Usa tu PIN.</string>
+
+    <!-- Ajustes -->
+    <string name="ajustes_bloqueo">Bloqueo de la app</string>
+    <string name="ajustes_cambiar_pin">Cambiar PIN</string>
+    <string name="ajustes_huella">Entrar con huella</string>
+    <string name="ajustes_huella_detalle">Tu PIN siempre sigue funcionando.</string>
+    <string name="ajustes_huella_no_disponible">Este celular no tiene huellas registradas o no tiene lector.</string>
+    <string name="ajustes_tiempo_bloqueo">Bloquear al salir de la app</string>
+    <string name="ajustes_capturas">Permitir capturas de pantalla</string>
+    <string name="ajustes_capturas_detalle">Si lo activas, el contenido también se ve en las apps recientes.</string>
+    <string name="tiempo_inmediato">Inmediatamente</string>
+    <string name="tiempo_1_minuto">Después de 1 minuto</string>
+    <string name="tiempo_5_minutos">Después de 5 minutos</string>
+    <string name="tiempo_15_minutos">Después de 15 minutos</string>
+    <string name="cambiar_pin_actual_titulo">Escribe tu PIN actual</string>
+    <string name="cambiar_pin_actual_ayuda">Lo necesitamos para confirmar que eres tú.</string>
+    <string name="cambiar_pin_nuevo_titulo">Escribe tu PIN nuevo</string>
+    <string name="cambiar_pin_listo">Tu PIN cambió.</string>
 </resources>

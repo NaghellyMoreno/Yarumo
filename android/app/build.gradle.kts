@@ -54,6 +54,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Almacén, hash y reloj falsos que comparte con las pruebas del dominio.
+    sourceSets {
+        getByName("test").kotlin.directories.add("../core-domain/src/testCompartido/kotlin")
+    }
+
     testOptions {
         unitTests.all { it.useJUnitPlatform() }
     }
@@ -69,11 +74,17 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.kotlinx.serialization.core)
+    implementation(libs.androidx.hilt.viewmodel.compose)
+    // Bloqueo (T-13): huella y detección del segundo plano.
+    implementation(libs.androidx.biometric)
+    implementation(libs.androidx.lifecycle.process)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
     testRuntimeOnly(libs.junit.platform.launcher)
 }

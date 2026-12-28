@@ -4,6 +4,7 @@ import com.naghellymoreno.yarumo.domain.soporte.Reloj
 import java.time.Instant
 import java.time.LocalDate
 import java.util.UUID
+import kotlin.time.Duration
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -12,6 +13,8 @@ class GeneradorIdV7Test {
     private class RelojManual(var instante: Instant) : Reloj {
         override fun ahora(): Instant = instante
         override fun hoy(): LocalDate = error("No se usa")
+        override fun tiempoDesdeArranque(): Duration = error("No se usa")
+        override fun marcaDeArranque(): Long = error("No se usa")
     }
 
     private val inicio = Instant.parse("2026-06-15T15:00:00.123Z")

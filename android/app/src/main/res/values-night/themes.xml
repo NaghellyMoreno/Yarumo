@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Solo se ve durante el arranque; después manda YarumoTheme. -->
-    <style name="Theme.Yarumo" parent="android:Theme.Material.NoActionBar">
+    <!-- Solo se ve durante el arranque; después manda YarumoTheme.
+         Es AppCompat porque el diálogo de huella lo exige en Android 8. -->
+    <style name="Theme.Yarumo" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/fondo_arranque</item>
     </style>
 </resources>

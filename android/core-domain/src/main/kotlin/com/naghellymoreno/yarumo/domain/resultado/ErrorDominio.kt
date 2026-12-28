@@ -1,5 +1,7 @@
 package com.naghellymoreno.yarumo.domain.resultado
 
+import kotlin.time.Duration
+
 /** Reglas incumplidas. No llevan textos: la presentación los traduce desde strings.xml. */
 sealed interface ErrorDominio {
     data object SinPermiso : ErrorDominio
@@ -49,6 +51,19 @@ sealed interface ErrorDominio {
     data object EdadDiagnosticoNegativa : ErrorDominio
 
     data object EdadDiagnosticoMayorQueEdad : ErrorDominio
+
+    // Bloqueo de la app
+    data object PinFormatoInvalido : ErrorDominio
+
+    data object PinObvio : ErrorDominio
+
+    data object PinIncorrecto : ErrorDominio
+
+    data object PinYaConfigurado : ErrorDominio
+
+    data object PinNoConfigurado : ErrorDominio
+
+    data class EsperaPorIntentos(val restante: Duration) : ErrorDominio
 }
 
 enum class Entidad { GRUPO, PERSONA, ESPECIALIDAD, TIPO_DOCUMENTO, DOCUMENTO, PENDIENTE }

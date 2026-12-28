@@ -11,6 +11,7 @@ import com.naghellymoreno.yarumo.domain.soporte.Reloj
 import java.time.Instant
 import java.time.LocalDate
 import java.util.UUID
+import kotlin.time.Duration
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -26,6 +27,8 @@ abstract class PruebaDeRepositorio {
     class RelojManual(var instante: Instant = CREACION) : Reloj {
         override fun ahora(): Instant = instante
         override fun hoy(): LocalDate = error("No se usa")
+        override fun tiempoDesdeArranque(): Duration = error("No se usa")
+        override fun marcaDeArranque(): Long = error("No se usa")
     }
 
     protected suspend fun outbox(): List<OutboxEntidad> = base.outboxDao().obtenerLote(100)

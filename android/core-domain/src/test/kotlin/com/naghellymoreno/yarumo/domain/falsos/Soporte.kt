@@ -6,6 +6,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID
+import kotlin.time.Duration
 
 class RelojFijo(
     private val instante: Instant = Instant.parse("2026-06-15T15:00:00Z"),
@@ -14,6 +15,10 @@ class RelojFijo(
     override fun ahora(): Instant = instante
 
     override fun hoy(): LocalDate = instante.atZone(zona).toLocalDate()
+
+    override fun tiempoDesdeArranque(): Duration = Duration.ZERO
+
+    override fun marcaDeArranque(): Long = 1
 }
 
 /** Entrega 1, 2, 3… como UUID, para que las pruebas sean repetibles. */

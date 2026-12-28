@@ -18,6 +18,11 @@ kotlin {
     }
 }
 
+// Dobles del bloqueo que también usan las pruebas de los ViewModel en :app.
+sourceSets.test {
+    kotlin.srcDir("src/testCompartido/kotlin")
+}
+
 dependencies {
     // Única dependencia permitida: Flow forma parte de las interfaces de repositorio.
     api(libs.kotlinx.coroutines.core)

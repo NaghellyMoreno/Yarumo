@@ -9,7 +9,6 @@ import com.naghellymoreno.yarumo.feature.ajustes.AjustesScreen
 import com.naghellymoreno.yarumo.feature.antecedentes.AntecedentesScreen
 import com.naghellymoreno.yarumo.feature.arbol.ArbolScreen
 import com.naghellymoreno.yarumo.feature.archivos.ArchivosScreen
-import com.naghellymoreno.yarumo.feature.bloqueo.BloqueoScreen
 import com.naghellymoreno.yarumo.feature.especialidades.EspecialidadesScreen
 import com.naghellymoreno.yarumo.feature.familia.FamiliaScreen
 import com.naghellymoreno.yarumo.feature.inicio.InicioPacienteScreen
@@ -26,7 +25,6 @@ fun YarumoNavHost(
         startDestination = Ruta.InicioPaciente,
         modifier = modifier,
     ) {
-        composable<Ruta.Bloqueo> { BloqueoScreen() }
         composable<Ruta.SelectorPaciente> { SelectorPacienteScreen() }
         composable<Ruta.InicioPaciente> { InicioPacienteScreen() }
         composable<Ruta.Especialidades> { EspecialidadesScreen() }
