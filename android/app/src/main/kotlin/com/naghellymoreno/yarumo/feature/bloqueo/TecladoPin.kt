@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.naghellymoreno.yarumo.R
 import com.naghellymoreno.yarumo.ui.components.BotonYarumo
+import com.naghellymoreno.yarumo.ui.components.LogoYarumo
 
 // Más que los 56 dp pedidos, para que sea fácil acertar.
 private val AltoTecla = 64.dp
@@ -46,6 +47,7 @@ internal fun EntradaPin(
     onBorrar: () -> Unit,
     onConfirmar: () -> Unit,
     modifier: Modifier = Modifier,
+    conLogo: Boolean = false,
     acciones: @Composable ColumnScope.() -> Unit = {},
 ) {
     Column(
@@ -57,6 +59,7 @@ internal fun EntradaPin(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     ) {
+        if (conLogo) LogoYarumo(112.dp)
         Text(
             text = titulo,
             modifier = Modifier.semantics { heading() },

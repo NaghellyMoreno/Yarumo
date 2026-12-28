@@ -8,11 +8,13 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -29,6 +32,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.naghellymoreno.yarumo.R
+import com.naghellymoreno.yarumo.ui.components.LogoYarumo
 
 /** Estructura general: barra superior con menú, contenido y barra inferior. */
 @Composable
@@ -62,7 +66,13 @@ private fun BarraSuperior(onDestino: (DestinoMenu) -> Unit) {
     var menuAbierto by remember { mutableStateOf(false) }
 
     TopAppBar(
-        title = { Text(stringResource(R.string.app_name)) },
+        title = {
+            Text(stringResource(R.string.app_name), color = MaterialTheme.colorScheme.primary)
+        },
+        navigationIcon = { LogoYarumo(40.dp, Modifier.padding(start = 12.dp, end = 8.dp)) },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
         actions = {
             Box {
                 IconButton(onClick = { menuAbierto = true }) {

@@ -45,6 +45,7 @@ internal fun CrearPinScreen(viewModel: CrearPinViewModel = hiltViewModel()) {
         onDigito = viewModel::agregarDigito,
         onBorrar = viewModel::borrarDigito,
         onConfirmar = viewModel::confirmar,
+        conLogo = true,
     ) {
         if (estado.confirmando && !estado.pin.ocupado) {
             TextButton(onClick = { viewModel.volverAEmpezar() }, modifier = Modifier.heightIn(min = 48.dp)) {
