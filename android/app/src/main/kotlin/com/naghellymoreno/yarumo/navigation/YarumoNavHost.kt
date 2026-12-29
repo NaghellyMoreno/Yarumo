@@ -16,6 +16,7 @@ import com.naghellymoreno.yarumo.feature.ajustes.AjustesScreen
 import com.naghellymoreno.yarumo.feature.antecedentes.AntecedentesScreen
 import com.naghellymoreno.yarumo.feature.arbol.ArbolScreen
 import com.naghellymoreno.yarumo.feature.archivos.ArchivosScreen
+import com.naghellymoreno.yarumo.feature.documentos.FormularioDocumentoScreen
 import com.naghellymoreno.yarumo.feature.especialidades.EspecialidadesScreen
 import com.naghellymoreno.yarumo.feature.familia.FamiliaScreen
 import com.naghellymoreno.yarumo.feature.inicio.InicioPacienteScreen
@@ -30,6 +31,7 @@ import java.util.UUID
 @Composable
 fun YarumoNavHost(
     navController: NavHostController,
+    onDocumentoGuardado: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     NavHost(
@@ -73,6 +75,14 @@ fun YarumoNavHost(
                     cerrar()
                 },
                 onCancelar = { cerrar() },
+            )
+        }
+        composable<Ruta.FormularioDocumento> {
+            FormularioDocumentoScreen(
+                onCerrar = { guardado ->
+                    navController.popBackStack<Ruta.FormularioDocumento>(inclusive = true)
+                    if (guardado) onDocumentoGuardado()
+                },
             )
         }
         composable<Ruta.DetallePersona> { entrada ->

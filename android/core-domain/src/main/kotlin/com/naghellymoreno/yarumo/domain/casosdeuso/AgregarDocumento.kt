@@ -2,9 +2,7 @@ package com.naghellymoreno.yarumo.domain.casosdeuso
 
 import com.naghellymoreno.yarumo.domain.modelo.Actor
 import com.naghellymoreno.yarumo.domain.modelo.Documento
-import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.EstadoProceso
-import com.naghellymoreno.yarumo.domain.modelo.FormatoArchivo
 import com.naghellymoreno.yarumo.domain.modelo.MetadatosDocumento
 import com.naghellymoreno.yarumo.domain.modelo.PersonaId
 import com.naghellymoreno.yarumo.domain.politica.PoliticaAcceso
@@ -13,35 +11,33 @@ import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPersonas
 import com.naghellymoreno.yarumo.domain.resultado.ErrorDominio
 import com.naghellymoreno.yarumo.domain.resultado.Resultado
-import com.naghellymoreno.yarumo.domain.soporte.GeneradorId
+import com.naghellymoreno.yarumo.domain.soporte.AlmacenArchivos
+import com.naghellymoreno.yarumo.domain.soporte.ArchivoPreparado
 import com.naghellymoreno.yarumo.domain.soporte.Reloj
+import kotlinx.coroutines.flow.first
 
-/** Registra un documento cuyo archivo ya está guardado en el dispositivo. */
+/**
+ * Registra un documento cuyo archivo ya está preparado. Primero deja el archivo en su lugar
+ * definitivo y después crea la fila: si algo falla, el archivo se conserva y se puede repetir.
+ */
 class AgregarDocumento(
     private val documentos: RepositorioDocumentos,
     private val personas: RepositorioPersonas,
     especialidades: RepositorioEspecialidades,
-    private val generadorId: GeneradorId,
+    private val archivos: AlmacenArchivos,
     reloj: Reloj,
 ) {
     private val validador = ValidadorMetadatosDocumento(documentos, especialidades, reloj)
-
-    data class Archivo(
-        val ruta: String,
-        val mime: String,
-        val tamanoBytes: Long,
-        val sha256: String,
-    )
 
     suspend operator fun invoke(
         actor: Actor,
         pacienteId: PersonaId,
         metadatos: MetadatosDocumento,
-        archivo: Archivo,
+        archivo: ArchivoPreparado,
     ): Resultado<Documento> {
         if (!PoliticaAcceso.puedeEditar(actor.rol)) return Resultado.Fallo(ErrorDominio.SinPermiso)
-        val formato = FormatoArchivo.desdeMime(archivo.mime)
-            ?: return Resultado.Fallo(ErrorDominio.FormatoNoPermitido)
+        // Ya se guardó, pero la app se cerró antes de avisarlo.
+        documentos.observar(archivo.id).first()?.let { return Resultado.Exito(it) }
         if (archivo.tamanoBytes <= 0) return Resultado.Fallo(ErrorDominio.ArchivoVacio)
         if (archivo.tamanoBytes > MAXIMO_BYTES) {
             return Resultado.Fallo(ErrorDominio.ArchivoMuyGrande(MAXIMO_BYTES))
@@ -50,11 +46,11 @@ class AgregarDocumento(
         personas.errorSiNoEsPaciente(pacienteId)?.let { return Resultado.Fallo(it) }
 
         val documento = Documento(
-            id = DocumentoId(generadorId.nuevo()),
+            id = archivo.id,
             pacienteId = pacienteId,
             metadatos = metadatos.copy(titulo = metadatos.titulo.trim()),
-            rutaArchivo = archivo.ruta,
-            formato = formato,
+            rutaArchivo = archivos.confirmar(archivo.id),
+            formato = archivo.formato,
             tamanoBytes = archivo.tamanoBytes,
             sha256 = archivo.sha256,
             textoExtraido = null,

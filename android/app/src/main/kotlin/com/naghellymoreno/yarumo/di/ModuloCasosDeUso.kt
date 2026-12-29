@@ -1,6 +1,8 @@
 package com.naghellymoreno.yarumo.di
 
 import com.naghellymoreno.yarumo.domain.casosdeuso.ActivarHuella
+import com.naghellymoreno.yarumo.domain.casosdeuso.AgregarDocumento
+import com.naghellymoreno.yarumo.domain.casosdeuso.BuscarBorrador
 import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarTiempoBloqueo
 import com.naghellymoreno.yarumo.domain.casosdeuso.ConfigurarPin
@@ -8,13 +10,17 @@ import com.naghellymoreno.yarumo.domain.casosdeuso.ConsultarEspera
 import com.naghellymoreno.yarumo.domain.casosdeuso.CrearGrupoFamiliar
 import com.naghellymoreno.yarumo.domain.casosdeuso.CrearPersona
 import com.naghellymoreno.yarumo.domain.casosdeuso.DesactivarHuella
+import com.naghellymoreno.yarumo.domain.casosdeuso.DescartarBorrador
 import com.naghellymoreno.yarumo.domain.casosdeuso.EditarPersona
 import com.naghellymoreno.yarumo.domain.casosdeuso.ElegirPaciente
 import com.naghellymoreno.yarumo.domain.casosdeuso.MarcarComoPaciente
 import com.naghellymoreno.yarumo.domain.casosdeuso.PermitirCapturas
+import com.naghellymoreno.yarumo.domain.casosdeuso.PrepararArchivo
 import com.naghellymoreno.yarumo.domain.casosdeuso.RegistrarPareja
 import com.naghellymoreno.yarumo.domain.casosdeuso.VerificarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.VincularProgenitor
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioDocumentos
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioFiliaciones
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPersonas
 import com.naghellymoreno.yarumo.domain.seguridad.AlmacenSeguridad
@@ -22,6 +28,7 @@ import com.naghellymoreno.yarumo.domain.seguridad.HashPin
 import com.naghellymoreno.yarumo.domain.seguridad.PoliticaBloqueo
 import com.naghellymoreno.yarumo.domain.seguridad.PoliticaIntentos
 import com.naghellymoreno.yarumo.domain.sesion.AlmacenSesion
+import com.naghellymoreno.yarumo.domain.soporte.AlmacenArchivos
 import com.naghellymoreno.yarumo.domain.soporte.GeneradorId
 import com.naghellymoreno.yarumo.domain.soporte.Reloj
 import com.naghellymoreno.yarumo.feature.bloqueo.ControlBloqueo
@@ -109,4 +116,24 @@ object ModuloCasosDeUso {
         ids: GeneradorId,
         reloj: Reloj,
     ) = RegistrarPareja(personas, filiaciones, ids, reloj)
+
+    @Provides
+    fun prepararArchivo(archivos: AlmacenArchivos) = PrepararArchivo(archivos)
+
+    @Provides
+    fun agregarDocumento(
+        documentos: RepositorioDocumentos,
+        personas: RepositorioPersonas,
+        especialidades: RepositorioEspecialidades,
+        archivos: AlmacenArchivos,
+        reloj: Reloj,
+    ) = AgregarDocumento(documentos, personas, especialidades, archivos, reloj)
+
+    @Provides
+    fun descartarBorrador(documentos: RepositorioDocumentos, archivos: AlmacenArchivos) =
+        DescartarBorrador(documentos, archivos)
+
+    @Provides
+    fun buscarBorrador(documentos: RepositorioDocumentos, archivos: AlmacenArchivos) =
+        BuscarBorrador(documentos, archivos)
 }

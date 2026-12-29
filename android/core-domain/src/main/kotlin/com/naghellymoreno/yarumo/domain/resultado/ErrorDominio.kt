@@ -45,6 +45,10 @@ sealed interface ErrorDominio {
 
     data class ArchivoMuyGrande(val maximoBytes: Long) : ErrorDominio
 
+    data object EspacioInsuficiente : ErrorDominio
+
+    data object ArchivoIlegible : ErrorDominio
+
     data object DocumentoDeOtroPaciente : ErrorDominio
 
     // Antecedentes

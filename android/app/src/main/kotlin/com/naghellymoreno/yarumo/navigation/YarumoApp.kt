@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -14,13 +15,17 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -36,9 +41,15 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.naghellymoreno.yarumo.R
+import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
+import com.naghellymoreno.yarumo.feature.documentos.AgregarHoja
+import com.naghellymoreno.yarumo.feature.documentos.AgregarViewModel
+import com.naghellymoreno.yarumo.feature.documentos.rememberLanzadores
 import com.naghellymoreno.yarumo.feature.grupo.CrearGrupoScreen
 import com.naghellymoreno.yarumo.feature.grupo.GrupoViewModel
+import com.naghellymoreno.yarumo.feature.pacientes.PacientesViewModel
 import com.naghellymoreno.yarumo.ui.components.LogoYarumo
+import kotlinx.coroutines.launch
 
 /** En el primer uso pide el nombre del grupo familiar; después muestra la app. */
 @Composable
@@ -51,35 +62,85 @@ fun YarumoApp(grupo: GrupoViewModel = hiltViewModel()) {
     }
 }
 
-/** Estructura general: barra superior con menú, contenido y barra inferior. */
+/** Estructura general: barra superior con menú, contenido, barra inferior y botón Agregar. */
 @Composable
-private fun AppConGrupo() {
+private fun AppConGrupo(
+    agregar: AgregarViewModel = hiltViewModel(),
+    pacientes: PacientesViewModel = hiltViewModel(),
+) {
     val navController = rememberNavController()
     val entradaActual by navController.currentBackStackEntryAsState()
+    val destino = entradaActual?.destination
+    val enFormulario = destino?.hasRoute<Ruta.FormularioDocumento>() == true
+    val estadoPacientes by pacientes.estado.collectAsStateWithLifecycle()
+    val recibido by agregar.recibido.collectAsStateWithLifecycle()
+    val avisos = remember { SnackbarHostState() }
+    val alcance = rememberCoroutineScope()
+    val sinApp = stringResource(R.string.agregar_sin_app)
+    val guardado = stringResource(R.string.documento_guardado)
+    var eligiendo by remember { mutableStateOf(false) }
+
+    fun abrirFormulario(id: DocumentoId, origen: String?, recuperado: Boolean = false) =
+        navController.navigate(Ruta.FormularioDocumento(id.valor.toString(), origen, recuperado))
+
+    val lanzadores = rememberLanzadores(
+        viewModel = agregar,
+        onElegido = { id, origen -> abrirFormulario(id, origen) },
+        onError = { alcance.launch { avisos.showSnackbar(sinApp) } },
+    )
+
+    // Espera a que la navegación tenga su primera pantalla. Primero va el borrador que quedó sin
+    // guardar, para que nunca se confunda con el archivo que se acaba de recibir.
+    LaunchedEffect(destino != null, recibido) {
+        if (destino == null) return@LaunchedEffect
+        if (!enFormulario) agregar.buscarPendiente()?.let { abrirFormulario(it, null, recuperado = true) }
+        recibido?.let {
+            agregar.alAbrirRecibido()
+            abrirFormulario(agregar.nuevoId(), it)
+        }
+    }
 
     Scaffold(
         topBar = {
-            BarraSuperior(onDestino = { navController.irADestinoDeMenu(it.ruta) })
+            // En el formulario solo se sale guardando o descartando: así no se pierde el archivo.
+            BarraSuperior(conMenu = !enFormulario, onDestino = { navController.irADestinoDeMenu(it.ruta) })
         },
         bottomBar = {
-            BarraInferior(
-                destinoActual = entradaActual?.destination,
-                onDestino = { navController.irADestinoPrincipal(it.ruta) },
-            )
+            if (!enFormulario) {
+                BarraInferior(
+                    destinoActual = destino,
+                    onDestino = { navController.irADestinoPrincipal(it.ruta) },
+                )
+            }
+        },
+        snackbarHost = { SnackbarHost(avisos) },
+        floatingActionButton = {
+            val conBoton = destino?.hasRoute<Ruta.InicioPaciente>() == true ||
+                destino?.hasRoute<Ruta.Archivos>() == true
+            if (conBoton && estadoPacientes?.elegido != null) {
+                ExtendedFloatingActionButton(
+                    text = { Text(stringResource(R.string.agregar_boton)) },
+                    icon = { Icon(painterResource(R.drawable.ic_agregar), contentDescription = null) },
+                    onClick = { eligiendo = true },
+                )
+            }
         },
     ) { margenes ->
         YarumoNavHost(
             navController = navController,
+            onDocumentoGuardado = { alcance.launch { avisos.showSnackbar(guardado) } },
             modifier = Modifier
                 .padding(margenes)
                 .consumeWindowInsets(margenes),
         )
     }
+
+    if (eligiendo) AgregarHoja(lanzadores, onCerrar = { eligiendo = false })
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun BarraSuperior(onDestino: (DestinoMenu) -> Unit) {
+private fun BarraSuperior(conMenu: Boolean, onDestino: (DestinoMenu) -> Unit) {
     var menuAbierto by remember { mutableStateOf(false) }
 
     TopAppBar(
@@ -89,7 +150,7 @@ private fun BarraSuperior(onDestino: (DestinoMenu) -> Unit) {
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
         ),
         actions = {
-            Box {
+            if (conMenu) Box {
                 IconButton(onClick = { menuAbierto = true }) {
                     Icon(
                         painter = painterResource(R.drawable.ic_menu),

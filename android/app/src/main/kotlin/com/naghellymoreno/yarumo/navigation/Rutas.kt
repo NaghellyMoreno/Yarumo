@@ -39,6 +39,14 @@ sealed interface Ruta {
     @Serializable
     data class FormularioPersona(val personaId: String? = null, val comoPaciente: Boolean = false) : Ruta
 
+    /** Llena los datos del archivo que viene de [origen], o de la cámara o de un borrador si es `null`. */
+    @Serializable
+    data class FormularioDocumento(
+        val documentoId: String,
+        val origen: String? = null,
+        val recuperado: Boolean = false,
+    ) : Ruta
+
     @Serializable
     data class DetallePersona(val personaId: String) : Ruta
 }

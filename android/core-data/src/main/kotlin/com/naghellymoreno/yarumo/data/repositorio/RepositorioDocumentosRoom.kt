@@ -31,6 +31,9 @@ class RepositorioDocumentosRoom @Inject constructor(
     override fun observarDelPaciente(pacienteId: PersonaId): Flow<List<Documento>> =
         documentos.observarDelPaciente(pacienteId.valor).map { filas -> filas.map { it.aDominio() } }
 
+    override suspend fun estaRegistrado(id: DocumentoId): Boolean =
+        documentos.obtenerConEliminadas(id.valor) != null
+
     /** Falla si el id ya existe: el archivo de un documento es inmutable (sección 8.3). */
     override suspend fun agregar(documento: Documento) =
         escritura.guardar("documentos", documentos, documento.id.valor) { anterior, sync ->
