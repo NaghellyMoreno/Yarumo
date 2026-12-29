@@ -1,8 +1,8 @@
 # supabase/
 
 Backend en la nube: Supabase gratuito (Postgres + RLS, Auth y Storage).
-El esquema de la sección 7.1 se creó en la tarea **T-30**. RLS está activo en todas
-las tablas y **sin políticas**: nadie entra hasta la tarea **T-31**.
+El esquema de la sección 7.1 se creó en la tarea **T-30**. Las políticas de acceso,
+las invitaciones y la auditoría, en la tarea **T-31**.
 
 ## Estructura
 
@@ -11,6 +11,7 @@ supabase/
 ├── config.jsonc          # Configuración de la CLI
 ├── migrations/           # SQL versionado, en orden
 ├── tests/                # Pruebas pgTAP
+│   └── soporte/          # Usuarios y datos ficticios que comparten las pruebas
 ├── ejecutar_pruebas.sh   # Corre las pruebas sin Docker
 └── seed.sql              # Solo datos sintéticos
 ```
@@ -69,6 +70,39 @@ migraciones y la semilla:
 supabase db reset --remote=xigfsdrgzesdihvfukbc
 ```
 
+## Permisos
+
+L = leer, I = insertar, U = actualizar. Ningún cliente tiene DELETE y el anónimo no
+tiene nada. Las pruebas `08`, `09` y `13` recorren esta matriz con cada usuario.
+
+| Tabla | Administrador | Colaborador | Lector |
+|---|---|---|---|
+| `grupos_familiares` | L U | L | L |
+| `perfiles` | L; I U del propio | L; I U del propio | L; I U del propio |
+| `personas` (paciente) | L I U | L U | L |
+| `personas` (pariente), `filiaciones`, `parejas` | L I U | L I U | L |
+| `antecedentes`, `documentos`, `grabaciones` | L I U | L I U | L |
+| Los mismos con `privado = true` | L I U | – | – |
+| `procedimientos`, `pendientes` | L I U | L I U | L |
+| `extracciones` | L, U de la revisión | L, U de la revisión | L |
+| `trabajos_ia` | L I | L I | L |
+| `resumenes`, `especialidades`, `tipos_documento` | L | L | L |
+| `accesos` | L U | L propios | L propios |
+| `invitaciones`, `auditoria` | L | – | – |
+| Storage `documentos` | leer y subir | leer y subir no privados | leer no privados |
+
+- A un paciente se llega solo con acceso a él. A un pariente, con acceso a cualquier
+  paciente de su grupo; cuenta el rol más alto.
+- Solo un administrador cambia `eliminado_en`, marca `privado` o crea pacientes.
+- Lo que sale de un documento o grabación privada también es privado, aunque su tabla no
+  tenga esa columna.
+- El archivo va en `paciente/{paciente_id}/{id de la fila}`, sin extensión, y la fila debe
+  existir antes de subirlo.
+- `accesos` y `extracciones` se cambian con `update`: un `upsert` se rechaza.
+
+Funciones que llama la app: `crear_grupo_familiar(nombre)`, `crear_invitacion(paciente_id, rol)`
+y `aceptar_invitacion(codigo)`. Las del esquema `privado` son internas de las políticas.
+
 ## Reglas clave
 
 - Todo cambio de esquema es una migración nueva. Nunca se editan migraciones ya aplicadas.
@@ -77,5 +111,6 @@ supabase db reset --remote=xigfsdrgzesdihvfukbc
   triggers y el índice de `seq_servidor`.
 - Los nombres de tablas y columnas son idénticos a los de Room (`android/core-data`).
 - Toda política RLS lleva pruebas de lo permitido y lo prohibido para cada rol.
+- Una tabla nueva recibe privilegios por defecto: quítalos con `revoke` y da solo los necesarios.
 - `seed.sql` contiene solo datos sintéticos.
 - Ninguna clave ni contraseña se guarda en el repositorio.
