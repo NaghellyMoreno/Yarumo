@@ -14,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +31,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naghellymoreno.yarumo.R
+import com.naghellymoreno.yarumo.ui.components.BotonDiscreto
 import com.naghellymoreno.yarumo.ui.components.BotonYarumo
 
 @Composable
@@ -48,9 +48,7 @@ internal fun CrearPinScreen(viewModel: CrearPinViewModel = hiltViewModel()) {
         conLogo = true,
     ) {
         if (estado.confirmando && !estado.pin.ocupado) {
-            TextButton(onClick = { viewModel.volverAEmpezar() }, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.crear_pin_cambiar))
-            }
+            BotonDiscreto(stringResource(R.string.crear_pin_cambiar), onClick = { viewModel.volverAEmpezar() })
         }
     }
 }
@@ -72,13 +70,12 @@ internal fun OfrecerHuellaScreen(viewModel: CrearPinViewModel = hiltViewModel())
             painter = painterResource(R.drawable.ic_huella),
             contentDescription = null,
             modifier = Modifier.size(72.dp),
-            tint = MaterialTheme.colorScheme.primary,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
             text = stringResource(R.string.ofrecer_huella_titulo),
             modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center,
         )
         Text(
@@ -99,8 +96,6 @@ internal fun OfrecerHuellaScreen(viewModel: CrearPinViewModel = hiltViewModel())
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
         )
-        TextButton(onClick = viewModel::omitirHuella, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.ofrecer_huella_omitir))
-        }
+        BotonDiscreto(stringResource(R.string.ofrecer_huella_omitir), onClick = viewModel::omitirHuella)
     }
 }

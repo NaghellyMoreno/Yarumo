@@ -1,18 +1,14 @@
 package com.naghellymoreno.yarumo.feature.ajustes
 
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naghellymoreno.yarumo.R
 import com.naghellymoreno.yarumo.feature.ajustes.CambiarPinViewModel.Paso
 import com.naghellymoreno.yarumo.feature.bloqueo.EntradaPin
+import com.naghellymoreno.yarumo.ui.components.BotonDiscreto
 
 @Composable
 internal fun CambiarPinScreen(
@@ -41,8 +37,6 @@ internal fun CambiarPinScreen(
         onBorrar = viewModel::borrarDigito,
         onConfirmar = viewModel::confirmar,
     ) {
-        TextButton(onClick = onCancelar, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.accion_cancelar))
-        }
+        BotonDiscreto(stringResource(R.string.accion_cancelar), onClick = onCancelar)
     }
 }

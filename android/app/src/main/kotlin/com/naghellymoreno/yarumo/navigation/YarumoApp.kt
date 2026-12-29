@@ -1,5 +1,6 @@
 package com.naghellymoreno.yarumo.navigation
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
@@ -11,6 +12,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -66,9 +68,7 @@ private fun BarraSuperior(onDestino: (DestinoMenu) -> Unit) {
     var menuAbierto by remember { mutableStateOf(false) }
 
     TopAppBar(
-        title = {
-            Text(stringResource(R.string.app_name), color = MaterialTheme.colorScheme.primary)
-        },
+        title = { Text(stringResource(R.string.app_name)) },
         navigationIcon = { LogoYarumo(40.dp, Modifier.padding(start = 12.dp, end = 8.dp)) },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
@@ -84,6 +84,9 @@ private fun BarraSuperior(onDestino: (DestinoMenu) -> Unit) {
                 DropdownMenu(
                     expanded = menuAbierto,
                     onDismissRequest = { menuAbierto = false },
+                    // Borde en lugar de sombra, como las tarjetas.
+                    shadowElevation = 0.dp,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 ) {
                     DestinoMenu.entries.forEach { destino ->
                         DropdownMenuItem(
@@ -105,6 +108,12 @@ private fun BarraInferior(
     destinoActual: NavDestination?,
     onDestino: (DestinoPrincipal) -> Unit,
 ) {
+    // Verde solo en el destino activo, sobre un indicador neutro.
+    val colores = NavigationBarItemDefaults.colors(
+        selectedIconColor = MaterialTheme.colorScheme.primary,
+        selectedTextColor = MaterialTheme.colorScheme.onSurface,
+        indicatorColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+    )
     NavigationBar {
         DestinoPrincipal.entries.forEach { destino ->
             NavigationBarItem(
@@ -121,6 +130,7 @@ private fun BarraInferior(
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
+                colors = colores,
             )
         }
     }

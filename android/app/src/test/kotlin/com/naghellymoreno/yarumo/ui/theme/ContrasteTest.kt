@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.luminance
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
-/** RNF-09: los textos deben tener un contraste de 4,5:1 (AA) en los dos temas. */
+/** RNF-09: contraste AA en los dos temas, 4,5:1 en textos y 3:1 en controles. */
 class ContrasteTest {
 
     private fun contraste(a: Color, b: Color): Float {
@@ -30,13 +30,26 @@ class ContrasteTest {
         "títulos sobre fondo" to (e.primary to e.surface),
         "título de la barra" to (e.primary to e.surfaceContainer),
         "botones de diálogo" to (e.primary to e.surfaceContainerHigh),
-        "etiqueta activa de la barra inferior" to (e.secondary to e.surfaceContainer),
+        "texto sobre tarjetas" to (e.onSurface to e.surfaceContainer),
+        "ícono activo de la barra inferior" to (e.primary to e.surfaceContainerHighest),
+        "acentos morados sobre tarjetas" to (e.secondary to e.surfaceContainer),
+        "acentos morados sobre fondo" to (e.secondary to e.surface),
+        "errores sobre tarjetas" to (e.error to e.surfaceContainer),
         "errores sobre fondo" to (e.error to e.surface),
         "inverso" to (e.inverseOnSurface to e.inverseSurface),
     )
 
+    private fun controles(e: ColorScheme) = mapOf(
+        "borde del interruptor" to (e.outline to e.surface),
+        "perilla del interruptor activo" to (e.onPrimaryContainer to e.primaryContainer),
+        "círculos del PIN" to (e.outline to e.surface),
+    )
+
     private fun incumplen(esquema: ColorScheme) =
-        parejas(esquema).mapValues { (_, colores) -> contraste(colores.first, colores.second) }.filterValues { it < 4.5f }
+        menoresQue(4.5f, parejas(esquema)) + menoresQue(3f, controles(esquema))
+
+    private fun menoresQue(minimo: Float, parejas: Map<String, Pair<Color, Color>>) =
+        parejas.mapValues { (_, colores) -> contraste(colores.first, colores.second) }.filterValues { it < minimo }
 
     @Test
     fun `el tema claro cumple AA`() = assertEquals(emptyMap<String, Float>(), incumplen(EsquemaClaro))

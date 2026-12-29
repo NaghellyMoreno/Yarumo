@@ -1,5 +1,6 @@
 package com.naghellymoreno.yarumo.feature.bloqueo
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -13,9 +14,10 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -64,7 +66,6 @@ internal fun EntradaPin(
             text = titulo,
             modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center,
         )
         if (ayuda != null) {
@@ -129,6 +130,7 @@ private fun Teclas(habilitado: Boolean, onDigito: (Int) -> Unit, onBorrar: () ->
                 onClick = onBorrar,
                 modifier = Modifier.weight(1f).heightIn(min = AltoTecla),
                 enabled = habilitado,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
             ) {
                 Icon(painterResource(R.drawable.ic_borrar), stringResource(R.string.pin_borrar))
             }
@@ -136,12 +138,18 @@ private fun Teclas(habilitado: Boolean, onDigito: (Int) -> Unit, onBorrar: () ->
     }
 }
 
+/** Neutra: son diez teclas juntas y con color llenarían la pantalla. */
 @Composable
 private fun TeclaDigito(digito: Int, habilitado: Boolean, onDigito: (Int) -> Unit, modifier: Modifier) {
-    FilledTonalButton(
+    OutlinedButton(
         onClick = { onDigito(digito) },
         modifier = modifier.heightIn(min = AltoTecla),
         enabled = habilitado,
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Text(digito.toString(), style = MaterialTheme.typography.headlineSmall)
     }

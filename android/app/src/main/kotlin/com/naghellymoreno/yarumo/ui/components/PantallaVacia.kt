@@ -27,18 +27,20 @@ fun PantallaVacia(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(horizontal = 16.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(
             text = stringResource(titulo),
             modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary,
         )
-        Text(
-            text = stringResource(texto),
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        TarjetaYarumo {
+            Text(
+                text = stringResource(texto),
+                modifier = Modifier.padding(24.dp),
+                style = MaterialTheme.typography.bodyLarge,
+            )
+        }
     }
 }

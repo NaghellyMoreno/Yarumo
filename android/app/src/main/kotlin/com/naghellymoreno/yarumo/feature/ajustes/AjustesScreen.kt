@@ -19,6 +19,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -75,7 +76,6 @@ fun AjustesScreen(
             text = stringResource(R.string.ajustes_titulo),
             modifier = Modifier.padding(horizontal = 24.dp).semantics { heading() },
             style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary,
         )
         Text(
             text = stringResource(R.string.ajustes_bloqueo),
@@ -98,7 +98,6 @@ fun AjustesScreen(
                     .padding(horizontal = 24.dp)
                     .semantics { liveRegion = LiveRegionMode.Polite },
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
             )
         }
         Interruptor(
@@ -120,7 +119,7 @@ fun AjustesScreen(
                 }
             },
         )
-        avisoHuella?.let { AvisoHuella(it) }
+        avisoHuella?.let { AvisoHuella(it, Modifier.padding(horizontal = 24.dp)) }
         Opcion(
             titulo = R.string.ajustes_tiempo_bloqueo,
             detalle = actual.tiempoBloqueo.texto,
@@ -206,7 +205,17 @@ private fun Interruptor(
         detalle = detalle,
         modifier = Modifier.toggleable(activo, enabled = habilitado, role = Role.Switch, onValueChange = onCambio),
     ) {
-        Switch(checked = activo, onCheckedChange = null, enabled = habilitado)
+        Switch(
+            checked = activo,
+            onCheckedChange = null,
+            enabled = habilitado,
+            // El borde neutro separa el verde suave del fondo (3:1).
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
+                checkedBorderColor = MaterialTheme.colorScheme.outline,
+            ),
+        )
     }
 }
 

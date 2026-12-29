@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -29,6 +30,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naghellymoreno.yarumo.R
+import com.naghellymoreno.yarumo.ui.components.BotonDiscreto
 
 @Composable
 internal fun BloqueoScreen(viewModel: BloqueoViewModel = hiltViewModel()) {
@@ -63,6 +65,7 @@ internal fun BloqueoScreen(viewModel: BloqueoViewModel = hiltViewModel()) {
                     )
                 },
                 modifier = Modifier.heightIn(min = 56.dp),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
             ) {
                 Icon(painterResource(R.drawable.ic_huella), contentDescription = null, Modifier.size(24.dp))
                 Spacer(Modifier.width(8.dp))
@@ -70,9 +73,7 @@ internal fun BloqueoScreen(viewModel: BloqueoViewModel = hiltViewModel()) {
             }
             avisoHuella?.let { AvisoHuella(it) }
         }
-        TextButton(onClick = { olvidoPin = true }, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.bloqueo_olvide_pin))
-        }
+        BotonDiscreto(stringResource(R.string.bloqueo_olvide_pin), onClick = { olvidoPin = true })
     }
 
     if (olvidoPin) {
@@ -88,10 +89,10 @@ internal fun BloqueoScreen(viewModel: BloqueoViewModel = hiltViewModel()) {
 }
 
 @Composable
-internal fun AvisoHuella(texto: Int) {
+internal fun AvisoHuella(texto: Int, modifier: Modifier = Modifier) {
     Text(
         text = stringResource(texto),
-        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive },
+        modifier = modifier.semantics { liveRegion = LiveRegionMode.Assertive },
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.error,
         textAlign = TextAlign.Center,

@@ -23,7 +23,8 @@ import com.naghellymoreno.yarumo.domain.seguridad.Pin
 @Composable
 internal fun IndicadorPin(digitos: Int, modifier: Modifier = Modifier) {
     val descripcion = pluralStringResource(R.plurals.pin_digitos_escritos, digitos, digitos)
-    val color = MaterialTheme.colorScheme.primary
+    val relleno = MaterialTheme.colorScheme.onSurface
+    val borde = MaterialTheme.colorScheme.outline
     Row(
         modifier = modifier.clearAndSetSemantics {
             contentDescription = descripcion
@@ -35,8 +36,13 @@ internal fun IndicadorPin(digitos: Int, modifier: Modifier = Modifier) {
             Box(
                 Modifier
                     .size(18.dp)
-                    .border(2.dp, color, CircleShape)
-                    .then(if (posicion < digitos) Modifier.background(color, CircleShape) else Modifier),
+                    .then(
+                        if (posicion < digitos) {
+                            Modifier.background(relleno, CircleShape)
+                        } else {
+                            Modifier.border(2.dp, borde, CircleShape)
+                        },
+                    ),
             )
         }
     }
