@@ -22,6 +22,8 @@ supabase/.branches/
 supabase/.env
 supabase/.env.*
 !supabase/.env.example
+supabase/signing_keys.json
+.pgpass
 
 # ============================================================
 # DATOS REALES — nunca al repositorio (AGENTS.md regla 10)
