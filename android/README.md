@@ -1,8 +1,9 @@
 # android/
 
 App Android de Yarumo, en Kotlin con Jetpack Compose y Material 3.
-Por ahora tiene la navegación con pantallas vacías (T-10), el dominio (T-11), la base local
-cifrada (T-12) y el bloqueo con PIN y huella (T-13). Las pantallas usarán la base desde T-14.
+Por ahora tiene la navegación (T-10), el dominio (T-11), la base local cifrada (T-12), el bloqueo con
+PIN y huella (T-13), y las personas, los pacientes y sus filiaciones (T-14). Las demás pantallas
+siguen vacías.
 
 ## Estructura
 
@@ -47,6 +48,17 @@ hay que aceptar la instalación en la pantalla:
 
 ```bash
 ./gradlew :core-data:connectedDebugAndroidTest
+```
+
+La prueba del formulario de persona también necesita el celular. Estos comandos no desinstalan la app
+ni borran sus datos, a diferencia de `:app:connectedDebugAndroidTest`:
+
+```bash
+./gradlew :app:installDebug :app:installDebugAndroidTest
+```
+
+```bash
+~/Library/Android/sdk/platform-tools/adb shell am instrument -w com.naghellymoreno.yarumo.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 Para generar el APK release, reducido con R8:
@@ -114,6 +126,15 @@ Para medir cuánto tarda el PIN en el celular conectado, sin las demás pruebas:
 ```bash
 ./gradlew :core-data:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.naghellymoreno.yarumo.data.seguridad.TiempoVerificacionPinTest
 ```
+
+## Personas y pacientes
+
+- En el primer uso la app pide el nombre del grupo familiar. `AlmacenSesion` guarda en DataStore los ids
+  del usuario local, del grupo y del último paciente elegido, sin nombres. Hasta T-32, el usuario local es
+  administrador.
+- Crear una persona y vincularla son dos pasos: si el vínculo falla, la persona queda guardada y la app
+  lo avisa.
+- Al editar una fecha de nacimiento se vuelve a comprobar que cada progenitor sea mayor que su hijo.
 
 ## Identidad visual
 

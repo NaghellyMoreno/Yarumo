@@ -16,7 +16,14 @@ class DestinosTest {
     @Test
     fun `el menú muestra las demás pantallas y no incluye el bloqueo`() {
         assertEquals(
-            listOf(Ruta.SelectorPaciente, Ruta.Antecedentes, Ruta.Arbol, Ruta.Familia, Ruta.Ajustes),
+            listOf(
+                Ruta.SelectorPaciente,
+                Ruta.Personas,
+                Ruta.Antecedentes,
+                Ruta.Arbol,
+                Ruta.Familia,
+                Ruta.Ajustes,
+            ),
             DestinoMenu.entries.map { it.ruta },
         )
     }

@@ -69,6 +69,7 @@ sealed interface ErrorDominio {
 enum class Entidad { GRUPO, PERSONA, ESPECIALIDAD, TIPO_DOCUMENTO, DOCUMENTO, PENDIENTE }
 
 enum class Campo {
+    NOMBRE_GRUPO,
     NOMBRES,
     FECHA_NACIMIENTO,
     FECHA_FALLECIMIENTO,

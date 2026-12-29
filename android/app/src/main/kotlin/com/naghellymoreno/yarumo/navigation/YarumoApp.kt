@@ -27,6 +27,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -34,11 +36,24 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.naghellymoreno.yarumo.R
+import com.naghellymoreno.yarumo.feature.grupo.CrearGrupoScreen
+import com.naghellymoreno.yarumo.feature.grupo.GrupoViewModel
 import com.naghellymoreno.yarumo.ui.components.LogoYarumo
+
+/** En el primer uso pide el nombre del grupo familiar; después muestra la app. */
+@Composable
+fun YarumoApp(grupo: GrupoViewModel = hiltViewModel()) {
+    val estado by grupo.estado.collectAsStateWithLifecycle()
+    if (estado == GrupoViewModel.Estado.Listo) {
+        AppConGrupo()
+    } else {
+        CrearGrupoScreen(estado, onNombre = grupo::cambiarNombre, onCrear = grupo::crear)
+    }
+}
 
 /** Estructura general: barra superior con menú, contenido y barra inferior. */
 @Composable
-fun YarumoApp() {
+private fun AppConGrupo() {
     val navController = rememberNavController()
     val entradaActual by navController.currentBackStackEntryAsState()
 
@@ -137,7 +152,7 @@ private fun BarraInferior(
 }
 
 /** Vuelve al inicio antes de cambiar de pestaña, para no acumular pantallas. */
-private fun NavHostController.irADestinoPrincipal(ruta: Ruta) {
+internal fun NavHostController.irADestinoPrincipal(ruta: Ruta) {
     navigate(ruta) {
         popUpTo(graph.findStartDestination().id)
         launchSingleTop = true

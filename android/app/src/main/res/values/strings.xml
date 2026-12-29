@@ -11,8 +11,6 @@
 
     <!-- Pantallas -->
     <string name="selector_paciente_titulo">Selector de paciente</string>
-    <string name="selector_paciente_texto">Aquí vas a elegir el paciente que quieres consultar.</string>
-    <string name="inicio_paciente_titulo">Inicio del paciente</string>
     <string name="inicio_paciente_texto">Aquí vas a ver el resumen general, las alertas y los próximos pendientes.</string>
     <string name="especialidades_titulo">Especialidades</string>
     <string name="especialidades_texto">Aquí vas a ver la información organizada por especialidad.</string>
@@ -93,4 +91,93 @@
     <string name="cambiar_pin_actual_ayuda">Lo necesitamos para confirmar que eres tú.</string>
     <string name="cambiar_pin_nuevo_titulo">Escribe tu PIN nuevo</string>
     <string name="cambiar_pin_listo">Tu PIN cambió.</string>
+
+    <!-- Primer uso: grupo familiar -->
+    <string name="grupo_titulo">Dale un nombre a tu familia</string>
+    <string name="grupo_ayuda">Vas a guardar aquí a tus pacientes y a sus parientes. Todo queda en este celular.</string>
+    <string name="grupo_nombre">Nombre del grupo familiar</string>
+    <string name="grupo_crear">Crear grupo</string>
+    <string name="grupo_error_lectura">No se pudo leer la información guardada. No se ha borrado nada. Cierra la app y ábrela de nuevo.</string>
+
+    <!-- Pacientes -->
+    <string name="pacientes_vacio">Todavía no hay pacientes. Agrega el primero para empezar.</string>
+    <string name="pacientes_agregar">Agregar paciente</string>
+    <string name="pacientes_sin_cita">Sin próxima cita</string>
+    <string name="pacientes_elegido">Elegido</string>
+    <string name="pacientes_cambiar">Cambiar</string>
+    <string name="pacientes_cambiar_titulo">Cambiar de paciente</string>
+    <string name="pacientes_ver_todos">Ver o agregar pacientes</string>
+    <string name="pacientes_error_elegir">No se pudo cambiar de paciente. Intenta de nuevo.</string>
+
+    <!-- Personas -->
+    <string name="personas_titulo">Personas de la familia</string>
+    <string name="personas_agregar">Agregar persona</string>
+    <string name="personas_vacio">No hay personas para mostrar.</string>
+    <string name="personas_filtro_todas">Todas</string>
+    <string name="personas_filtro_pacientes">Pacientes</string>
+    <string name="personas_filtro_parientes">Parientes</string>
+    <string name="persona_paciente">Paciente</string>
+    <string name="persona_pariente">Pariente</string>
+    <string name="persona_fallecido">Fallecido</string>
+    <string name="persona_edad_desconocida">Edad sin registrar</string>
+    <string name="persona_edad_menos_de_uno">Menos de 1 año</string>
+    <plurals name="persona_edad">
+        <item quantity="one">%d año</item>
+        <item quantity="many">%d años</item>
+        <item quantity="other">%d años</item>
+    </plurals>
+    <string name="persona_datos_unidos">%1$s · %2$s</string>
+
+    <!-- Formulario de persona -->
+    <string name="formulario_nueva">Agregar persona</string>
+    <string name="formulario_editar">Editar persona</string>
+    <string name="formulario_nombres">Nombres</string>
+    <string name="formulario_apellidos">Apellidos</string>
+    <string name="formulario_sexo">Sexo</string>
+    <string name="sexo_femenino">Femenino</string>
+    <string name="sexo_masculino">Masculino</string>
+    <string name="sexo_no_especificado">Sin especificar</string>
+    <string name="formulario_nacimiento">Fecha de nacimiento</string>
+    <string name="formulario_fallecido">Falleció</string>
+    <string name="formulario_fallecimiento">Fecha de fallecimiento</string>
+    <string name="formulario_notas">Notas</string>
+    <string name="formulario_es_paciente">Es paciente</string>
+    <string name="formulario_es_paciente_detalle">Actívalo si vas a guardar aquí su información médica.</string>
+    <string name="formulario_ya_es_paciente">Ya es paciente y no se puede cambiar desde aquí.</string>
+    <string name="fecha_sin_registrar">Sin registrar</string>
+    <string name="fecha_quitar">Quitar fecha</string>
+    <string name="accion_guardar">Guardar</string>
+    <string name="accion_aceptar">Aceptar</string>
+
+    <!-- Detalle de persona -->
+    <string name="detalle_editar">Editar datos</string>
+    <string name="detalle_progenitores">Progenitores</string>
+    <string name="detalle_hijos">Hijos</string>
+    <string name="detalle_pareja">Pareja</string>
+    <string name="detalle_ninguno">Sin registrar</string>
+    <string name="detalle_agregar_progenitor">Agregar progenitor</string>
+    <string name="detalle_registrar_pareja">Registrar pareja</string>
+    <string name="filiacion_biologica">Biológico</string>
+    <string name="filiacion_adoptiva">Adoptivo</string>
+    <string name="vinculo_elegir_progenitor">Elige al progenitor de %1$s</string>
+    <string name="vinculo_elegir_pareja">Elige a la pareja de %1$s</string>
+    <string name="vinculo_crear_persona">Crear una persona nueva</string>
+    <string name="vinculo_error_titulo">No se pudo vincular</string>
+    <string name="vinculo_quedo_guardada">%1$s quedó en la lista de personas, sin vincular. No necesitas crearla otra vez.</string>
+
+    <!-- Errores del dominio -->
+    <string name="error_guardar">No se pudo guardar. Intenta de nuevo.</string>
+    <string name="error_sin_permiso">No tienes permiso para hacer este cambio.</string>
+    <string name="error_no_encontrado">No encontramos a esta persona.</string>
+    <string name="error_grupo_obligatorio">Escribe un nombre para el grupo.</string>
+    <string name="error_nombres_obligatorios">Escribe al menos un nombre.</string>
+    <string name="error_fecha_futura">La fecha no puede ser posterior a hoy.</string>
+    <string name="error_fallecimiento_antes">La fecha de fallecimiento no puede ser anterior a la de nacimiento.</string>
+    <string name="error_fallecimiento_sin_marcar">Para guardar una fecha de fallecimiento, marca primero que la persona falleció.</string>
+    <string name="error_misma_persona">Una persona no se puede vincular consigo misma.</string>
+    <string name="error_filiacion_repetida">Esta persona ya está registrada como su progenitor.</string>
+    <string name="error_maximo_progenitores">Ya tiene dos progenitores biológicos. Si es un progenitor adoptivo, elige esa opción.</string>
+    <string name="error_ciclo">Esta persona es su descendiente, así que no puede ser también su progenitor.</string>
+    <string name="error_progenitor_no_es_mayor">El progenitor debe haber nacido antes que su hijo. Revisa las fechas de nacimiento.</string>
+    <string name="error_pareja_repetida">Ya están registrados como pareja.</string>
 </resources>

@@ -31,4 +31,14 @@ sealed interface Ruta {
 
     @Serializable
     data object Ajustes : Ruta
+
+    @Serializable
+    data object Personas : Ruta
+
+    /** Crea una persona, o edita la de [personaId]. */
+    @Serializable
+    data class FormularioPersona(val personaId: String? = null, val comoPaciente: Boolean = false) : Ruta
+
+    @Serializable
+    data class DetallePersona(val personaId: String) : Ruta
 }
