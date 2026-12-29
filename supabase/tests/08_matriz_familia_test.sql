@@ -69,42 +69,6 @@ insert into casos (tabla, operacion, sentencia, admin, colaborador, lector, solo
   ('parejas', 'actualizar',
    $$update parejas set desde = '2000-01-01' where id = '00000000-0000-7000-8000-0000000a0311'$$,
    '1', '1', '0', '1', '0', '0', '42501'),
-  ('antecedentes (pariente)', 'leer',
-   $$select * from antecedentes where id = '00000000-0000-7000-8000-0000000a0901'$$,
-   '1', '1', '1', '1', '0', '0', '42501'),
-  ('antecedentes (pariente)', 'insertar',
-   $$insert into antecedentes (id, persona_id, condicion, especialidad_id, fuente, privado) values (gen_random_uuid(), '00000000-0000-7000-8000-0000000a0204', 'Ficticia', '00000000-0000-7000-8000-000000000104', 'relato_familiar', false)$$,
-   '1', '1', '42501', '1', '42501', '42501', '42501'),
-  ('antecedentes (pariente)', 'actualizar',
-   $$update antecedentes set notas = 'x' where id = '00000000-0000-7000-8000-0000000a0901'$$,
-   '1', '1', '0', '1', '0', '0', '42501'),
-  ('antecedentes privados (pariente)', 'leer',
-   $$select * from antecedentes where id = '00000000-0000-7000-8000-0000000a0902'$$,
-   '1', '0', '0', '1', '0', '0', '42501'),
-  ('antecedentes privados (pariente)', 'insertar',
-   $$insert into antecedentes (id, persona_id, condicion, especialidad_id, fuente, privado) values (gen_random_uuid(), '00000000-0000-7000-8000-0000000a0204', 'Ficticia', '00000000-0000-7000-8000-000000000104', 'relato_familiar', true)$$,
-   '1', '42501', '42501', '1', '42501', '42501', '42501'),
-  ('antecedentes privados (pariente)', 'actualizar',
-   $$update antecedentes set notas = 'x' where id = '00000000-0000-7000-8000-0000000a0902'$$,
-   '1', '0', '0', '1', '0', '0', '42501'),
-  ('antecedentes (paciente)', 'leer',
-   $$select * from antecedentes where id = '00000000-0000-7000-8000-0000000a0911'$$,
-   '1', '1', '1', '0', '0', '0', '42501'),
-  ('antecedentes (paciente)', 'insertar',
-   $$insert into antecedentes (id, persona_id, condicion, especialidad_id, fuente, privado) values (gen_random_uuid(), '00000000-0000-7000-8000-0000000a0201', 'Ficticia', '00000000-0000-7000-8000-000000000104', 'relato_familiar', false)$$,
-   '1', '1', '42501', '42501', '42501', '42501', '42501'),
-  ('antecedentes (paciente)', 'actualizar',
-   $$update antecedentes set notas = 'x' where id = '00000000-0000-7000-8000-0000000a0911'$$,
-   '1', '1', '0', '0', '0', '0', '42501'),
-  ('antecedentes privados (paciente)', 'leer',
-   $$select * from antecedentes where id = '00000000-0000-7000-8000-0000000a0912'$$,
-   '1', '0', '0', '0', '0', '0', '42501'),
-  ('antecedentes privados (paciente)', 'insertar',
-   $$insert into antecedentes (id, persona_id, condicion, especialidad_id, fuente, privado) values (gen_random_uuid(), '00000000-0000-7000-8000-0000000a0201', 'Ficticia', '00000000-0000-7000-8000-000000000104', 'relato_familiar', true)$$,
-   '1', '42501', '42501', '42501', '42501', '42501', '42501'),
-  ('antecedentes privados (paciente)', 'actualizar',
-   $$update antecedentes set notas = 'x' where id = '00000000-0000-7000-8000-0000000a0912'$$,
-   '1', '0', '0', '0', '0', '0', '42501'),
   ('accesos (de una colaboradora)', 'leer',
    $$select * from accesos where id = '00000000-0000-7000-8000-0000000a0402'$$,
    '1', '1', '0', '0', '0', '0', '42501'),
@@ -132,6 +96,37 @@ insert into casos (tabla, operacion, sentencia, admin, colaborador, lector, solo
   ('invitaciones', 'actualizar',
    $$update invitaciones set rol = 'administrador' where id = '00000000-0000-7000-8000-0000000a0501'$$,
    '42501', '42501', '42501', '42501', '42501', '42501', '42501');
+
+-- Antecedentes: las mismas tres sentencias sobre cada combinación de persona y privacidad.
+-- En la plantilla, %1$s es el final del id de la fila; %2$s, el de la persona; %3$s, si es privado.
+insert into casos (tabla, operacion, sentencia, admin, colaborador, lector, solo_b, ajeno, nuevo, anonimo)
+  select v.tabla, e.operacion, format(o.plantilla, v.fila, v.persona, v.privado::text),
+    e.admin, e.colaborador, e.lector, e.solo_b, e.ajeno, e.nuevo, e.anonimo
+  from (values
+    ('antecedentes (pariente)', '0901', '0204', false),
+    ('antecedentes privados (pariente)', '0902', '0204', true),
+    ('antecedentes (paciente)', '0911', '0201', false),
+    ('antecedentes privados (paciente)', '0912', '0201', true)
+  ) v (tabla, fila, persona, privado)
+  join (values
+    ('0901', 'leer', '1', '1', '1', '1', '0', '0', '42501'),
+    ('0901', 'insertar', '1', '1', '42501', '1', '42501', '42501', '42501'),
+    ('0901', 'actualizar', '1', '1', '0', '1', '0', '0', '42501'),
+    ('0902', 'leer', '1', '0', '0', '1', '0', '0', '42501'),
+    ('0902', 'insertar', '1', '42501', '42501', '1', '42501', '42501', '42501'),
+    ('0902', 'actualizar', '1', '0', '0', '1', '0', '0', '42501'),
+    ('0911', 'leer', '1', '1', '1', '0', '0', '0', '42501'),
+    ('0911', 'insertar', '1', '1', '42501', '42501', '42501', '42501', '42501'),
+    ('0911', 'actualizar', '1', '1', '0', '0', '0', '0', '42501'),
+    ('0912', 'leer', '1', '0', '0', '0', '0', '0', '42501'),
+    ('0912', 'insertar', '1', '42501', '42501', '42501', '42501', '42501', '42501'),
+    ('0912', 'actualizar', '1', '0', '0', '0', '0', '0', '42501')
+  ) e (fila, operacion, admin, colaborador, lector, solo_b, ajeno, nuevo, anonimo) using (fila)
+  join (values
+    ('leer', $$select * from antecedentes where id = '00000000-0000-7000-8000-0000000a%1$s'$$),
+    ('insertar', $$insert into antecedentes (id, persona_id, condicion, especialidad_id, fuente, privado) values (gen_random_uuid(), '00000000-0000-7000-8000-0000000a%2$s', 'Ficticia', '00000000-0000-7000-8000-000000000104', 'relato_familiar', %3$s)$$),
+    ('actualizar', $$update antecedentes set notas = 'x' where id = '00000000-0000-7000-8000-0000000a%1$s'$$)
+  ) o (operacion, plantilla) using (operacion);
 
 select plan((select count(*) * 7 from casos)::integer);
 select * from pg_temp.probar_casos();
