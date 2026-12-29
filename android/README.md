@@ -2,8 +2,8 @@
 
 App Android de Yarumo, en Kotlin con Jetpack Compose y Material 3.
 Por ahora tiene la navegación (T-10), el dominio (T-11), la base local cifrada (T-12), el bloqueo con
-PIN y huella (T-13), y las personas, los pacientes y sus filiaciones (T-14). Las demás pantallas
-siguen vacías.
+PIN y huella (T-13), las personas, los pacientes y sus filiaciones (T-14), y los documentos en PDF y
+fotos (T-15). Las demás pantallas siguen vacías.
 
 ## Estructura
 
@@ -50,7 +50,7 @@ hay que aceptar la instalación en la pantalla:
 ./gradlew :core-data:connectedDebugAndroidTest
 ```
 
-La prueba del formulario de persona también necesita el celular. Estos comandos no desinstalan la app
+Las pruebas de los formularios de persona y de documento también necesitan el celular. Estos comandos no desinstalan la app
 ni borran sus datos, a diferencia de `:app:connectedDebugAndroidTest`:
 
 ```bash
@@ -135,6 +135,27 @@ Para medir cuánto tarda el PIN en el celular conectado, sin las demás pruebas:
 - Crear una persona y vincularla son dos pasos: si el vínculo falla, la persona queda guardada y la app
   lo avisa.
 - Al editar una fecha de nacimiento se vuelve a comprobar que cada progenitor sea mayor que su hijo.
+
+## Documentos
+
+- Se agregan con la cámara, el selector de fotos, el selector de PDF o "Compartir con", de a un archivo.
+  La app no pide permisos de cámara ni de almacenamiento.
+- Las fotos se enderezan, se reducen a 2000 px por el lado mayor y se guardan en JPEG al 85 %. El JPEG se
+  crea desde los píxeles, así que no conserva la ubicación ni otros metadatos. Los PDF no se modifican.
+- En `files/`, cada archivo se llama como el id de su documento: `capturas/` es lo que escribe la cámara,
+  `borradores/` lo que falta guardar y `documentos/` lo definitivo. `ruta_archivo` es relativa a `files/`.
+- Si la app se cierra antes de guardar, el borrador se ofrece al volver a abrirla. Solo se borra si se
+  confirma "Descartar", y nunca si ya tiene documento.
+- Las miniaturas van en la caché y se vuelven a crear si faltan. Un PDF con contraseña muestra un ícono.
+- Los archivos están en el almacenamiento privado de la app, sin un cifrado propio como el de la base.
+- Android 8 no puede leer fotos HEIC; la app lo avisa.
+
+Para ver el tamaño, el tiempo y la memoria al procesar una foto, corre las pruebas de `:core-data` en el
+celular y luego:
+
+```bash
+~/Library/Android/sdk/platform-tools/adb logcat -d -s T-15
+```
 
 ## Identidad visual
 

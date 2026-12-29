@@ -17,7 +17,6 @@
     <string name="pendientes_titulo">Pendientes</string>
     <string name="pendientes_texto">Aquí vas a ver las citas, los exámenes y las tareas por hacer.</string>
     <string name="archivos_titulo">Imágenes y archivos</string>
-    <string name="archivos_texto">Aquí vas a encontrar las fotos, los PDF y los demás archivos.</string>
     <string name="antecedentes_titulo">Antecedentes familiares</string>
     <string name="antecedentes_texto">Aquí vas a ver los antecedentes por pariente y por especialidad.</string>
     <string name="arbol_titulo">Árbol genealógico</string>
@@ -165,7 +164,52 @@
     <string name="vinculo_error_titulo">No se pudo vincular</string>
     <string name="vinculo_quedo_guardada">%1$s quedó en la lista de personas, sin vincular. No necesitas crearla otra vez.</string>
 
+    <!-- Agregar documentos -->
+    <string name="agregar_boton">Agregar</string>
+    <string name="agregar_titulo">Agregar documento</string>
+    <string name="agregar_tomar_foto">Tomar foto</string>
+    <string name="agregar_elegir_imagen">Elegir imagen</string>
+    <string name="agregar_elegir_pdf">Elegir PDF</string>
+    <string name="agregar_sin_app">No se pudo abrir esa opción en este celular. Prueba con otra.</string>
+    <string name="documento_preparando">Preparando el archivo…</string>
+    <string name="documento_recuperado">Este documento quedó sin guardar la última vez. Revisa los datos y guárdalo.</string>
+    <string name="documento_pdf">PDF</string>
+    <string name="documento_foto">Foto</string>
+    <string name="documento_titulo">Título</string>
+    <string name="documento_titulo_con_fecha">Documento del %1$s</string>
+    <string name="documento_titulo_sin_fecha">Documento</string>
+    <string name="documento_tipo">Tipo</string>
+    <string name="documento_fecha">Fecha del documento</string>
+    <string name="documento_sin_fecha">Sin fecha</string>
+    <string name="documento_especialidad">Especialidad</string>
+    <string name="documento_privado">Privado</string>
+    <string name="documento_privado_detalle">Solo lo ven los administradores de este paciente.</string>
+    <string name="documento_elegir_paciente">Elige un paciente</string>
+    <string name="documento_sin_pacientes">Agrega primero un paciente</string>
+    <string name="documento_descartar_titulo">¿Descartar este documento?</string>
+    <string name="documento_descartar_texto">Todavía no se ha guardado. Si es una foto que acabas de tomar aquí, se va a perder.</string>
+    <string name="documento_descartar">Descartar</string>
+    <string name="documento_reintentar">Intentar de nuevo</string>
+    <string name="documento_guardado">Documento guardado en este celular.</string>
+    <string name="documento_seguir">Seguir aquí</string>
+    <string name="documento_error_descartar">No se pudo descartar. Intenta de nuevo.</string>
+    <string name="documento_error_opciones">No se pudieron leer los pacientes y los tipos. Cierra la app y ábrela de nuevo: el archivo se conserva.</string>
+    <string name="documentos_vacio">Todavía no hay documentos de este paciente. Agrega el primero con el botón Agregar.</string>
+    <string name="estado_guardado_local">Guardado en este celular</string>
+    <string name="estado_subiendo">Subiendo</string>
+    <string name="estado_en_cola_ia">En espera de análisis</string>
+    <string name="estado_procesando">Procesando</string>
+    <string name="estado_por_confirmar">Por confirmar</string>
+    <string name="estado_listo">Listo</string>
+    <string name="estado_error">Con error</string>
+
     <!-- Errores del dominio -->
+    <string name="error_titulo_obligatorio">Escribe un título.</string>
+    <string name="error_formato_no_permitido">Este archivo no es un PDF ni una imagen que el celular pueda leer.</string>
+    <string name="error_archivo_vacio">El archivo está vacío.</string>
+    <string name="error_archivo_muy_grande">El archivo pesa más de 50 MB, que es el máximo permitido.</string>
+    <string name="error_espacio_insuficiente">No hay suficiente espacio en el celular. Libera un poco e intenta de nuevo.</string>
+    <string name="error_archivo_ilegible">No se pudo leer el archivo. Vuelve a elegirlo o a compartirlo.</string>
     <string name="error_guardar">No se pudo guardar. Intenta de nuevo.</string>
     <string name="error_sin_permiso">No tienes permiso para hacer este cambio.</string>
     <string name="error_no_encontrado">No encontramos a esta persona.</string>

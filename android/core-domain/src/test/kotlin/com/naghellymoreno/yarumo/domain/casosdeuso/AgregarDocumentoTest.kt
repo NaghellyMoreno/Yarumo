@@ -1,9 +1,9 @@
 package com.naghellymoreno.yarumo.domain.casosdeuso
 
 import com.naghellymoreno.yarumo.domain.falsos.ADMINISTRADOR
+import com.naghellymoreno.yarumo.domain.falsos.AlmacenArchivosEnMemoria
 import com.naghellymoreno.yarumo.domain.falsos.CARDIOLOGIA
 import com.naghellymoreno.yarumo.domain.falsos.COLABORADOR
-import com.naghellymoreno.yarumo.domain.falsos.GeneradorIdSecuencial
 import com.naghellymoreno.yarumo.domain.falsos.LABORATORIO
 import com.naghellymoreno.yarumo.domain.falsos.LECTOR
 import com.naghellymoreno.yarumo.domain.falsos.RelojFijo
@@ -15,6 +15,7 @@ import com.naghellymoreno.yarumo.domain.falsos.personaFicticia
 import com.naghellymoreno.yarumo.domain.falsos.uuidFicticio
 import com.naghellymoreno.yarumo.domain.falsos.valorExitoso
 import com.naghellymoreno.yarumo.domain.modelo.Actor
+import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.EspecialidadId
 import com.naghellymoreno.yarumo.domain.modelo.EstadoProceso
 import com.naghellymoreno.yarumo.domain.modelo.FormatoArchivo
@@ -23,6 +24,8 @@ import com.naghellymoreno.yarumo.domain.modelo.TipoDocumentoId
 import com.naghellymoreno.yarumo.domain.resultado.Campo
 import com.naghellymoreno.yarumo.domain.resultado.Entidad
 import com.naghellymoreno.yarumo.domain.resultado.ErrorDominio
+import com.naghellymoreno.yarumo.domain.soporte.ArchivoPreparado
+import java.io.IOException
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -32,26 +35,28 @@ class AgregarDocumentoTest {
     private val hoy = RelojFijo().hoy()
     private val personas = RepositorioPersonasEnMemoria()
     private val documentos = RepositorioDocumentosEnMemoria()
+    private val archivos = AlmacenArchivosEnMemoria()
     private val agregar = AgregarDocumento(
         documentos,
         personas,
         RepositorioEspecialidadesEnMemoria(),
-        GeneradorIdSecuencial(),
+        archivos,
         RelojFijo(),
     )
     private val paciente = personaFicticia(1, esPaciente = true)
     private val metadatos = MetadatosDocumento(CARDIOLOGIA, LABORATORIO, "Hemograma")
-    private val archivo = AgregarDocumento.Archivo("ficticio/a.pdf", "application/pdf", 1_000, "sha-ficticio")
+    private val archivo = ArchivoPreparado(DocumentoId(uuidFicticio(50)), FormatoArchivo.PDF, 1_000, "sha-ficticio")
 
     private suspend fun assertRechaza(
         error: ErrorDominio,
         actor: Actor = ADMINISTRADOR,
         metadatos: MetadatosDocumento = this.metadatos,
-        archivo: AgregarDocumento.Archivo = this.archivo,
+        archivo: ArchivoPreparado = this.archivo,
     ) {
         personas.guardar(paciente)
         assertFallo(error, agregar(actor, paciente.id, metadatos, archivo))
         assertTrue(documentos.todos.isEmpty(), "No debe guardar nada si falla")
+        assertTrue(archivos.confirmados.isEmpty(), "El archivo debe seguir como borrador")
     }
 
     @Test
@@ -63,23 +68,32 @@ class AgregarDocumentoTest {
         assertEquals(EstadoProceso.GUARDADO_LOCAL, documento.estadoProceso)
         assertEquals(metadatos, documento.metadatos)
         assertEquals(COLABORADOR.usuarioId, documento.creadoPor)
-        assertEquals(archivo.ruta, documento.rutaArchivo)
+        assertEquals(archivo.id, documento.id)
+        assertEquals("documentos/${archivo.id.valor}", documento.rutaArchivo)
         assertEquals(archivo.sha256, documento.sha256)
         assertEquals(listOf(documento), documentos.todos)
     }
 
     @Test
-    fun `acepta PDF JPEG y PNG`() = runTest {
+    fun `si falla la fila conserva el archivo y se puede repetir`() = runTest {
         personas.guardar(paciente)
-        val formatos = listOf("application/pdf", "image/jpeg", "IMAGE/PNG").map {
-            agregar(ADMINISTRADOR, paciente.id, metadatos, archivo.copy(mime = it)).valorExitoso().formato
-        }
-        assertEquals(listOf(FormatoArchivo.PDF, FormatoArchivo.JPEG, FormatoArchivo.PNG), formatos)
+        documentos.fallarAlAgregar = true
+        val fallo = runCatching { agregar(ADMINISTRADOR, paciente.id, metadatos, archivo) }
+        assertTrue(fallo.exceptionOrNull() is IOException)
+        assertEquals(setOf(archivo.id), archivos.confirmados)
+
+        documentos.fallarAlAgregar = false
+        agregar(ADMINISTRADOR, paciente.id, metadatos, archivo).valorExitoso()
+        assertEquals(1, documentos.todos.size)
     }
 
     @Test
-    fun `rechaza otros formatos`() = runTest {
-        assertRechaza(ErrorDominio.FormatoNoPermitido, archivo = archivo.copy(mime = "image/heic"))
+    fun `repetir un guardado que ya terminó no duplica ni cambia el documento`() = runTest {
+        personas.guardar(paciente)
+        val primero = agregar(ADMINISTRADOR, paciente.id, metadatos, archivo).valorExitoso()
+        val segundo = agregar(ADMINISTRADOR, paciente.id, metadatos.copy(titulo = "Otro"), archivo).valorExitoso()
+        assertEquals(primero, segundo)
+        assertEquals(listOf(primero), documentos.todos)
     }
 
     @Test

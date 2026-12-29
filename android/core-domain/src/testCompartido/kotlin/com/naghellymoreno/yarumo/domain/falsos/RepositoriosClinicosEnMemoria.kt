@@ -18,6 +18,7 @@ import com.naghellymoreno.yarumo.domain.repositorio.RepositorioDocumentos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPendientes
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPersonas
+import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -38,6 +39,7 @@ class RepositorioEspecialidadesEnMemoria : RepositorioEspecialidades {
 }
 
 class RepositorioDocumentosEnMemoria : RepositorioDocumentos {
+    var fallarAlAgregar = false
     private val documentos = MutableStateFlow<Map<DocumentoId, Documento>>(emptyMap())
     val todos get() = documentos.value.values.toList()
 
@@ -48,8 +50,12 @@ class RepositorioDocumentosEnMemoria : RepositorioDocumentos {
     override fun observarDelPaciente(pacienteId: PersonaId): Flow<List<Documento>> =
         documentos.map { mapa -> mapa.values.filter { it.pacienteId == pacienteId } }
 
-    override suspend fun agregar(documento: Documento) =
+    override suspend fun estaRegistrado(id: DocumentoId): Boolean = id in documentos.value
+
+    override suspend fun agregar(documento: Documento) {
+        if (fallarAlAgregar) throw IOException("Fallo simulado")
         documentos.update { it + (documento.id to documento) }
+    }
 
     override suspend fun actualizarMetadatos(id: DocumentoId, metadatos: MetadatosDocumento) =
         documentos.update { it + (id to it.getValue(id).copy(metadatos = metadatos)) }

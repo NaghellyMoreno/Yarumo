@@ -15,6 +15,9 @@ interface RepositorioDocumentos {
 
     fun observarDelPaciente(pacienteId: PersonaId): Flow<List<Documento>>
 
+    /** También cuenta los eliminados: su archivo sigue siendo de un documento. */
+    suspend fun estaRegistrado(id: DocumentoId): Boolean
+
     suspend fun agregar(documento: Documento)
 
     /** Escribe solo los metadatos, para no pisar el estado que cambia la sincronización. */

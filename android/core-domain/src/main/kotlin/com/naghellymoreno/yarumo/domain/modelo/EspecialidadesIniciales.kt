@@ -20,5 +20,8 @@ val ESPECIALIDADES_INICIALES: List<Especialidad> = listOf(
     especialidad("00000000-0000-7000-8000-000000000109", "General / Otras", 9),
 )
 
+/** La que se propone al agregar un documento: "General / Otras". */
+val ESPECIALIDAD_GENERAL: EspecialidadId = ESPECIALIDADES_INICIALES.last().id
+
 private fun especialidad(id: String, nombre: String, orden: Int) =
     Especialidad(EspecialidadId(UUID.fromString(id)), nombre, orden)

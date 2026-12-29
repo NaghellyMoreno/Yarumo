@@ -2,12 +2,14 @@ package com.naghellymoreno.yarumo.data.repositorio
 
 import com.naghellymoreno.yarumo.data.soporte.ModelosFicticios
 import com.naghellymoreno.yarumo.domain.modelo.TIPOS_DOCUMENTO_INICIALES
+import java.time.Instant
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RepositorioDocumentosRoomTest : PruebaDeRepositorio() {
@@ -47,6 +49,15 @@ class RepositorioDocumentosRoomTest : PruebaDeRepositorio() {
         }
         assertEquals(documento, repositorio.observar(documento.id).first())
         assertEquals(1, outbox().size)
+    }
+
+    @Test
+    fun unDocumentoEliminadoSigueRegistrado() = runTest {
+        assertFalse(repositorio.estaRegistrado(documento.id))
+        repositorio.agregar(documento)
+        assertTrue(repositorio.estaRegistrado(documento.id))
+        base.documentoDao().eliminar(documento.id.valor, Instant.EPOCH)
+        assertTrue(repositorio.estaRegistrado(documento.id))
     }
 
     @Test
