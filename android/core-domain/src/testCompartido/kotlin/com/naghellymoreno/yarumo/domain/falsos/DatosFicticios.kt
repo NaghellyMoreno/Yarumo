@@ -8,11 +8,8 @@ import com.naghellymoreno.yarumo.domain.modelo.PersonaId
 import com.naghellymoreno.yarumo.domain.modelo.Rol
 import com.naghellymoreno.yarumo.domain.modelo.Sexo
 import com.naghellymoreno.yarumo.domain.modelo.UsuarioId
-import com.naghellymoreno.yarumo.domain.resultado.ErrorDominio
-import com.naghellymoreno.yarumo.domain.resultado.Resultado
 import java.time.LocalDate
 import java.util.UUID
-import org.junit.jupiter.api.Assertions.assertEquals
 
 // Los ids usan otro rango que GeneradorIdSecuencial para que nunca coincidan.
 fun uuidFicticio(numero: Long): UUID = UUID(1, numero)
@@ -42,11 +39,3 @@ fun personaFicticia(
     esPaciente = esPaciente,
     notas = null,
 )
-
-fun assertFallo(esperado: ErrorDominio, resultado: Resultado<*>) =
-    assertEquals(Resultado.Fallo(esperado), resultado)
-
-fun <T> Resultado<T>.valorExitoso(): T = when (this) {
-    is Resultado.Exito -> valor
-    is Resultado.Fallo -> throw AssertionError("Se esperaba éxito y falló con $error")
-}

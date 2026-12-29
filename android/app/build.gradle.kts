@@ -16,6 +16,7 @@ android {
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     androidResources {
@@ -54,9 +55,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    // Almacén, hash y reloj falsos que comparte con las pruebas del dominio.
+    // Repositorios, almacenes y reloj falsos que comparte con las pruebas del dominio.
     sourceSets {
-        getByName("test").kotlin.directories.add("../core-domain/src/testCompartido/kotlin")
+        listOf("test", "androidTest").forEach {
+            getByName(it).kotlin.directories.add("../core-domain/src/testCompartido/kotlin")
+        }
     }
 
     testOptions {
@@ -87,4 +90,11 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
     testRuntimeOnly(libs.junit.platform.launcher)
+
+    // Pruebas de Compose en el celular (T-14). El manifiesto agrega una actividad vacía solo a debug.
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.espresso.core)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

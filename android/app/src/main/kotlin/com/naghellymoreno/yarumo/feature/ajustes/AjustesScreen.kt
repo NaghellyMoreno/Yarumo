@@ -13,13 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -45,6 +42,8 @@ import com.naghellymoreno.yarumo.domain.seguridad.TiempoBloqueo
 import com.naghellymoreno.yarumo.feature.bloqueo.AvisoHuella
 import com.naghellymoreno.yarumo.feature.bloqueo.PantallaSobreTodo
 import com.naghellymoreno.yarumo.feature.bloqueo.pedirHuella
+import com.naghellymoreno.yarumo.ui.components.Interruptor
+import com.naghellymoreno.yarumo.ui.components.Opcion
 
 /** Por ahora solo la sección de bloqueo; las demás llegan con sus tareas. */
 @Composable
@@ -159,63 +158,6 @@ fun AjustesScreen(
                 },
             )
         }
-    }
-}
-
-@Composable
-private fun Opcion(
-    @StringRes titulo: Int,
-    @StringRes detalle: Int?,
-    modifier: Modifier = Modifier,
-    control: @Composable () -> Unit = {},
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = 64.dp)
-            .padding(horizontal = 24.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(stringResource(titulo), style = MaterialTheme.typography.bodyLarge)
-            if (detalle != null) {
-                Text(
-                    text = stringResource(detalle),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        control()
-    }
-}
-
-/** Toda la fila es el control: así TalkBack lee el título junto con su estado. */
-@Composable
-private fun Interruptor(
-    @StringRes titulo: Int,
-    @StringRes detalle: Int,
-    activo: Boolean,
-    habilitado: Boolean,
-    onCambio: (Boolean) -> Unit,
-) {
-    Opcion(
-        titulo = titulo,
-        detalle = detalle,
-        modifier = Modifier.toggleable(activo, enabled = habilitado, role = Role.Switch, onValueChange = onCambio),
-    ) {
-        Switch(
-            checked = activo,
-            onCheckedChange = null,
-            enabled = habilitado,
-            // El borde neutro separa el verde suave del fondo (3:1).
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
-                checkedBorderColor = MaterialTheme.colorScheme.outline,
-            ),
-        )
     }
 }
 

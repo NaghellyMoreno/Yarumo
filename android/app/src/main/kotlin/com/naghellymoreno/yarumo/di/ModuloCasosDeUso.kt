@@ -5,13 +5,24 @@ import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarTiempoBloqueo
 import com.naghellymoreno.yarumo.domain.casosdeuso.ConfigurarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.ConsultarEspera
+import com.naghellymoreno.yarumo.domain.casosdeuso.CrearGrupoFamiliar
+import com.naghellymoreno.yarumo.domain.casosdeuso.CrearPersona
 import com.naghellymoreno.yarumo.domain.casosdeuso.DesactivarHuella
+import com.naghellymoreno.yarumo.domain.casosdeuso.EditarPersona
+import com.naghellymoreno.yarumo.domain.casosdeuso.ElegirPaciente
+import com.naghellymoreno.yarumo.domain.casosdeuso.MarcarComoPaciente
 import com.naghellymoreno.yarumo.domain.casosdeuso.PermitirCapturas
+import com.naghellymoreno.yarumo.domain.casosdeuso.RegistrarPareja
 import com.naghellymoreno.yarumo.domain.casosdeuso.VerificarPin
+import com.naghellymoreno.yarumo.domain.casosdeuso.VincularProgenitor
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioFiliaciones
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPersonas
 import com.naghellymoreno.yarumo.domain.seguridad.AlmacenSeguridad
 import com.naghellymoreno.yarumo.domain.seguridad.HashPin
 import com.naghellymoreno.yarumo.domain.seguridad.PoliticaBloqueo
 import com.naghellymoreno.yarumo.domain.seguridad.PoliticaIntentos
+import com.naghellymoreno.yarumo.domain.sesion.AlmacenSesion
+import com.naghellymoreno.yarumo.domain.soporte.GeneradorId
 import com.naghellymoreno.yarumo.domain.soporte.Reloj
 import com.naghellymoreno.yarumo.feature.bloqueo.ControlBloqueo
 import com.naghellymoreno.yarumo.feature.bloqueo.DisponibilidadHuella
@@ -69,4 +80,33 @@ object ModuloCasosDeUso {
 
     @Provides
     fun permitirCapturas(almacen: AlmacenSeguridad) = PermitirCapturas(almacen)
+
+    @Provides
+    fun crearGrupoFamiliar(almacen: AlmacenSesion, personas: RepositorioPersonas, ids: GeneradorId) =
+        CrearGrupoFamiliar(almacen, personas, ids)
+
+    @Provides
+    fun elegirPaciente(almacen: AlmacenSesion, personas: RepositorioPersonas) = ElegirPaciente(almacen, personas)
+
+    @Provides
+    fun crearPersona(personas: RepositorioPersonas, ids: GeneradorId, reloj: Reloj) = CrearPersona(personas, ids, reloj)
+
+    @Provides
+    fun editarPersona(personas: RepositorioPersonas, filiaciones: RepositorioFiliaciones, reloj: Reloj) =
+        EditarPersona(personas, filiaciones, reloj)
+
+    @Provides
+    fun marcarComoPaciente(personas: RepositorioPersonas, ids: GeneradorId) = MarcarComoPaciente(personas, ids)
+
+    @Provides
+    fun vincularProgenitor(personas: RepositorioPersonas, filiaciones: RepositorioFiliaciones, ids: GeneradorId) =
+        VincularProgenitor(personas, filiaciones, ids)
+
+    @Provides
+    fun registrarPareja(
+        personas: RepositorioPersonas,
+        filiaciones: RepositorioFiliaciones,
+        ids: GeneradorId,
+        reloj: Reloj,
+    ) = RegistrarPareja(personas, filiaciones, ids, reloj)
 }

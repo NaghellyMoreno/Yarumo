@@ -22,6 +22,7 @@ enum class DestinoMenu(
     @StringRes val etiqueta: Int,
 ) {
     SELECTOR_PACIENTE(Ruta.SelectorPaciente, R.string.selector_paciente_titulo),
+    PERSONAS(Ruta.Personas, R.string.personas_titulo),
     ANTECEDENTES(Ruta.Antecedentes, R.string.antecedentes_titulo),
     ARBOL(Ruta.Arbol, R.string.arbol_titulo),
     FAMILIA(Ruta.Familia, R.string.familia_titulo),

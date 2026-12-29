@@ -7,7 +7,6 @@ import com.naghellymoreno.yarumo.domain.modelo.PersonaId
 import com.naghellymoreno.yarumo.domain.modelo.Sexo
 import com.naghellymoreno.yarumo.domain.politica.PoliticaAcceso
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPersonas
-import com.naghellymoreno.yarumo.domain.resultado.Campo
 import com.naghellymoreno.yarumo.domain.resultado.Entidad
 import com.naghellymoreno.yarumo.domain.resultado.ErrorDominio
 import com.naghellymoreno.yarumo.domain.resultado.Resultado
@@ -35,7 +34,13 @@ class CrearPersona(
 
     suspend operator fun invoke(actor: Actor, datos: Datos): Resultado<Persona> {
         if (!PoliticaAcceso.puedeEditar(actor.rol)) return Resultado.Fallo(ErrorDominio.SinPermiso)
-        validar(datos)?.let { return Resultado.Fallo(it) }
+        validarDatosPersona(
+            datos.nombres,
+            datos.fechaNacimiento,
+            datos.fallecido,
+            datos.fechaFallecimiento,
+            reloj.hoy(),
+        )?.let { return Resultado.Fallo(it) }
         if (personas.observarGrupo(datos.grupoId).first() == null) {
             return Resultado.Fallo(ErrorDominio.NoEncontrado(Entidad.GRUPO))
         }
@@ -54,22 +59,5 @@ class CrearPersona(
         )
         personas.guardar(persona)
         return Resultado.Exito(persona)
-    }
-
-    private fun validar(datos: Datos): ErrorDominio? {
-        val hoy = reloj.hoy()
-        val nacimiento = datos.fechaNacimiento
-        val fallecimiento = datos.fechaFallecimiento
-        return when {
-            datos.nombres.isBlank() -> ErrorDominio.CampoObligatorio(Campo.NOMBRES)
-            nacimiento != null && nacimiento.isAfter(hoy) ->
-                ErrorDominio.FechaFutura(Campo.FECHA_NACIMIENTO)
-            fallecimiento == null -> null
-            !datos.fallecido -> ErrorDominio.FechaFallecimientoSinFallecido
-            fallecimiento.isAfter(hoy) -> ErrorDominio.FechaFutura(Campo.FECHA_FALLECIMIENTO)
-            nacimiento != null && fallecimiento.isBefore(nacimiento) ->
-                ErrorDominio.FallecimientoAntesDeNacimiento
-            else -> null
-        }
     }
 }
