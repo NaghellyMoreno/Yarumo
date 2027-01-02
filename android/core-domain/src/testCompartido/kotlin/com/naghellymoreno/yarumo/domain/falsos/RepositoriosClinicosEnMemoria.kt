@@ -27,15 +27,26 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 
 class RepositorioEspecialidadesEnMemoria : RepositorioEspecialidades {
+    var fallarAlGuardar = false
     private val especialidades = MutableStateFlow(ESPECIALIDADES_INICIALES.associateBy { it.id })
 
-    override fun observarTodas(): Flow<List<Especialidad>> =
-        especialidades.map { mapa -> mapa.values.sortedBy { it.orden } }
+    private val ajustes = MutableStateFlow<Map<Pair<GrupoId, EspecialidadId>, Especialidad>>(emptyMap())
+
+    override fun observarDelGrupo(grupoId: GrupoId): Flow<List<Especialidad>> =
+        combine(especialidades, ajustes) { mapa, ajustadas ->
+            mapa.values.filter { it.grupoId == null || it.grupoId == grupoId }
+                .map { ajustadas[grupoId to it.id] ?: it }
+                .sortedWith(compareBy({ it.orden }, { it.nombre }))
+        }
 
     override fun observar(id: EspecialidadId): Flow<Especialidad?> = especialidades.map { it[id] }
 
-    override suspend fun guardar(especialidad: Especialidad) =
-        especialidades.update { it + (especialidad.id to especialidad) }
+    override suspend fun guardar(grupoId: GrupoId, especialidades: List<Especialidad>) {
+        if (fallarAlGuardar) throw IOException("Fallo simulado")
+        val (globales, propias) = especialidades.partition { it.grupoId == null }
+        this.especialidades.update { mapa -> mapa + propias.associateBy { it.id } }
+        ajustes.update { mapa -> mapa + globales.associateBy { grupoId to it.id } }
+    }
 }
 
 class RepositorioDocumentosEnMemoria : RepositorioDocumentos {

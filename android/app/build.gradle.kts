@@ -1,3 +1,5 @@
+import com.android.build.api.variant.HostTestBuilder
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -64,6 +66,13 @@ android {
 
     testOptions {
         unitTests.all { it.useJUnitPlatform() }
+    }
+}
+
+// Android Gradle solo prueba debug. Las de release comprueban que no lleve herramientas de prueba.
+androidComponents {
+    beforeVariants(selector().withBuildType("release")) { variante ->
+        variante.hostTests.getValue(HostTestBuilder.UNIT_TEST_TYPE).enable = true
     }
 }
 

@@ -1,6 +1,7 @@
 package com.naghellymoreno.yarumo.data.base
 
 import com.naghellymoreno.yarumo.data.soporte.BaseEnMemoria
+import com.naghellymoreno.yarumo.data.soporte.GRUPO
 import com.naghellymoreno.yarumo.domain.modelo.ESPECIALIDADES_INICIALES
 import com.naghellymoreno.yarumo.domain.modelo.TIPOS_DOCUMENTO_INICIALES
 import kotlinx.coroutines.flow.first
@@ -20,7 +21,7 @@ class SemillaCatalogosTest {
     fun siembraLasEspecialidadesDeRf02() = runTest {
         assertEquals(
             ESPECIALIDADES_INICIALES.map { listOf(it.id.valor, it.nombre, it.orden, it.activa) },
-            base.especialidadDao().observarTodas().first().map { listOf(it.id, it.nombre, it.orden, it.activa) },
+            base.especialidadDao().observarDelGrupo(GRUPO).first().map { listOf(it.id, it.nombre, it.orden, it.activa) },
         )
     }
 

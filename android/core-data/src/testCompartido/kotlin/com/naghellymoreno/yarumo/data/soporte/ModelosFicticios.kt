@@ -67,7 +67,7 @@ object ModelosFicticios {
         rol = Rol.ADMINISTRADOR,
         estado = EstadoAcceso.ACTIVO,
     )
-    val especialidad = Especialidad(EspecialidadId(id(50)), "Especialidad ficticia", 10, activa = false)
+    val especialidad = Especialidad(EspecialidadId(id(50)), "Especialidad ficticia", 10, activa = false, grupoId = grupo.id)
     val documento = Documento(
         id = DocumentoId(id(60)),
         pacienteId = persona.id,

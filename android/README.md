@@ -2,8 +2,8 @@
 
 App Android de Yarumo, en Kotlin con Jetpack Compose y Material 3.
 Por ahora tiene la navegación (T-10), el dominio (T-11), la base local cifrada (T-12), el bloqueo con
-PIN y huella (T-13), las personas, los pacientes y sus filiaciones (T-14), y los documentos en PDF y
-fotos (T-15). Las demás pantallas siguen vacías.
+PIN y huella (T-13), las personas, los pacientes y sus filiaciones (T-14), los documentos en PDF y
+fotos (T-15), y las especialidades con su detalle (T-16). Las demás pantallas siguen vacías.
 
 ## Estructura
 
@@ -37,7 +37,7 @@ sdk.dir=/Users/<tu_usuario>/Library/Android/sdk
 Desde la carpeta `android/`:
 
 ```bash
-./gradlew :core-domain:test :core-data:testDebugUnitTest :app:testDebugUnitTest assembleDebug
+./gradlew :core-domain:test :core-data:testDebugUnitTest :app:testDebugUnitTest :app:testReleaseUnitTest assembleDebug
 ```
 
 Hay un APK por arquitectura en `app/build/outputs/apk/debug/`: `arm64-v8a` para la mayoría de
@@ -105,6 +105,8 @@ Todas están en `gradle/libs.versions.toml`. Conviene subirlas juntas y con cuid
   esquema sube la versión de `YarumoDatabase` y agrega una migración con su prueba.
 - La base está cifrada con SQLCipher. Su clave se genera en el celular y se guarda cifrada con una
   llave del Android Keystore. Si la clave se pierde, la app falla y no borra la base.
+- Nunca se usa `fallbackToDestructiveMigration`. Si falta una migración o falla, la app se cierra con el
+  error y los datos quedan como estaban; `MigracionesTest` lo comprueba.
 - Los repositorios escriben con `EscrituraConOutbox`, que guarda la fila y su registro en `outbox`
   en la misma transacción.
 
@@ -131,7 +133,7 @@ Para medir cuánto tarda el PIN en el celular conectado, sin las demás pruebas:
 
 - En el primer uso la app pide el nombre del grupo familiar. `AlmacenSesion` guarda en DataStore los ids
   del usuario local, del grupo y del último paciente elegido, sin nombres. Hasta T-32, el usuario local es
-  administrador.
+  administrador; en debug se puede cambiar en Ajustes.
 - Crear una persona y vincularla son dos pasos: si el vínculo falla, la persona queda guardada y la app
   lo avisa.
 - Al editar una fecha de nacimiento se vuelve a comprobar que cada progenitor sea mayor que su hijo.
@@ -157,6 +159,21 @@ celular y luego:
 ~/Library/Android/sdk/platform-tools/adb logcat -d -s T-15
 ```
 
+## Especialidades
+
+- El catálogo combina las especialidades globales, los ajustes del grupo y las propias (ADR 0010). Solo un
+  administrador ve "Gestionar especialidades".
+- Los conteos y las listas son del paciente elegido. Los antecedentes son de toda la familia.
+
+## Herramientas de prueba
+
+Están en `app/src/debug`, con sus textos, y aparecen al final de Ajustes. En `app/src/release` su lugar está
+vacío, y `:app:testReleaseUnitTest` comprueba que no existan y que el rol siempre sea administrador.
+
+- **Ver la app como:** cambia el rol del usuario local.
+- **Cargar datos de ejemplo:** crea un paciente FICTICIO con sus parientes, documentos, pendientes y
+  antecedentes, y lo deja elegido. Repetirlo no duplica nada. Para quitarlo hay que borrar los datos de la app.
+
 ## Identidad visual
 
 - La paleta está en `ui/theme/Color.kt`, para los temas claro y oscuro. `ContrasteTest` falla si un
@@ -170,3 +187,5 @@ celular y luego:
 - Textos de interfaz en `strings.xml`, en español de Colombia.
 - Metas: Android 8.0 (API 26) o superior, APK < 40 MB, fluido con 2 GB de RAM.
 - Las claves de Supabase irán en `local.properties`, que está excluido por `.gitignore`.
+- Debug se conecta siempre a Yarumo-dev, nunca a Yarumo. Hoy la app no se conecta a ningún proyecto; la tarea
+  que agregue la conexión debe incluir una prueba que lo compruebe.

@@ -11,7 +11,8 @@ data class SesionLocal(
     val usuarioId: UsuarioId,
     val grupoId: GrupoId,
     val ultimoPacienteId: PersonaId? = null,
+    /** Viene de [FuenteRol] y no se guarda. Quien creó el grupo es su administrador hasta T-32. */
+    val rol: Rol = Rol.ADMINISTRADOR,
 ) {
-    /** Quien creó el grupo es su administrador hasta que exista el inicio de sesión (T-32). */
-    val actor: Actor get() = Actor(usuarioId, Rol.ADMINISTRADOR)
+    val actor: Actor get() = Actor(usuarioId, rol)
 }

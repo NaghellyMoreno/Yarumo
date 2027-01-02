@@ -1,6 +1,7 @@
 package com.naghellymoreno.yarumo.data.soporte
 
 import com.naghellymoreno.yarumo.data.entidad.AccesoEntidad
+import com.naghellymoreno.yarumo.data.entidad.AjusteEspecialidadEntidad
 import com.naghellymoreno.yarumo.data.entidad.AntecedenteEntidad
 import com.naghellymoreno.yarumo.data.entidad.ColumnasSync
 import com.naghellymoreno.yarumo.data.entidad.DocumentoEntidad
@@ -66,8 +67,17 @@ fun pareja(id: UUID, personaAId: UUID, personaBId: UUID) =
 fun acceso(id: UUID, pacienteId: UUID = id(10), usuarioId: UUID = id(90)) =
     AccesoEntidad(id, pacienteId, usuarioId, Rol.COLABORADOR, EstadoAcceso.ACTIVO, sync())
 
-fun especialidad(id: UUID, orden: Int = 10) =
-    EspecialidadEntidad(id, "Especialidad ficticia", orden, activa = true, sync = sync())
+fun especialidad(id: UUID, orden: Int = 10, grupoId: UUID? = GRUPO, nombre: String = "Especialidad ficticia") =
+    EspecialidadEntidad(id, grupoId, nombre, orden, activa = true, sync = sync())
+
+fun ajuste(
+    id: UUID,
+    grupoId: UUID = GRUPO,
+    especialidadId: UUID = CARDIOLOGIA,
+    nombreVisible: String? = null,
+    orden: Int? = null,
+    activa: Boolean = true,
+) = AjusteEspecialidadEntidad(id, grupoId, especialidadId, nombreVisible, orden, activa, sync())
 
 fun tipoDocumento(id: UUID) =
     TipoDocumentoEntidad(id, "Tipo ficticio", esImagenDiagnostica = false, sync = sync())

@@ -56,7 +56,7 @@ class ModulosHiltTest {
         hilt.inject()
         assertFalse("Construir la base no debe pedir la clave", File(carpeta, "yarumo.clave").exists())
 
-        assertEquals(ESPECIALIDADES_INICIALES, especialidades.observarTodas().first())
+        assertEquals(ESPECIALIDADES_INICIALES, especialidades.observarDelGrupo(ModelosFicticios.grupo.id).first())
         personas.guardarPaciente(ModelosFicticios.persona, ModelosFicticios.acceso)
         assertEquals(1, accesos.observarDelPaciente(ModelosFicticios.persona.id).first().size)
         assertEquals(2, base.outboxDao().obtenerLote(10).size)

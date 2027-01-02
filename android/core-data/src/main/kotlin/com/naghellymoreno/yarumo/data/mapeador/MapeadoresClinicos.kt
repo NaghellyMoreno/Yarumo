@@ -1,5 +1,6 @@
 package com.naghellymoreno.yarumo.data.mapeador
 
+import com.naghellymoreno.yarumo.data.dao.EspecialidadDelGrupo
 import com.naghellymoreno.yarumo.data.entidad.AntecedenteEntidad
 import com.naghellymoreno.yarumo.data.entidad.ColumnasSync
 import com.naghellymoreno.yarumo.data.entidad.DocumentoEntidad
@@ -13,6 +14,7 @@ import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.Especialidad
 import com.naghellymoreno.yarumo.domain.modelo.EspecialidadId
 import com.naghellymoreno.yarumo.domain.modelo.FormatoArchivo
+import com.naghellymoreno.yarumo.domain.modelo.GrupoId
 import com.naghellymoreno.yarumo.domain.modelo.MetadatosDocumento
 import com.naghellymoreno.yarumo.domain.modelo.Pendiente
 import com.naghellymoreno.yarumo.domain.modelo.PendienteId
@@ -27,10 +29,20 @@ internal fun EspecialidadEntidad.aDominio() = Especialidad(
     nombre = nombre,
     orden = orden,
     activa = activa,
+    grupoId = grupoId?.let(::GrupoId),
+)
+
+internal fun EspecialidadDelGrupo.aDominio() = Especialidad(
+    id = EspecialidadId(id),
+    nombre = nombre,
+    orden = orden,
+    activa = activa,
+    grupoId = grupoId?.let(::GrupoId),
 )
 
 internal fun Especialidad.aEntidad(sync: ColumnasSync) = EspecialidadEntidad(
     id = id.valor,
+    grupoId = grupoId?.valor,
     nombre = nombre,
     orden = orden,
     activa = activa,

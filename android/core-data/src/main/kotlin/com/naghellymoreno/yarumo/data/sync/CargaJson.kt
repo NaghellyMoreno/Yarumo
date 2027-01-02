@@ -2,6 +2,7 @@ package com.naghellymoreno.yarumo.data.sync
 
 import com.naghellymoreno.yarumo.data.base.Convertidores
 import com.naghellymoreno.yarumo.data.entidad.AccesoEntidad
+import com.naghellymoreno.yarumo.data.entidad.AjusteEspecialidadEntidad
 import com.naghellymoreno.yarumo.data.entidad.AntecedenteEntidad
 import com.naghellymoreno.yarumo.data.entidad.ColumnasSync
 import com.naghellymoreno.yarumo.data.entidad.DocumentoEntidad
@@ -83,7 +84,15 @@ internal object CargaJson {
             put("estado", convertidores.estadoAccesoATexto(fila.estado))
         }
         is EspecialidadEntidad -> {
+            put("grupo_id", fila.grupoId?.toString())
             put("nombre", fila.nombre)
+            put("orden", fila.orden)
+            put("activa", fila.activa)
+        }
+        is AjusteEspecialidadEntidad -> {
+            put("grupo_id", fila.grupoId.toString())
+            put("especialidad_id", fila.especialidadId.toString())
+            put("nombre_visible", fila.nombreVisible)
             put("orden", fila.orden)
             put("activa", fila.activa)
         }

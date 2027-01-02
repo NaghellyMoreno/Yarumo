@@ -1,11 +1,13 @@
 package com.naghellymoreno.yarumo.data.sync
 
+import com.naghellymoreno.yarumo.data.entidad.AjusteEspecialidadEntidad
 import com.naghellymoreno.yarumo.data.entidad.ColumnasSync
 import com.naghellymoreno.yarumo.data.entidad.FilaSincronizable
 import com.naghellymoreno.yarumo.data.mapeador.aEntidad
 import com.naghellymoreno.yarumo.data.soporte.ModelosFicticios
 import java.io.File
 import java.time.Instant
+import java.util.UUID
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -32,6 +34,15 @@ class CargaJsonTest {
             "parejas" to pareja.aEntidad(sync),
             "accesos" to acceso.aEntidad(sync),
             "especialidades" to especialidad.aEntidad(sync),
+            "ajustes_especialidad" to AjusteEspecialidadEntidad(
+                id = UUID(0, 1),
+                grupoId = grupo.id.valor,
+                especialidadId = especialidad.id.valor,
+                nombreVisible = null,
+                orden = null,
+                activa = true,
+                sync = sync,
+            ),
             "documentos" to documento.aEntidad(sync),
             "pendientes" to pendiente.aEntidad(sync, extraccionId = null),
             "antecedentes" to antecedente.aEntidad(sync),

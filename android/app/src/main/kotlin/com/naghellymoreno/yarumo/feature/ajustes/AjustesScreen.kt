@@ -42,6 +42,7 @@ import com.naghellymoreno.yarumo.domain.seguridad.TiempoBloqueo
 import com.naghellymoreno.yarumo.feature.bloqueo.AvisoHuella
 import com.naghellymoreno.yarumo.feature.bloqueo.PantallaSobreTodo
 import com.naghellymoreno.yarumo.feature.bloqueo.pedirHuella
+import com.naghellymoreno.yarumo.feature.depuracion.HerramientasDepuracion
 import com.naghellymoreno.yarumo.ui.components.Interruptor
 import com.naghellymoreno.yarumo.ui.components.Opcion
 
@@ -131,6 +132,8 @@ fun AjustesScreen(
             habilitado = true,
             onCambio = viewModel::permitirCapturas,
         )
+        // Vacío en release: cada tipo de compilación tiene su propia versión.
+        HerramientasDepuracion()
     }
 
     if (eligiendoTiempo) {

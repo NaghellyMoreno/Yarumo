@@ -162,7 +162,7 @@ private fun Datos(detalle: DetallePersonaViewModel.Estado.Detalle) {
 }
 
 @Composable
-private fun Dato(@StringRes titulo: Int, valor: String) {
+internal fun Dato(@StringRes titulo: Int, valor: String) {
     Column(Modifier.semantics(mergeDescendants = true) {}) {
         Text(
             text = stringResource(titulo),

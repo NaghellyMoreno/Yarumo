@@ -3,16 +3,22 @@ package com.naghellymoreno.yarumo.ui
 import androidx.annotation.StringRes
 import com.naghellymoreno.yarumo.R
 import com.naghellymoreno.yarumo.domain.resultado.Campo
+import com.naghellymoreno.yarumo.domain.resultado.Entidad
 import com.naghellymoreno.yarumo.domain.resultado.ErrorDominio
 
 /** Texto para cada regla incumplida en personas, filiaciones y documentos. */
 @StringRes
 internal fun ErrorDominio.texto(): Int = when (this) {
     ErrorDominio.SinPermiso -> R.string.error_sin_permiso
-    is ErrorDominio.NoEncontrado -> R.string.error_no_encontrado
+    is ErrorDominio.NoEncontrado -> when (entidad) {
+        Entidad.DOCUMENTO -> R.string.error_documento_no_encontrado
+        Entidad.ESPECIALIDAD -> R.string.error_especialidad_no_encontrada
+        else -> R.string.error_no_encontrado
+    }
     is ErrorDominio.CampoObligatorio -> when (campo) {
         Campo.NOMBRES -> R.string.error_nombres_obligatorios
         Campo.NOMBRE_GRUPO -> R.string.error_grupo_obligatorio
+        Campo.NOMBRE_ESPECIALIDAD -> R.string.error_especialidad_obligatoria
         Campo.TITULO -> R.string.error_titulo_obligatorio
         else -> R.string.error_guardar
     }
@@ -25,6 +31,8 @@ internal fun ErrorDominio.texto(): Int = when (this) {
     ErrorDominio.CicloEnFiliacion -> R.string.error_ciclo
     ErrorDominio.ProgenitorNoEsMayor -> R.string.error_progenitor_no_es_mayor
     ErrorDominio.ParejaVigenteRepetida -> R.string.error_pareja_repetida
+    ErrorDominio.EspecialidadRepetida -> R.string.error_especialidad_repetida
+    ErrorDominio.EspecialidadGeneralObligatoria -> R.string.error_especialidad_general
     ErrorDominio.FormatoNoPermitido -> R.string.error_formato_no_permitido
     ErrorDominio.ArchivoVacio -> R.string.error_archivo_vacio
     is ErrorDominio.ArchivoMuyGrande -> R.string.error_archivo_muy_grande

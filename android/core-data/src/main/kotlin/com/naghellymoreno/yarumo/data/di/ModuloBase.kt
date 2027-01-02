@@ -8,6 +8,7 @@ import com.naghellymoreno.yarumo.data.cifrado.AlmacenClaveBase
 import com.naghellymoreno.yarumo.data.cifrado.CifradorKeystore
 import com.naghellymoreno.yarumo.data.cifrado.FabricaBaseCifrada
 import com.naghellymoreno.yarumo.data.dao.AccesoDao
+import com.naghellymoreno.yarumo.data.dao.AjusteEspecialidadDao
 import com.naghellymoreno.yarumo.data.dao.AntecedenteDao
 import com.naghellymoreno.yarumo.data.dao.CursorSyncDao
 import com.naghellymoreno.yarumo.data.dao.DocumentoDao
@@ -67,6 +68,9 @@ internal object ModuloBase {
 
     @Provides
     fun especialidadDao(base: YarumoDatabase): EspecialidadDao = base.especialidadDao()
+
+    @Provides
+    fun ajusteEspecialidadDao(base: YarumoDatabase): AjusteEspecialidadDao = base.ajusteEspecialidadDao()
 
     @Provides
     fun tipoDocumentoDao(base: YarumoDatabase): TipoDocumentoDao = base.tipoDocumentoDao()

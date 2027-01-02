@@ -11,12 +11,16 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.PersonaId
 import com.naghellymoreno.yarumo.feature.ajustes.AjustesScreen
 import com.naghellymoreno.yarumo.feature.antecedentes.AntecedentesScreen
 import com.naghellymoreno.yarumo.feature.arbol.ArbolScreen
 import com.naghellymoreno.yarumo.feature.archivos.ArchivosScreen
+import com.naghellymoreno.yarumo.feature.documentos.DetalleDocumentoScreen
 import com.naghellymoreno.yarumo.feature.documentos.FormularioDocumentoScreen
+import com.naghellymoreno.yarumo.feature.especialidades.CatalogoEspecialidadesScreen
+import com.naghellymoreno.yarumo.feature.especialidades.DetalleEspecialidadScreen
 import com.naghellymoreno.yarumo.feature.especialidades.EspecialidadesScreen
 import com.naghellymoreno.yarumo.feature.familia.FamiliaScreen
 import com.naghellymoreno.yarumo.feature.inicio.InicioPacienteScreen
@@ -51,9 +55,17 @@ fun YarumoNavHost(
                 onAgregarPaciente = { navController.navigate(Ruta.FormularioPersona(comoPaciente = true)) },
             )
         }
-        composable<Ruta.Especialidades> { EspecialidadesScreen() }
+        composable<Ruta.Especialidades> {
+            EspecialidadesScreen(
+                onEspecialidad = { navController.navigate(Ruta.DetalleEspecialidad(it.valor.toString())) },
+                onGestionar = { navController.navigate(Ruta.CatalogoEspecialidades) { launchSingleTop = true } },
+            )
+        }
+        composable<Ruta.DetalleEspecialidad> { DetalleEspecialidadScreen(onDocumento = navController::irADocumento) }
+        composable<Ruta.CatalogoEspecialidades> { CatalogoEspecialidadesScreen() }
         composable<Ruta.Pendientes> { PendientesScreen() }
-        composable<Ruta.Archivos> { ArchivosScreen() }
+        composable<Ruta.Archivos> { ArchivosScreen(onDocumento = navController::irADocumento) }
+        composable<Ruta.DetalleDocumento> { DetalleDocumentoScreen() }
         composable<Ruta.Antecedentes> { AntecedentesScreen() }
         composable<Ruta.Arbol> { ArbolScreen() }
         composable<Ruta.Familia> { FamiliaScreen() }
@@ -100,6 +112,9 @@ fun YarumoNavHost(
         }
     }
 }
+
+private fun NavHostController.irADocumento(id: DocumentoId) =
+    navigate(Ruta.DetalleDocumento(id.valor.toString())) { launchSingleTop = true }
 
 private const val PERSONA_CREADA = "personaCreada"
 

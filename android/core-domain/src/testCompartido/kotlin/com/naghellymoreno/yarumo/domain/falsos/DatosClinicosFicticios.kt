@@ -1,11 +1,15 @@
 package com.naghellymoreno.yarumo.domain.falsos
 
+import com.naghellymoreno.yarumo.domain.modelo.Antecedente
+import com.naghellymoreno.yarumo.domain.modelo.AntecedenteId
 import com.naghellymoreno.yarumo.domain.modelo.Documento
 import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.ESPECIALIDADES_INICIALES
+import com.naghellymoreno.yarumo.domain.modelo.EspecialidadId
 import com.naghellymoreno.yarumo.domain.modelo.EstadoPendiente
 import com.naghellymoreno.yarumo.domain.modelo.EstadoProceso
 import com.naghellymoreno.yarumo.domain.modelo.FormatoArchivo
+import com.naghellymoreno.yarumo.domain.modelo.FuenteAntecedente
 import com.naghellymoreno.yarumo.domain.modelo.MetadatosDocumento
 import com.naghellymoreno.yarumo.domain.modelo.Pendiente
 import com.naghellymoreno.yarumo.domain.modelo.PendienteId
@@ -23,10 +27,11 @@ fun documentoFicticio(
     pacienteId: PersonaId,
     privado: Boolean = false,
     estado: EstadoProceso = EstadoProceso.GUARDADO_LOCAL,
+    especialidadId: EspecialidadId = CARDIOLOGIA,
 ) = Documento(
     id = DocumentoId(uuidFicticio(numero)),
     pacienteId = pacienteId,
-    metadatos = MetadatosDocumento(CARDIOLOGIA, LABORATORIO, "Documento $numero", privado = privado),
+    metadatos = MetadatosDocumento(especialidadId, LABORATORIO, "Documento $numero", privado = privado),
     rutaArchivo = "ficticio/$numero.pdf",
     formato = FormatoArchivo.PDF,
     tamanoBytes = 1_000,
@@ -41,10 +46,11 @@ fun pendienteFicticio(
     pacienteId: PersonaId,
     fechaHora: Instant? = null,
     estado: EstadoPendiente = EstadoPendiente.PENDIENTE,
+    especialidadId: EspecialidadId = CARDIOLOGIA,
 ) = Pendiente(
     id = PendienteId(uuidFicticio(numero)),
     pacienteId = pacienteId,
-    especialidadId = CARDIOLOGIA,
+    especialidadId = especialidadId,
     tipo = TipoPendiente.CITA,
     titulo = "Pendiente $numero",
     fechaHora = fechaHora,
@@ -52,4 +58,23 @@ fun pendienteFicticio(
     notas = null,
     estado = estado,
     documentoOrigenId = null,
+)
+
+fun antecedenteFicticio(
+    numero: Long,
+    personaId: PersonaId,
+    especialidadId: EspecialidadId = CARDIOLOGIA,
+    privado: Boolean = false,
+) = Antecedente(
+    id = AntecedenteId(uuidFicticio(numero)),
+    personaId = personaId,
+    condicion = "Condición $numero",
+    cie10 = null,
+    edadDiagnostico = null,
+    especialidadId = especialidadId,
+    causaMuerte = false,
+    fuente = FuenteAntecedente.RELATO_FAMILIAR,
+    documentoId = null,
+    privado = privado,
+    notas = null,
 )
