@@ -3,14 +3,14 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(19);
+select plan(20);
 
 select tables_are('public', array[
   'grupos_familiares', 'perfiles', 'personas', 'filiaciones', 'parejas', 'accesos',
-  'invitaciones', 'especialidades', 'tipos_documento', 'documentos', 'grabaciones',
+  'invitaciones', 'especialidades', 'ajustes_especialidad', 'tipos_documento', 'documentos', 'grabaciones',
   'extracciones', 'procedimientos', 'pendientes', 'antecedentes', 'resumenes',
   'trabajos_ia', 'auditoria'
-], 'Existen las 18 tablas de 7.1 y ninguna otra');
+], 'Existen las 19 tablas de 7.1 y ninguna otra');
 
 -- Los nombres deben ser idénticos a los de Room y a los de la sección 7.1.
 select columns_are('public', 'grupos_familiares', array[
@@ -41,8 +41,12 @@ select columns_are('public', 'invitaciones', array[
   'id', 'paciente_id', 'rol', 'codigo_hash', 'vence_en', 'usada_por', 'usada_en'
 ]);
 select columns_are('public', 'especialidades', array[
-  'id', 'nombre', 'orden', 'activa', 'creado_en', 'actualizado_en', 'eliminado_en',
+  'id', 'grupo_id', 'nombre', 'orden', 'activa', 'creado_en', 'actualizado_en', 'eliminado_en',
   'version', 'seq_servidor'
+]);
+select columns_are('public', 'ajustes_especialidad', array[
+  'id', 'grupo_id', 'especialidad_id', 'nombre_visible', 'orden', 'activa', 'creado_en',
+  'actualizado_en', 'eliminado_en', 'version', 'seq_servidor'
 ]);
 select columns_are('public', 'tipos_documento', array[
   'id', 'nombre', 'es_imagen_diagnostica', 'creado_en', 'actualizado_en', 'eliminado_en',

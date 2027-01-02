@@ -44,7 +44,7 @@ select isnt_empty(
 
 select is(
   (select count(*) from information_schema.columns where table_schema = 'public' and column_name = 'seq_servidor'),
-  15::bigint, 'Hay 15 tablas sincronizables');
+  16::bigint, 'Hay 16 tablas sincronizables');
 
 select is_empty(
   $$select col.table_name, esperado.nombre

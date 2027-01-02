@@ -20,3 +20,5 @@ Archivo `NNNN-titulo-corto.md` con: estado, fecha, referencia, **Contexto**,
 | [0006](0006-monolito-modular.md) | Monolito modular |
 | [0007](0007-cifrado-extremo-a-extremo-aplazado.md) | Cifrado de extremo a extremo: aplazado |
 | [0008](0008-pocos-modulos-gradle.md) | Pocos módulos Gradle al inicio |
+| 0009 | Reservado para la decisión de modelos de IA (T-07) |
+| [0010](0010-especialidades-por-grupo.md) | Especialidades por grupo |

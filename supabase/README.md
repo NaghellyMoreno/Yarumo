@@ -73,7 +73,7 @@ supabase db reset --remote=xigfsdrgzesdihvfukbc
 ## Permisos
 
 L = leer, I = insertar, U = actualizar. Ningún cliente tiene DELETE y el anónimo no
-tiene nada. Las pruebas `08`, `09` y `13` recorren esta matriz con cada usuario.
+tiene nada. Las pruebas `08`, `09`, `13` y `14` recorren esta matriz con cada usuario.
 
 | Tabla | Administrador | Colaborador | Lector |
 |---|---|---|---|
@@ -86,7 +86,8 @@ tiene nada. Las pruebas `08`, `09` y `13` recorren esta matriz con cada usuario.
 | `procedimientos`, `pendientes` | L I U | L I U | L |
 | `extracciones` | L, U de la revisión | L, U de la revisión | L |
 | `trabajos_ia` | L I | L I | L |
-| `resumenes`, `especialidades`, `tipos_documento` | L | L | L |
+| `resumenes`, `tipos_documento`, `especialidades` globales | L | L | L |
+| `especialidades` propias del grupo, `ajustes_especialidad` | L I U | L | L |
 | `accesos` | L U | L propios | L propios |
 | `invitaciones`, `auditoria` | L | – | – |
 | Storage `documentos` | leer y subir | leer y subir no privados | leer no privados |
@@ -94,6 +95,8 @@ tiene nada. Las pruebas `08`, `09` y `13` recorren esta matriz con cada usuario.
 - A un paciente se llega solo con acceso a él. A un pariente, con acceso a cualquier
   paciente de su grupo; cuenta el rol más alto.
 - Solo un administrador cambia `eliminado_en`, marca `privado` o crea pacientes.
+- El catálogo lo cambia quien administra algún paciente del grupo (ADR 0010, por revisar en T-35).
+  Nadie puede usar la especialidad de otro grupo.
 - Lo que sale de un documento o grabación privada también es privado, aunque su tabla no
   tenga esa columna.
 - El archivo va en `paciente/{paciente_id}/{id de la fila}`, sin extensión, y la fila debe
