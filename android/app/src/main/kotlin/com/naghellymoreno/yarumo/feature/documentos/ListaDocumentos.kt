@@ -1,6 +1,7 @@
 package com.naghellymoreno.yarumo.feature.documentos
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,7 +20,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.naghellymoreno.yarumo.R
@@ -32,7 +32,11 @@ import com.naghellymoreno.yarumo.ui.components.TituloPantalla
 
 /** Lista simple del paciente. Los filtros y la búsqueda llegan con T-17. */
 @Composable
-internal fun ListaDocumentos(documentos: List<DocumentoResumen>, miniatura: suspend (DocumentoId) -> String?) {
+internal fun ListaDocumentos(
+    documentos: List<DocumentoResumen>,
+    miniatura: suspend (DocumentoId) -> String?,
+    onDocumento: (DocumentoId) -> Unit,
+) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         // Abajo queda libre el espacio del botón Agregar.
@@ -51,16 +55,20 @@ internal fun ListaDocumentos(documentos: List<DocumentoResumen>, miniatura: susp
                 }
             }
         }
-        items(documentos, key = { it.id.valor.toString() }) { FilaDocumento(it, miniatura) }
+        items(documentos, key = { it.id.valor.toString() }) { FilaDocumento(it, miniatura, onDocumento) }
     }
 }
 
 @Composable
-private fun FilaDocumento(documento: DocumentoResumen, miniatura: suspend (DocumentoId) -> String?) {
+internal fun FilaDocumento(
+    documento: DocumentoResumen,
+    miniatura: suspend (DocumentoId) -> String?,
+    onDocumento: (DocumentoId) -> Unit,
+) {
     val ruta by produceState<String?>(null, documento.id) { value = miniatura(documento.id) }
     TarjetaYarumo {
         Row(
-            modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(12.dp),
+            modifier = Modifier.fillMaxWidth().clickable { onDocumento(documento.id) }.padding(12.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

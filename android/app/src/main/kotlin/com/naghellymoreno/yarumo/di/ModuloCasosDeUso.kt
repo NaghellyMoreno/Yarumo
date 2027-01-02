@@ -1,24 +1,31 @@
 package com.naghellymoreno.yarumo.di
 
+import com.naghellymoreno.yarumo.domain.casosdeuso.ActivarEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.ActivarHuella
+import com.naghellymoreno.yarumo.domain.casosdeuso.ActualizarMetadatosDocumento
 import com.naghellymoreno.yarumo.domain.casosdeuso.AgregarDocumento
 import com.naghellymoreno.yarumo.domain.casosdeuso.BuscarBorrador
 import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarTiempoBloqueo
 import com.naghellymoreno.yarumo.domain.casosdeuso.ConfigurarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.ConsultarEspera
+import com.naghellymoreno.yarumo.domain.casosdeuso.CrearEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.CrearGrupoFamiliar
 import com.naghellymoreno.yarumo.domain.casosdeuso.CrearPersona
 import com.naghellymoreno.yarumo.domain.casosdeuso.DesactivarHuella
 import com.naghellymoreno.yarumo.domain.casosdeuso.DescartarBorrador
 import com.naghellymoreno.yarumo.domain.casosdeuso.EditarPersona
 import com.naghellymoreno.yarumo.domain.casosdeuso.ElegirPaciente
+import com.naghellymoreno.yarumo.domain.casosdeuso.ListarAntecedentesPorEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.MarcarComoPaciente
+import com.naghellymoreno.yarumo.domain.casosdeuso.MoverEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.PermitirCapturas
 import com.naghellymoreno.yarumo.domain.casosdeuso.PrepararArchivo
 import com.naghellymoreno.yarumo.domain.casosdeuso.RegistrarPareja
+import com.naghellymoreno.yarumo.domain.casosdeuso.RenombrarEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.VerificarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.VincularProgenitor
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAntecedentes
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioDocumentos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioFiliaciones
@@ -136,4 +143,28 @@ object ModuloCasosDeUso {
     @Provides
     fun buscarBorrador(documentos: RepositorioDocumentos, archivos: AlmacenArchivos) =
         BuscarBorrador(documentos, archivos)
+
+    @Provides
+    fun actualizarMetadatosDocumento(
+        documentos: RepositorioDocumentos,
+        especialidades: RepositorioEspecialidades,
+        reloj: Reloj,
+    ) = ActualizarMetadatosDocumento(documentos, especialidades, reloj)
+
+    @Provides
+    fun listarAntecedentesPorEspecialidad(antecedentes: RepositorioAntecedentes) =
+        ListarAntecedentesPorEspecialidad(antecedentes)
+
+    @Provides
+    fun crearEspecialidad(especialidades: RepositorioEspecialidades, ids: GeneradorId) =
+        CrearEspecialidad(especialidades, ids)
+
+    @Provides
+    fun renombrarEspecialidad(especialidades: RepositorioEspecialidades) = RenombrarEspecialidad(especialidades)
+
+    @Provides
+    fun moverEspecialidad(especialidades: RepositorioEspecialidades) = MoverEspecialidad(especialidades)
+
+    @Provides
+    fun activarEspecialidad(especialidades: RepositorioEspecialidades) = ActivarEspecialidad(especialidades)
 }

@@ -2,9 +2,12 @@ package com.naghellymoreno.yarumo.feature.documentos
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.naghellymoreno.yarumo.domain.modelo.Documento
 import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.EstadoProceso
 import com.naghellymoreno.yarumo.domain.modelo.FormatoArchivo
+import com.naghellymoreno.yarumo.domain.modelo.Rol
+import com.naghellymoreno.yarumo.domain.modelo.TipoDocumento
 import com.naghellymoreno.yarumo.domain.politica.PoliticaAcceso
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioDocumentos
 import com.naghellymoreno.yarumo.domain.sesion.AlmacenSesion
@@ -46,21 +49,25 @@ class DocumentosViewModel @Inject constructor(
         .flatMapLatest { sesion ->
             val pacienteId = sesion.ultimoPacienteId ?: return@flatMapLatest flowOf(emptyList())
             combine(documentos.observarDelPaciente(pacienteId), documentos.observarTipos()) { lista, tipos ->
-                val nombres = tipos.associate { it.id to it.nombre }
-                lista.filter { PoliticaAcceso.puedeVerRegistro(sesion.actor.rol, it.metadatos.privado) }.map {
-                    DocumentoResumen(
-                        id = it.id,
-                        titulo = it.metadatos.titulo,
-                        tipo = nombres[it.metadatos.tipoId].orEmpty(),
-                        fecha = it.metadatos.fechaDocumento,
-                        privado = it.metadatos.privado,
-                        formato = it.formato,
-                        estado = it.estadoProceso,
-                    )
-                }
+                lista.visiblesPara(sesion.rol).map { it.resumen(tipos) }
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    suspend fun miniatura(id: DocumentoId): String? =
-        siSePuede { listOfNotNull(archivos.miniatura(id)) }?.firstOrNull()
+    suspend fun miniatura(id: DocumentoId): String? = archivos.miniaturaSiSePuede(id)
 }
+
+internal fun List<Documento>.visiblesPara(rol: Rol): List<Documento> =
+    filter { PoliticaAcceso.puedeVerRegistro(rol, it.metadatos.privado) }
+
+internal fun Documento.resumen(tipos: List<TipoDocumento>) = DocumentosViewModel.DocumentoResumen(
+    id = id,
+    titulo = metadatos.titulo,
+    tipo = tipos.find { it.id == metadatos.tipoId }?.nombre.orEmpty(),
+    fecha = metadatos.fechaDocumento,
+    privado = metadatos.privado,
+    formato = formato,
+    estado = estadoProceso,
+)
+
+internal suspend fun AlmacenArchivos.miniaturaSiSePuede(id: DocumentoId): String? =
+    siSePuede { listOfNotNull(miniatura(id)) }?.firstOrNull()

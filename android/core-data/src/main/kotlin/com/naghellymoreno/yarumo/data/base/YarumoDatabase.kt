@@ -7,6 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import com.naghellymoreno.yarumo.data.dao.AccesoDao
+import com.naghellymoreno.yarumo.data.dao.AjusteEspecialidadDao
 import com.naghellymoreno.yarumo.data.dao.AntecedenteDao
 import com.naghellymoreno.yarumo.data.dao.CursorSyncDao
 import com.naghellymoreno.yarumo.data.dao.DocumentoDao
@@ -19,6 +20,7 @@ import com.naghellymoreno.yarumo.data.dao.PendienteDao
 import com.naghellymoreno.yarumo.data.dao.PersonaDao
 import com.naghellymoreno.yarumo.data.dao.TipoDocumentoDao
 import com.naghellymoreno.yarumo.data.entidad.AccesoEntidad
+import com.naghellymoreno.yarumo.data.entidad.AjusteEspecialidadEntidad
 import com.naghellymoreno.yarumo.data.entidad.AntecedenteEntidad
 import com.naghellymoreno.yarumo.data.entidad.CursorSyncEntidad
 import com.naghellymoreno.yarumo.data.entidad.DocumentoEntidad
@@ -38,7 +40,7 @@ import com.naghellymoreno.yarumo.data.entidad.TipoDocumentoEntidad
  * tablas bajan por separado (sección 8.2). Las referencias las validan los casos de uso.
  */
 @Database(
-    version = 1,
+    version = 2,
     exportSchema = true,
     entities = [
         GrupoFamiliarEntidad::class,
@@ -47,6 +49,7 @@ import com.naghellymoreno.yarumo.data.entidad.TipoDocumentoEntidad
         ParejaEntidad::class,
         AccesoEntidad::class,
         EspecialidadEntidad::class,
+        AjusteEspecialidadEntidad::class,
         TipoDocumentoEntidad::class,
         DocumentoEntidad::class,
         PendienteEntidad::class,
@@ -73,6 +76,8 @@ abstract class YarumoDatabase : RoomDatabase() {
 
     abstract fun especialidadDao(): EspecialidadDao
 
+    abstract fun ajusteEspecialidadDao(): AjusteEspecialidadDao
+
     abstract fun tipoDocumentoDao(): TipoDocumentoDao
 
     abstract fun documentoDao(): DocumentoDao
@@ -86,7 +91,12 @@ abstract class YarumoDatabase : RoomDatabase() {
     abstract fun cursorSyncDao(): CursorSyncDao
 
     companion object {
-        /** Toda versión nueva agrega aquí su migración. Nunca se edita una ya publicada. */
-        val MIGRACIONES: Array<Migration> = emptyArray()
+        /**
+         * Toda versión nueva agrega aquí su migración. Nunca se edita una ya publicada.
+         *
+         * No se usa fallbackToDestructiveMigration: si falta una migración o falla, la app se
+         * detiene con un error y los datos se conservan (RNF-06).
+         */
+        val MIGRACIONES: Array<Migration> = arrayOf(MIGRACION_1_2)
     }
 }

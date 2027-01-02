@@ -48,5 +48,15 @@ sealed interface Ruta {
     ) : Ruta
 
     @Serializable
+    data class DetalleDocumento(val documentoId: String) : Ruta
+
+    @Serializable
+    data class DetalleEspecialidad(val especialidadId: String) : Ruta
+
+    /** Solo para administradores. */
+    @Serializable
+    data object CatalogoEspecialidades : Ruta
+
+    @Serializable
     data class DetallePersona(val personaId: String) : Ruta
 }

@@ -13,7 +13,6 @@
     <string name="selector_paciente_titulo">Selector de paciente</string>
     <string name="inicio_paciente_texto">Aquí vas a ver el resumen general, las alertas y los próximos pendientes.</string>
     <string name="especialidades_titulo">Especialidades</string>
-    <string name="especialidades_texto">Aquí vas a ver la información organizada por especialidad.</string>
     <string name="pendientes_titulo">Pendientes</string>
     <string name="pendientes_texto">Aquí vas a ver las citas, los exámenes y las tareas por hacer.</string>
     <string name="archivos_titulo">Imágenes y archivos</string>
@@ -203,7 +202,62 @@
     <string name="estado_listo">Listo</string>
     <string name="estado_error">Con error</string>
 
+    <string name="documento_estado">Estado</string>
+    <string name="documento_cambiar_especialidad">Cambiar especialidad</string>
+
+    <!-- Especialidades -->
+    <string name="especialidades_sin_paciente">Elige un paciente en Inicio para ver cuántos documentos y pendientes tiene en cada una.</string>
+    <string name="especialidades_gestionar">Gestionar especialidades</string>
+    <plurals name="especialidad_documentos">
+        <item quantity="one">%d documento</item>
+        <item quantity="many">%d documentos</item>
+        <item quantity="other">%d documentos</item>
+    </plurals>
+    <plurals name="especialidad_pendientes">
+        <item quantity="one">%d pendiente</item>
+        <item quantity="many">%d pendientes</item>
+        <item quantity="other">%d pendientes</item>
+    </plurals>
+    <string name="especialidad_resumen">Resumen</string>
+    <string name="especialidad_resumen_proximamente">El resumen llegará en una próxima versión.</string>
+    <string name="especialidad_documentos_titulo">Documentos</string>
+    <string name="especialidad_antecedentes">Antecedentes</string>
+    <string name="especialidad_sin_paciente">Elige primero un paciente en Inicio.</string>
+    <string name="especialidad_sin_documentos">Este paciente no tiene documentos en esta especialidad. Agrega uno desde Inicio o Archivos.</string>
+    <string name="especialidad_sin_pendientes">Este paciente no tiene pendientes en esta especialidad.</string>
+    <string name="especialidad_sin_antecedentes">La familia no tiene antecedentes registrados en esta especialidad.</string>
+    <string name="antecedente_edad">Edad al diagnóstico: %1$s</string>
+    <string name="antecedente_causa_muerte">Fue causa de muerte</string>
+    <string name="pendiente_examen">Examen</string>
+    <string name="pendiente_consulta">Consulta</string>
+    <string name="pendiente_cita">Cita</string>
+    <string name="pendiente_procedimiento">Procedimiento</string>
+    <string name="pendiente_medicamento">Medicamento por reclamar</string>
+    <string name="catalogo_ayuda">Los cambios se aplican a toda tu familia. Las especialidades se pueden ocultar, pero no borrar.</string>
+    <string name="catalogo_sin_permiso">Solo un administrador puede gestionar las especialidades.</string>
+    <string name="catalogo_agregar">Agregar especialidad</string>
+    <string name="catalogo_renombrar">Renombrar</string>
+    <string name="catalogo_renombrar_titulo">Renombrar especialidad</string>
+    <string name="catalogo_nombre">Nombre de la especialidad</string>
+    <string name="catalogo_subir">Subir %1$s</string>
+    <string name="catalogo_bajar">Bajar %1$s</string>
+    <string name="catalogo_visible">Visible</string>
+    <string name="catalogo_oculta">Oculta</string>
+    <string name="catalogo_siempre_visible">Siempre visible: es la que se propone al agregar un documento</string>
+    <string name="catalogo_ocultar">Ocultar</string>
+    <string name="catalogo_ocultar_titulo">¿Ocultar %1$s?</string>
+    <plurals name="catalogo_ocultar_texto">
+        <item quantity="one">Tiene %d documento del paciente elegido. No se borra: lo vas a seguir viendo en Archivos.</item>
+        <item quantity="many">Tiene %d documentos del paciente elegido. No se borran: los vas a seguir viendo en Archivos.</item>
+        <item quantity="other">Tiene %d documentos del paciente elegido. No se borran: los vas a seguir viendo en Archivos.</item>
+    </plurals>
+
     <!-- Errores del dominio -->
+    <string name="error_documento_no_encontrado">No encontramos este documento.</string>
+    <string name="error_especialidad_no_encontrada">No encontramos esta especialidad.</string>
+    <string name="error_especialidad_obligatoria">Escribe un nombre para la especialidad.</string>
+    <string name="error_especialidad_repetida">Ya hay una especialidad con ese nombre. Revisa también las ocultas.</string>
+    <string name="error_especialidad_general">Esta especialidad no se puede ocultar.</string>
     <string name="error_titulo_obligatorio">Escribe un título.</string>
     <string name="error_formato_no_permitido">Este archivo no es un PDF ni una imagen que el celular pueda leer.</string>
     <string name="error_archivo_vacio">El archivo está vacío.</string>

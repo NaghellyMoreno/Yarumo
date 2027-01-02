@@ -25,6 +25,12 @@ object PoliticaAcceso {
         Rol.COLABORADOR, Rol.LECTOR -> false
     }
 
+    /** Crear, renombrar, ordenar y ocultar especialidades. */
+    fun puedeGestionarCatalogo(rol: Rol): Boolean = when (rol) {
+        Rol.ADMINISTRADOR -> true
+        Rol.COLABORADOR, Rol.LECTOR -> false
+    }
+
     fun puedeVerRegistro(rol: Rol, privado: Boolean): Boolean =
         if (privado) puedeVerPrivados(rol) else puedeVer(rol)
 }

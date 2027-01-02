@@ -6,7 +6,7 @@ set local search_path = public, extensions;
 select plan(2);
 
 select set_eq(
-  'select id, nombre, orden from especialidades',
+  'select id, nombre, orden from especialidades where grupo_id is null',
   $$values
       ('00000000-0000-7000-8000-000000000101'::uuid, 'Medicina Interna', 1),
       ('00000000-0000-7000-8000-000000000102'::uuid, 'Medicina de Urgencias', 2),

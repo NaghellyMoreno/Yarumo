@@ -116,6 +116,13 @@ insert into public.accesos (id, paciente_id, usuario_id, rol, estado) values
 insert into public.invitaciones (id, paciente_id, rol, codigo_hash, vence_en) values
   ('00000000-0000-7000-8000-0000000a0501', '00000000-0000-7000-8000-0000000a0201', 'lector', 'hash-ficticio', now() + interval '1 hour');
 
+-- Especialidad propia de cada grupo, y el ajuste del grupo G sobre Cardiología.
+insert into public.especialidades (id, grupo_id, nombre, orden) values
+  ('00000000-0000-7000-8000-0000000a1201', '00000000-0000-7000-8000-0000000a0101', 'Especialidad ficticia G', 10),
+  ('00000000-0000-7000-8000-0000000a1202', '00000000-0000-7000-8000-0000000a0102', 'Especialidad ficticia H', 10);
+insert into public.ajustes_especialidad (id, grupo_id, especialidad_id, nombre_visible) values
+  ('00000000-0000-7000-8000-0000000a1211', '00000000-0000-7000-8000-0000000a0101', '00000000-0000-7000-8000-000000000104', 'Corazón ficticio');
+
 -- Del paciente A. Los terminados en 1 son normales; en 2, privados o derivados de uno privado.
 insert into public.documentos (id, paciente_id, especialidad_id, tipo_id, titulo, mime, tamano_bytes, sha256, privado, estado_proceso, creado_por)
   select v.id, '00000000-0000-7000-8000-0000000a0201', '00000000-0000-7000-8000-000000000104', '00000000-0000-7000-8000-000000000205',

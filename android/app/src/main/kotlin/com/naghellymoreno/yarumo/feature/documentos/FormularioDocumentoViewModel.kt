@@ -179,7 +179,7 @@ class FormularioDocumentoViewModel @Inject constructor(
             val opciones = Opciones(
                 pacientes = pacientes.map { it.resumen(hoy) },
                 tipos = documentos.observarTipos().first(),
-                especialidades = especialidades.observarTodas().first().filter { it.activa },
+                especialidades = especialidades.observarDelGrupo(sesion.grupoId).first().filter { it.activa },
                 puedeSerPrivado = PoliticaAcceso.puedeVerPrivados(sesion.actor.rol),
             )
             val actual = pacientes.find { it.id == sesion.ultimoPacienteId }?.id

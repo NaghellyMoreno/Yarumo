@@ -51,6 +51,11 @@ sealed interface ErrorDominio {
 
     data object DocumentoDeOtroPaciente : ErrorDominio
 
+    // Especialidades
+    data object EspecialidadRepetida : ErrorDominio
+
+    data object EspecialidadGeneralObligatoria : ErrorDominio
+
     // Antecedentes
     data object EdadDiagnosticoNegativa : ErrorDominio
 
@@ -80,4 +85,5 @@ enum class Campo {
     TITULO,
     FECHA_DOCUMENTO,
     CONDICION,
+    NOMBRE_ESPECIALIDAD,
 }

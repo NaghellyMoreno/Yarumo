@@ -62,16 +62,22 @@ internal fun Interruptor(
         detalle = detalle,
         modifier = Modifier.toggleable(activo, enabled = habilitado, role = Role.Switch, onValueChange = onCambio),
     ) {
-        Switch(
-            checked = activo,
-            onCheckedChange = null,
-            enabled = habilitado,
-            // El borde neutro separa el verde suave del fondo (3:1).
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
-                checkedBorderColor = MaterialTheme.colorScheme.outline,
-            ),
-        )
+        InterruptorVisual(activo, habilitado)
     }
+}
+
+/** Solo el dibujo: el toque lo recibe la fila que lo contiene. */
+@Composable
+internal fun InterruptorVisual(activo: Boolean, habilitado: Boolean) {
+    Switch(
+        checked = activo,
+        onCheckedChange = null,
+        enabled = habilitado,
+        // El borde neutro separa el verde suave del fondo (3:1).
+        colors = SwitchDefaults.colors(
+            checkedThumbColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
+            checkedBorderColor = MaterialTheme.colorScheme.outline,
+        ),
+    )
 }

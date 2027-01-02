@@ -71,7 +71,7 @@ Aplicación Android, para uso de una familia, que centraliza la información mé
 - Selector de paciente en la pantalla inicial.
 
 ### RF-02 Especialidades
-Catálogo inicial, editable sin cambiar código:
+Catálogo inicial, igual para todos los grupos:
 1. Medicina Interna
 2. Medicina de Urgencias
 3. Neurología
@@ -81,6 +81,11 @@ Catálogo inicial, editable sin cambiar código:
 7. Oftalmología
 8. Radiología e Imágenes Diagnósticas
 9. General / Otras
+
+Cada grupo adapta el catálogo sin cambiar código y sin afectar a los demás (ADR 010):
+- Las especialidades iniciales son **globales** y de solo lectura. El administrador del grupo puede cambiarles el nombre visible y el orden, u ocultarlas; el cambio vale solo para su grupo.
+- El administrador del grupo también puede crear especialidades **propias**, que solo ve su grupo.
+- Las especialidades no se borran, se ocultan. Lo que ya tienen se conserva. "General / Otras" no se puede ocultar.
 
 Cada especialidad muestra su resumen, sus documentos, sus pendientes y sus antecedentes familiares relacionados.
 
@@ -231,6 +236,8 @@ En el procesador Python se aplica lo mismo: `dominio`, `aplicacion` (casos de us
 | 006 | Monolito modular | Microservicios serían un costo sin beneficio a esta escala |
 | 007 | Cifrado de extremo a extremo: **aplazado** | Complica compartir entre familiares; se protege con TLS, RLS, cifrado del proveedor y cifrado local |
 | 008 | Pocos módulos Gradle al inicio | El Mac de 8 GB compila más rápido; se separan módulos cuando duela |
+| 009 | *Reservado: modelos de IA (T-07)* | |
+| 010 | Especialidades por grupo: globales de solo lectura, propias y ajustes | Cada familia adapta su catálogo sin afectar a las demás |
 
 ---
 
@@ -307,7 +314,9 @@ accesos           (id, paciente_id → personas, usuario_id → perfiles,
 invitaciones      (id, paciente_id, rol, codigo_hash, vence_en, usada_por, usada_en)
 
 -- Catálogos
-especialidades    (id, nombre, orden, activa)
+especialidades    (id, grupo_id NULL = global, nombre, orden, activa)
+ajustes_especialidad (id, grupo_id, especialidad_id, nombre_visible NULL,
+                   orden NULL, activa)  -- solo para las globales
 tipos_documento   (id, nombre, es_imagen_diagnostica bool)
 
 -- Contenido clínico
@@ -349,6 +358,7 @@ auditoria         (id, usuario_id, accion, entidad, entidad_id, en)
 - Lectura: cualquier rol; los registros con `privado = true` solo para `administrador`.
 - Escritura: `colaborador` o `administrador`.
 - Gestión de accesos e invitaciones: solo `administrador`.
+- Especialidades: las globales son de solo lectura; las propias y los ajustes los ve su grupo y los escribe quien administra algún paciente del grupo (por revisar en T-35).
 - `personas`, `filiaciones` y `antecedentes` de parientes: visibles si el usuario tiene acceso a algún paciente del mismo grupo; los privados solo para administradores.
 - Storage: rutas `paciente/{paciente_id}/{archivo_id}` con políticas basadas en la misma función.
 - La clave `service_role` **solo** existe en el Llavero del Mac. Nunca en la app ni en el repositorio.

@@ -1,17 +1,26 @@
 package com.naghellymoreno.yarumo.data.base
 
+import android.database.DatabaseUtils
+import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
+import androidx.room.migration.Migration
 import androidx.room.testing.MigrationTestHelper
+import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.platform.app.InstrumentationRegistry
+import com.naghellymoreno.yarumo.data.soporte.CARDIOLOGIA
 import com.naghellymoreno.yarumo.data.soporte.GRUPO
+import com.naghellymoreno.yarumo.data.soporte.LABORATORIO
+import com.naghellymoreno.yarumo.data.soporte.id
+import com.naghellymoreno.yarumo.domain.modelo.ESPECIALIDADES_INICIALES
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Rule
 import org.junit.Test
 
-/** Al crear la versión 2, agrega aquí una prueba con runMigrationsAndValidate. */
+/** Toda versión nueva agrega aquí una prueba con runMigrationsAndValidate. */
 class MigracionesTest {
     private val instrumentacion = InstrumentationRegistry.getInstrumentation()
 
@@ -23,30 +32,108 @@ class MigracionesTest {
         instrumentacion.targetContext.deleteDatabase(NOMBRE)
     }
 
-    /** Room compara el esquema al abrir: falla si las entidades ya no coinciden con lo exportado. */
+    /** Una base como las que ya existen: con el catálogo, un grupo y un documento por enviar. */
+    private fun crearVersion1() = ayudante.createDatabase(NOMBRE, 1).use { db ->
+        SemillaCatalogos.onCreate(db)
+        db.execSQL(
+            """
+            INSERT INTO grupos_familiares (id, nombre, creado_en, actualizado_en, version)
+            VALUES (?, 'Familia Ficticia', 0, 0, 1)
+            """.trimIndent(),
+            arrayOf<Any>(GRUPO.toString()),
+        )
+        db.execSQL(
+            """
+            INSERT INTO documentos (id, paciente_id, especialidad_id, tipo_id, titulo, ruta_archivo, mime,
+                tamano_bytes, sha256, privado, estado_proceso, creado_por, creado_en, actualizado_en, version)
+            VALUES (?, ?, ?, ?, 'Documento ficticio', 'documentos/ficticio', 'application/pdf',
+                10, 'sha-ficticio', 0, 'guardado_local', ?, 0, 0, 1)
+            """.trimIndent(),
+            arrayOf<Any>(
+                DOCUMENTO.toString(), id(10).toString(), CARDIOLOGIA.toString(), LABORATORIO.toString(),
+                id(11).toString(),
+            ),
+        )
+        db.execSQL(
+            "INSERT INTO outbox (tabla, registro_id, operacion, carga_json, creado_en, intentos) " +
+                "VALUES ('documentos', ?, 'insertar', '{}', 0, 0)",
+            arrayOf<Any>(DOCUMENTO.toString()),
+        )
+    }
+
+    private fun abrir(vararg migraciones: Migration) =
+        Room.databaseBuilder(instrumentacion.targetContext, YarumoDatabase::class.java, NOMBRE)
+            .addMigrations(*migraciones)
+            .build()
+
+    /** Room compara el esquema que deja la migración con el exportado. */
+    @Test
+    fun de1a2DejaElEsquemaEsperadoYLasGlobalesSinGrupo() {
+        crearVersion1()
+        ayudante.runMigrationsAndValidate(NOMBRE, 2, true, MIGRACION_1_2).use { db ->
+            db.query("SELECT COUNT(*) FROM especialidades WHERE grupo_id IS NULL").use {
+                it.moveToFirst()
+                assertEquals(ESPECIALIDADES_INICIALES.size, it.getInt(0))
+            }
+        }
+    }
+
     @Test
     fun laVersionActualAbreUnaBaseVersion1SinPerderDatos() = runTest {
-        ayudante.createDatabase(NOMBRE, 1).use { db ->
-            db.execSQL(
-                """
-                INSERT INTO grupos_familiares (id, nombre, creado_en, actualizado_en, version)
-                VALUES (?, 'Familia Ficticia', 0, 0, 1)
-                """.trimIndent(),
-                arrayOf<Any>(GRUPO.toString()),
-            )
-        }
-
-        val base = Room.databaseBuilder(instrumentacion.targetContext, YarumoDatabase::class.java, NOMBRE)
-            .addMigrations(*YarumoDatabase.MIGRACIONES)
-            .build()
+        crearVersion1()
+        val base = abrir(*YarumoDatabase.MIGRACIONES)
         try {
             assertEquals("Familia Ficticia", base.grupoFamiliarDao().observar(GRUPO).first()?.nombre)
+            assertEquals("Documento ficticio", base.documentoDao().observar(DOCUMENTO).first()?.titulo)
+            assertEquals(1, base.outboxDao().obtenerLote(10).size)
+            assertEquals(
+                ESPECIALIDADES_INICIALES.map { it.nombre },
+                base.especialidadDao().observarDelGrupo(GRUPO).first().map { it.nombre },
+            )
         } finally {
             base.close()
         }
     }
 
+    /** Con fallbackToDestructiveMigration no fallaría: abriría una base vacía. */
+    @Test
+    fun siFaltaLaMigracionFallaYConservaLosDatos() {
+        crearVersion1()
+        comprobarQueFallaYConserva { abrir() }
+    }
+
+    @Test
+    fun siLaMigracionFallaAMitadConservaLosDatosYLaVersion() {
+        crearVersion1()
+        comprobarQueFallaYConserva {
+            abrir(
+                object : Migration(1, 2) {
+                    override fun migrate(db: SupportSQLiteDatabase) {
+                        db.execSQL("DELETE FROM documentos")
+                        error("fallo provocado")
+                    }
+                },
+            )
+        }
+    }
+
+    private fun comprobarQueFallaYConserva(construir: () -> YarumoDatabase) {
+        val base = construir()
+        try {
+            assertThrows(IllegalStateException::class.java) { base.openHelper.writableDatabase }
+        } finally {
+            base.close()
+        }
+        val ruta = instrumentacion.targetContext.getDatabasePath(NOMBRE).path
+        SQLiteDatabase.openDatabase(ruta, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
+            assertEquals(1, db.version)
+            assertEquals(1, DatabaseUtils.queryNumEntries(db, "documentos"))
+            assertEquals(1, DatabaseUtils.queryNumEntries(db, "outbox"))
+        }
+    }
+
     private companion object {
         const val NOMBRE = "prueba-migraciones.db"
+        val DOCUMENTO = id(60)
     }
 }

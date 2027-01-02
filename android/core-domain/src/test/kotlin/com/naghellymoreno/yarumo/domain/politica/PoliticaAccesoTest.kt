@@ -25,6 +25,10 @@ class PoliticaAccesoTest {
         assertEquals(setOf(Rol.ADMINISTRADOR), rolesQue(PoliticaAcceso::puedeGestionarAccesos))
 
     @Test
+    fun `solo el administrador gestiona el catálogo`() =
+        assertEquals(setOf(Rol.ADMINISTRADOR), rolesQue(PoliticaAcceso::puedeGestionarCatalogo))
+
+    @Test
     fun `la visibilidad de un registro depende de si es privado`() {
         assertEquals(setOf(Rol.ADMINISTRADOR), rolesQue { PoliticaAcceso.puedeVerRegistro(it, privado = true) })
         assertEquals(Rol.entries.toSet(), rolesQue { PoliticaAcceso.puedeVerRegistro(it, privado = false) })
