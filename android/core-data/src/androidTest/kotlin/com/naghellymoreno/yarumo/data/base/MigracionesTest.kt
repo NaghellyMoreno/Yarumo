@@ -90,10 +90,36 @@ class MigracionesTest {
     }
 
     @Test
-    fun de1a3DejaElEsquemaEsperadoEIndexaLoQueYaExiste() {
+    fun de1a4DejaElEsquemaEsperadoEIndexaLoQueYaExiste() {
         crearVersion1()
-        ayudante.runMigrationsAndValidate(NOMBRE, 3, true, *YarumoDatabase.MIGRACIONES)
+        ayudante.runMigrationsAndValidate(NOMBRE, 4, true, *YarumoDatabase.MIGRACIONES)
             .use(::comprobarIndiceYAuditoria)
+    }
+
+    @Test
+    fun de3a4ConservaLosPendientesYLosDejaConHora() {
+        crearVersion1()
+        ayudante.runMigrationsAndValidate(NOMBRE, 3, true, MIGRACION_1_2, MIGRACION_2_3).use { db ->
+            db.execSQL(
+                """
+                INSERT INTO pendientes (id, paciente_id, especialidad_id, tipo, titulo, fecha_hora, estado,
+                    creado_en, actualizado_en, version)
+                VALUES (?, ?, ?, 'cita', 'Cita ficticia', 1000, 'pendiente', 0, 0, 1)
+                """.trimIndent(),
+                arrayOf<Any>(id(70).toString(), id(10).toString(), CARDIOLOGIA.toString()),
+            )
+        }
+        ayudante.runMigrationsAndValidate(NOMBRE, 4, true, MIGRACION_3_4).use { db ->
+            db.query("SELECT titulo, fecha_hora, todo_el_dia FROM pendientes").use {
+                assertEquals(1, it.count)
+                it.moveToFirst()
+                assertEquals(listOf("Cita ficticia", "1000", "0"), (0..2).map(it::getString))
+            }
+            db.query("SELECT COUNT(*) FROM recordatorios").use {
+                it.moveToFirst()
+                assertEquals(0, it.getInt(0))
+            }
+        }
     }
 
     private fun comprobarIndiceYAuditoria(db: SupportSQLiteDatabase) {

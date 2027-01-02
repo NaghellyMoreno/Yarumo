@@ -3,7 +3,8 @@
 App Android de Yarumo, en Kotlin con Jetpack Compose y Material 3.
 Por ahora tiene la navegación (T-10), el dominio (T-11), la base local cifrada (T-12), el bloqueo con
 PIN y huella (T-13), las personas, los pacientes y sus filiaciones (T-14), los documentos en PDF y
-fotos (T-15), las especialidades con su detalle (T-16), y la galería con filtros, búsqueda y visor (T-17). Las demás pantallas siguen vacías.
+fotos (T-15), las especialidades con su detalle (T-16), la galería con filtros, búsqueda y visor (T-17),
+y los pendientes con recordatorios (T-18). Las demás pantallas siguen vacías.
 
 ## Estructura
 
@@ -50,7 +51,7 @@ hay que aceptar la instalación en la pantalla:
 ./gradlew :core-data:connectedDebugAndroidTest
 ```
 
-Las pruebas de los formularios, del visor de PDF y del `FileProvider` también necesitan el celular. Estos comandos no desinstalan la app
+Las pruebas de los formularios, del visor de PDF, del `FileProvider` y de los recordatorios también necesitan el celular. Estos comandos no desinstalan la app
 ni borran sus datos, a diferencia de `:app:connectedDebugAndroidTest`:
 
 ```bash
@@ -190,6 +191,35 @@ celular y luego:
 - El catálogo combina las especialidades globales, los ajustes del grupo y las propias (ADR 0010). Solo un
   administrador ve "Gestionar especialidades".
 - Los conteos y las listas son del paciente elegido. Los antecedentes son de toda la familia.
+
+## Pendientes y recordatorios
+
+- Los recordatorios son de cada celular: van en la tabla local `recordatorios` y no se sincronizan. También los
+  puede activar un lector.
+- Hay una sola alarma, la del próximo aviso. `ActualizarRecordatorios` muestra lo que ya tocaba y programa el
+  siguiente, siempre a partir de la base. Se llama al sonar la alarma, al reiniciar, al cambiar la hora, al
+  abrir la app y tras cada cambio en un pendiente.
+- La notificación solo dice "Tienes un pendiente de salud". Sus botones abren la app, que pide el PIN y
+  confirma antes de cambiar algo.
+- Antes del primer desbloqueo tras reiniciar no se puede leer la base. Para avisar de todas formas se guarda la
+  hora del próximo aviso, y nada más, en el almacenamiento protegido del dispositivo. En ese momento solo se
+  conoce ese aviso: los siguientes se programan al desbloquear.
+- Las alarmas son inexactas y el celular puede retrasarlas, a veces cerca de una hora si está en reposo.
+  "Recordatorios puntuales", en Ajustes, agrega una exacta si se concede el permiso. Si se niega o se revoca,
+  queda la inexacta.
+- Si se fuerza la detención de la app, Android borra sus alarmas hasta que se vuelva a abrir.
+- T-33 debe llamar a `RecordarPendientesRecibidos` con los pendientes de otros que lleguen por primera vez.
+
+### Xiaomi, Redmi, POCO y otros fabricantes
+
+HyperOS y MIUI suelen impedir que las apps arranquen solas, y entonces no hay avisos tras reiniciar hasta abrir
+Yarumo. La app muestra una guía al activar un recordatorio. Los pasos son:
+
+1. En **Seguridad → Inicio automático**, activa Yarumo.
+2. En **Ajustes → Apps → Yarumo → Ahorro de batería**, elige **Sin restricciones**.
+
+Los nombres cambian según la versión. En Huawei, Honor, Oppo, realme, OnePlus, vivo y Samsung hay opciones
+parecidas en la batería de la app.
 
 ## Herramientas de prueba
 

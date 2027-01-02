@@ -40,8 +40,11 @@ internal fun CampoFecha(
     onCambio: (LocalDate?) -> Unit,
     modifier: Modifier = Modifier,
     @StringRes error: Int? = null,
+    /** Para fechas que aún no llegan: empieza en el calendario y permite años futuros. */
+    futura: Boolean = false,
+    abiertoAlInicio: Boolean = false,
 ) {
-    var abierto by rememberSaveable { mutableStateOf(false) }
+    var abierto by rememberSaveable { mutableStateOf(abiertoAlInicio) }
 
     Column(
         modifier = modifier
@@ -70,8 +73,8 @@ internal fun CampoFecha(
         // El selector de Material trabaja en milisegundos UTC.
         val seleccion = rememberDatePickerState(
             initialSelectedDateMillis = fecha?.atStartOfDay()?.toInstant(ZoneOffset.UTC)?.toEpochMilli(),
-            yearRange = PRIMER_ANIO..LocalDate.now().year,
-            initialDisplayMode = DisplayMode.Input,
+            yearRange = PRIMER_ANIO..LocalDate.now().year + if (futura) ANIOS_FUTUROS else 0,
+            initialDisplayMode = if (futura) DisplayMode.Picker else DisplayMode.Input,
         )
         DatePickerDialog(
             onDismissRequest = { abierto = false },
@@ -104,3 +107,4 @@ internal fun CampoFecha(
 }
 
 private const val PRIMER_ANIO = 1850
+private const val ANIOS_FUTUROS = 10

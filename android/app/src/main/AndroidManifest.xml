@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Recordatorios de pendientes (T-18). Ninguno usa internet. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Solo para "Recordatorios puntuales", que viene desactivado. Sin él se usan alarmas inexactas. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
     <!-- allowBackup desactivado: los datos médicos no deben copiarse a Google Drive. -->
     <application
         android:name=".YarumoApplication"
@@ -33,6 +39,22 @@
                 <data android:mimeType="image/*" />
             </intent-filter>
         </activity>
+
+        <!-- La alarma de los recordatorios. directBootAware: avisa aunque no se haya desbloqueado el celular
+             después de reiniciar. No se exporta: el sistema igual puede enviarle sus avisos. -->
+        <receiver
+            android:name=".feature.recordatorios.ReceptorRecordatorios"
+            android:directBootAware="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Da a la cámara permiso para escribir una foto, y a otra app para leer un documento compartido. -->
         <provider

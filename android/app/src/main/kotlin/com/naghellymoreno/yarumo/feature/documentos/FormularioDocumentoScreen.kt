@@ -2,9 +2,7 @@ package com.naghellymoreno.yarumo.feature.documentos
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -19,8 +17,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SuggestionChip
@@ -30,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -38,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -53,6 +47,7 @@ import com.naghellymoreno.yarumo.feature.personas.CampoFecha
 import com.naghellymoreno.yarumo.feature.personas.enTexto
 import com.naghellymoreno.yarumo.ui.components.BotonDiscreto
 import com.naghellymoreno.yarumo.ui.components.BotonYarumo
+import com.naghellymoreno.yarumo.ui.components.CampoOpciones
 import com.naghellymoreno.yarumo.ui.components.Interruptor
 import com.naghellymoreno.yarumo.ui.components.TituloPantalla
 
@@ -283,46 +278,6 @@ private fun CampoParteCuerpo(valor: String, usadas: List<String>, onCambio: (Str
 }
 
 private const val MAXIMO_SUGERENCIAS = 6
-
-/** Muestra la opción elegida y, al tocarla, la lista de las demás. */
-@Composable
-private fun <T> CampoOpciones(
-    @StringRes titulo: Int,
-    elegida: String,
-    opciones: List<T>,
-    nombre: (T) -> String,
-    onElegir: (T) -> Unit,
-) {
-    var abierto by remember { mutableStateOf(false) }
-    Box {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(enabled = opciones.isNotEmpty(), role = Role.DropdownList) { abierto = true }
-                .heightIn(min = 64.dp)
-                .padding(horizontal = 24.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Text(stringResource(titulo), style = MaterialTheme.typography.bodyLarge)
-            Text(
-                text = elegida,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        DropdownMenu(expanded = abierto, onDismissRequest = { abierto = false }) {
-            opciones.forEach { opcion ->
-                DropdownMenuItem(
-                    text = { Text(nombre(opcion)) },
-                    onClick = {
-                        abierto = false
-                        onElegir(opcion)
-                    },
-                )
-            }
-        }
-    }
-}
 
 @Composable
 private fun Error(@StringRes texto: Int) {

@@ -12,7 +12,10 @@ import com.naghellymoreno.yarumo.domain.resultado.Resultado
 import kotlinx.coroutines.flow.first
 
 /** Permite cualquier cambio entre estados, para poder corregir un error. */
-class CambiarEstadoPendiente(private val pendientes: RepositorioPendientes) {
+class CambiarEstadoPendiente(
+    private val pendientes: RepositorioPendientes,
+    private val actualizarRecordatorios: ActualizarRecordatorios,
+) {
 
     suspend operator fun invoke(
         actor: Actor,
@@ -25,6 +28,7 @@ class CambiarEstadoPendiente(private val pendientes: RepositorioPendientes) {
 
         val actualizado = pendiente.copy(estado = estado)
         pendientes.guardar(actualizado)
+        actualizarRecordatorios.alCambiar(pendienteId)
         return Resultado.Exito(actualizado)
     }
 }

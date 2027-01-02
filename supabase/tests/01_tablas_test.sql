@@ -75,8 +75,8 @@ select columns_are('public', 'procedimientos', array[
 ]);
 select columns_are('public', 'pendientes', array[
   'id', 'paciente_id', 'especialidad_id', 'tipo', 'titulo', 'fecha_hora', 'lugar', 'notas',
-  'estado', 'extraccion_id', 'documento_origen_id', 'creado_en', 'actualizado_en',
-  'eliminado_en', 'version', 'seq_servidor'
+  'estado', 'extraccion_id', 'documento_origen_id', 'todo_el_dia', 'creado_en',
+  'actualizado_en', 'eliminado_en', 'version', 'seq_servidor'
 ]);
 select columns_are('public', 'antecedentes', array[
   'id', 'persona_id', 'condicion', 'cie10', 'edad_diagnostico', 'especialidad_id',

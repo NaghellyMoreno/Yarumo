@@ -13,13 +13,12 @@ import com.naghellymoreno.yarumo.domain.repositorio.RepositorioDocumentos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPendientes
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPersonas
-import com.naghellymoreno.yarumo.domain.resultado.Campo
 import com.naghellymoreno.yarumo.domain.resultado.Entidad
 import com.naghellymoreno.yarumo.domain.resultado.ErrorDominio
 import com.naghellymoreno.yarumo.domain.resultado.Resultado
 import com.naghellymoreno.yarumo.domain.soporte.GeneradorId
+import com.naghellymoreno.yarumo.domain.soporte.Reloj
 import java.time.Instant
-import kotlinx.coroutines.flow.first
 
 class CrearPendiente(
     private val pendientes: RepositorioPendientes,
@@ -27,6 +26,7 @@ class CrearPendiente(
     private val especialidades: RepositorioEspecialidades,
     private val documentos: RepositorioDocumentos,
     private val generadorId: GeneradorId,
+    private val reloj: Reloj,
 ) {
     data class Datos(
         val pacienteId: PersonaId,
@@ -37,15 +37,14 @@ class CrearPendiente(
         val lugar: String? = null,
         val notas: String? = null,
         val documentoOrigenId: DocumentoId? = null,
+        /** De [fechaHora] solo se usa el día. */
+        val todoElDia: Boolean = false,
     )
 
     suspend operator fun invoke(actor: Actor, datos: Datos): Resultado<Pendiente> {
         if (!PoliticaAcceso.puedeEditar(actor.rol)) return Resultado.Fallo(ErrorDominio.SinPermiso)
-        if (datos.titulo.isBlank()) return Resultado.Fallo(ErrorDominio.CampoObligatorio(Campo.TITULO))
         personas.errorSiNoEsPaciente(datos.pacienteId)?.let { return Resultado.Fallo(it) }
-        if (especialidades.observar(datos.especialidadId).first() == null) {
-            return Resultado.Fallo(ErrorDominio.NoEncontrado(Entidad.ESPECIALIDAD))
-        }
+        especialidades.errorEnPendiente(datos.titulo, datos.especialidadId)?.let { return Resultado.Fallo(it) }
         if (datos.documentoOrigenId != null) {
             val origen = documentos.obtenerVisible(actor, datos.documentoOrigenId)
                 ?: return Resultado.Fallo(ErrorDominio.NoEncontrado(Entidad.DOCUMENTO))
@@ -60,11 +59,12 @@ class CrearPendiente(
             especialidadId = datos.especialidadId,
             tipo = datos.tipo,
             titulo = datos.titulo.trim(),
-            fechaHora = datos.fechaHora,
-            lugar = datos.lugar,
-            notas = datos.notas,
+            fechaHora = datos.fechaHora?.ajustada(datos.todoElDia, reloj.zona()),
+            lugar = datos.lugar.recortadoONulo(),
+            notas = datos.notas.recortadoONulo(),
             estado = EstadoPendiente.PENDIENTE,
             documentoOrigenId = datos.documentoOrigenId,
+            todoElDia = datos.todoElDia && datos.fechaHora != null,
         )
         pendientes.guardar(pendiente)
         return Resultado.Exito(pendiente)

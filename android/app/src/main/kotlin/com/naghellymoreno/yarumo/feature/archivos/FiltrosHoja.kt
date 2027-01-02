@@ -1,16 +1,12 @@
 package com.naghellymoreno.yarumo.feature.archivos
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -28,6 +24,8 @@ import com.naghellymoreno.yarumo.domain.modelo.claveDeTexto
 import com.naghellymoreno.yarumo.feature.personas.CampoFecha
 import com.naghellymoreno.yarumo.ui.components.BotonDiscreto
 import com.naghellymoreno.yarumo.ui.components.BotonYarumo
+import com.naghellymoreno.yarumo.ui.components.GrupoFiltro
+import com.naghellymoreno.yarumo.ui.components.alternar
 
 /** Los cambios se aplican al tocarlos: [cantidad] es lo que queda con los filtros actuales. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -52,14 +50,14 @@ internal fun FiltrosHoja(
                 modifier = Modifier.padding(horizontal = 24.dp).semantics { heading() },
                 style = MaterialTheme.typography.titleLarge,
             )
-            Grupo(R.string.documento_tipo, opciones.tipos, { it.nombre }, { it.id in filtro.tipos }) {
+            GrupoFiltro(R.string.documento_tipo, opciones.tipos, { it.nombre }, { it.id in filtro.tipos }) {
                 onCambio(filtro.copy(tipos = filtro.tipos.alternar(it.id)))
             }
-            Grupo(
+            GrupoFiltro(
                 R.string.documento_especialidad, opciones.especialidades, { it.nombre },
                 { it.id in filtro.especialidades },
             ) { onCambio(filtro.copy(especialidades = filtro.especialidades.alternar(it.id))) }
-            Grupo(
+            GrupoFiltro(
                 R.string.documento_parte_cuerpo, opciones.partesCuerpo, { it },
                 { filtro.partesCuerpo.igualesA(it).isNotEmpty() },
             ) {
@@ -90,34 +88,6 @@ internal fun FiltrosHoja(
     }
 }
 
-@Composable
-private fun <T> Grupo(
-    @StringRes titulo: Int,
-    opciones: List<T>,
-    nombre: (T) -> String,
-    elegida: (T) -> Boolean,
-    onAlternar: (T) -> Unit,
-) {
-    if (opciones.isEmpty()) return
-    Text(
-        text = stringResource(titulo),
-        modifier = Modifier.padding(horizontal = 24.dp).semantics { heading() },
-        style = MaterialTheme.typography.titleMedium,
-    )
-    FlowRow(Modifier.padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        opciones.forEach {
-            FilterChip(
-                selected = elegida(it),
-                onClick = { onAlternar(it) },
-                label = { Text(nombre(it)) },
-                modifier = Modifier.heightIn(min = 48.dp),
-            )
-        }
-    }
-}
-
 /** La forma que se muestra puede cambiar al agregar documentos: se compara sin tildes ni mayúsculas. */
 private fun Set<String>.igualesA(parte: String): Set<String> =
     filter { it.claveDeTexto() == parte.claveDeTexto() }.toSet()
-
-private fun <T> Set<T>.alternar(valor: T): Set<T> = if (valor in this) this - valor else this + valor

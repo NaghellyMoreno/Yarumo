@@ -25,6 +25,8 @@ import com.naghellymoreno.yarumo.feature.especialidades.EspecialidadesScreen
 import com.naghellymoreno.yarumo.feature.familia.FamiliaScreen
 import com.naghellymoreno.yarumo.feature.inicio.InicioPacienteScreen
 import com.naghellymoreno.yarumo.feature.pacientes.SelectorPacienteScreen
+import com.naghellymoreno.yarumo.feature.pendientes.DetallePendienteScreen
+import com.naghellymoreno.yarumo.feature.pendientes.FormularioPendienteScreen
 import com.naghellymoreno.yarumo.feature.pendientes.PendientesScreen
 import com.naghellymoreno.yarumo.feature.personas.DetallePersonaScreen
 import com.naghellymoreno.yarumo.feature.personas.DetallePersonaViewModel
@@ -37,6 +39,7 @@ import java.util.UUID
 fun YarumoNavHost(
     navController: NavHostController,
     onDocumentoGuardado: () -> Unit,
+    onSinRecordatorios: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     NavHost(
@@ -64,7 +67,36 @@ fun YarumoNavHost(
         }
         composable<Ruta.DetalleEspecialidad> { DetalleEspecialidadScreen(onDocumento = navController::irADocumento) }
         composable<Ruta.CatalogoEspecialidades> { CatalogoEspecialidadesScreen() }
-        composable<Ruta.Pendientes> { PendientesScreen() }
+        composable<Ruta.Pendientes> {
+            PendientesScreen(
+                onAbrir = {
+                    navController.navigate(Ruta.DetallePendiente(it.valor.toString())) { launchSingleTop = true }
+                },
+                onAgregar = { navController.irAFormularioPendiente(Ruta.FormularioPendiente()) },
+                onReprogramar = {
+                    navController.irAFormularioPendiente(
+                        Ruta.FormularioPendiente(it.valor.toString(), reprogramar = true),
+                    )
+                },
+            )
+        }
+        composable<Ruta.DetallePendiente> { entrada ->
+            val id = entrada.toRoute<Ruta.DetallePendiente>().pendienteId
+            DetallePendienteScreen(
+                onEditar = { navController.irAFormularioPendiente(Ruta.FormularioPendiente(id)) },
+                onReprogramar = { navController.irAFormularioPendiente(Ruta.FormularioPendiente(id, reprogramar = true)) },
+            )
+        }
+        composable<Ruta.FormularioPendiente> {
+            val cerrar = { navController.popBackStack<Ruta.FormularioPendiente>(inclusive = true) }
+            FormularioPendienteScreen(
+                onGuardado = { sinRecordatorios ->
+                    cerrar()
+                    if (sinRecordatorios) onSinRecordatorios()
+                },
+                onCancelar = { cerrar() },
+            )
+        }
         composable<Ruta.Archivos> { ArchivosScreen(onDocumento = navController::irADocumento) }
         composable<Ruta.DetalleDocumento> {
             DetalleDocumentoScreen(
@@ -120,6 +152,9 @@ fun YarumoNavHost(
         }
     }
 }
+
+private fun NavHostController.irAFormularioPendiente(ruta: Ruta.FormularioPendiente) =
+    navigate(ruta) { launchSingleTop = true }
 
 private fun NavHostController.irADocumento(id: DocumentoId) =
     navigate(Ruta.DetalleDocumento(id.valor.toString())) { launchSingleTop = true }

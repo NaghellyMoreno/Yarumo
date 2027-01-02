@@ -17,6 +17,14 @@ sealed interface Ruta {
     @Serializable
     data object Pendientes : Ruta
 
+    /** [accion] es el botón que se tocó en la notificación, si se llegó desde ella. */
+    @Serializable
+    data class DetallePendiente(val pendienteId: String, val accion: String? = null) : Ruta
+
+    /** Crea un pendiente del paciente elegido, o edita el de [pendienteId]. */
+    @Serializable
+    data class FormularioPendiente(val pendienteId: String? = null, val reprogramar: Boolean = false) : Ruta
+
     @Serializable
     data object Archivos : Ruta
 

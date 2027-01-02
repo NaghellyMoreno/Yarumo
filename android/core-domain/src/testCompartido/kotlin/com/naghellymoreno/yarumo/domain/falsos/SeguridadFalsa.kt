@@ -8,6 +8,7 @@ import com.naghellymoreno.yarumo.domain.seguridad.PinProtegido
 import com.naghellymoreno.yarumo.domain.soporte.Reloj
 import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.ZoneOffset
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
@@ -39,6 +40,8 @@ class RelojFalso : Reloj {
     override fun ahora(): Instant = instante
 
     override fun hoy(): LocalDate = instante.atZone(ZoneOffset.UTC).toLocalDate()
+
+    override fun zona(): ZoneId = ZoneOffset.UTC
 
     override fun tiempoDesdeArranque(): Duration = desdeArranque
 

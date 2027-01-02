@@ -3,9 +3,12 @@ package com.naghellymoreno.yarumo.di
 import com.naghellymoreno.yarumo.domain.casosdeuso.ActivarEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.ActivarHuella
 import com.naghellymoreno.yarumo.domain.casosdeuso.ActualizarMetadatosDocumento
+import com.naghellymoreno.yarumo.domain.casosdeuso.ActualizarRecordatorios
 import com.naghellymoreno.yarumo.domain.casosdeuso.AgregarDocumento
+import com.naghellymoreno.yarumo.domain.casosdeuso.AgruparPendientes
 import com.naghellymoreno.yarumo.domain.casosdeuso.BuscarBorrador
 import com.naghellymoreno.yarumo.domain.casosdeuso.BuscarDocumentos
+import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarEstadoPendiente
 import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarTiempoBloqueo
 import com.naghellymoreno.yarumo.domain.casosdeuso.CompartirDocumento
@@ -13,9 +16,11 @@ import com.naghellymoreno.yarumo.domain.casosdeuso.ConfigurarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.ConsultarEspera
 import com.naghellymoreno.yarumo.domain.casosdeuso.CrearEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.CrearGrupoFamiliar
+import com.naghellymoreno.yarumo.domain.casosdeuso.CrearPendiente
 import com.naghellymoreno.yarumo.domain.casosdeuso.CrearPersona
 import com.naghellymoreno.yarumo.domain.casosdeuso.DesactivarHuella
 import com.naghellymoreno.yarumo.domain.casosdeuso.DescartarBorrador
+import com.naghellymoreno.yarumo.domain.casosdeuso.EditarPendiente
 import com.naghellymoreno.yarumo.domain.casosdeuso.EditarPersona
 import com.naghellymoreno.yarumo.domain.casosdeuso.ElegirPaciente
 import com.naghellymoreno.yarumo.domain.casosdeuso.ListarAntecedentesPorEspecialidad
@@ -33,6 +38,7 @@ import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAuditoria
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioDocumentos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioFiliaciones
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPendientes
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPersonas
 import com.naghellymoreno.yarumo.domain.seguridad.AlmacenSeguridad
 import com.naghellymoreno.yarumo.domain.seguridad.HashPin
@@ -173,6 +179,31 @@ object ModuloCasosDeUso {
     @Provides
     fun listarAntecedentesPorEspecialidad(antecedentes: RepositorioAntecedentes) =
         ListarAntecedentesPorEspecialidad(antecedentes)
+
+    @Provides
+    fun crearPendiente(
+        pendientes: RepositorioPendientes,
+        personas: RepositorioPersonas,
+        especialidades: RepositorioEspecialidades,
+        documentos: RepositorioDocumentos,
+        ids: GeneradorId,
+        reloj: Reloj,
+    ) = CrearPendiente(pendientes, personas, especialidades, documentos, ids, reloj)
+
+    @Provides
+    fun editarPendiente(
+        pendientes: RepositorioPendientes,
+        especialidades: RepositorioEspecialidades,
+        actualizarRecordatorios: ActualizarRecordatorios,
+        reloj: Reloj,
+    ) = EditarPendiente(pendientes, especialidades, actualizarRecordatorios, reloj)
+
+    @Provides
+    fun cambiarEstadoPendiente(pendientes: RepositorioPendientes, actualizarRecordatorios: ActualizarRecordatorios) =
+        CambiarEstadoPendiente(pendientes, actualizarRecordatorios)
+
+    @Provides
+    fun agruparPendientes(reloj: Reloj) = AgruparPendientes(reloj)
 
     @Provides
     fun crearEspecialidad(especialidades: RepositorioEspecialidades, ids: GeneradorId) =

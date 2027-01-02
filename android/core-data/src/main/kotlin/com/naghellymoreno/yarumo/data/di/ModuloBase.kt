@@ -20,6 +20,7 @@ import com.naghellymoreno.yarumo.data.dao.OutboxDao
 import com.naghellymoreno.yarumo.data.dao.ParejaDao
 import com.naghellymoreno.yarumo.data.dao.PendienteDao
 import com.naghellymoreno.yarumo.data.dao.PersonaDao
+import com.naghellymoreno.yarumo.data.dao.RecordatorioDao
 import com.naghellymoreno.yarumo.data.dao.TipoDocumentoDao
 import dagger.Module
 import dagger.Provides
@@ -93,4 +94,7 @@ internal object ModuloBase {
 
     @Provides
     fun auditoriaDao(base: YarumoDatabase): AuditoriaDao = base.auditoriaDao()
+
+    @Provides
+    fun recordatorioDao(base: YarumoDatabase): RecordatorioDao = base.recordatorioDao()
 }

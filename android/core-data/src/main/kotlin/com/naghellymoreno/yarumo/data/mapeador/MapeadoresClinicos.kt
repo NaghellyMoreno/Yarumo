@@ -91,6 +91,7 @@ internal fun PendienteEntidad.aDominio() = Pendiente(
     notas = notas,
     estado = estado,
     documentoOrigenId = documentoOrigenId?.let(::DocumentoId),
+    todoElDia = todoElDia,
 )
 
 /** [extraccionId] no está en el dominio: quien guarda debe conservar el que ya tenía la fila. */
@@ -106,6 +107,7 @@ internal fun Pendiente.aEntidad(sync: ColumnasSync, extraccionId: UUID?) = Pendi
     estado = estado,
     extraccionId = extraccionId,
     documentoOrigenId = documentoOrigenId?.valor,
+    todoElDia = todoElDia,
     sync = sync,
 )
 

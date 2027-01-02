@@ -47,6 +47,7 @@ fun pendienteFicticio(
     fechaHora: Instant? = null,
     estado: EstadoPendiente = EstadoPendiente.PENDIENTE,
     especialidadId: EspecialidadId = CARDIOLOGIA,
+    todoElDia: Boolean = false,
 ) = Pendiente(
     id = PendienteId(uuidFicticio(numero)),
     pacienteId = pacienteId,
@@ -58,6 +59,7 @@ fun pendienteFicticio(
     notas = null,
     estado = estado,
     documentoOrigenId = null,
+    todoElDia = todoElDia,
 )
 
 fun antecedenteFicticio(

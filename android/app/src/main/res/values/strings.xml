@@ -14,7 +14,6 @@
     <string name="inicio_paciente_texto">Aquí vas a ver el resumen general, las alertas y los próximos pendientes.</string>
     <string name="especialidades_titulo">Especialidades</string>
     <string name="pendientes_titulo">Pendientes</string>
-    <string name="pendientes_texto">Aquí vas a ver las citas, los exámenes y las tareas por hacer.</string>
     <string name="archivos_titulo">Imágenes y archivos</string>
     <string name="antecedentes_titulo">Antecedentes familiares</string>
     <string name="antecedentes_texto">Aquí vas a ver los antecedentes por pariente y por especialidad.</string>
@@ -256,8 +255,76 @@
         <item quantity="other">Tiene %d documentos del paciente elegido. No se borran: los vas a seguir viendo en Archivos.</item>
     </plurals>
 
+    <!-- Pendientes -->
+    <string name="pendientes_lista">Lista</string>
+    <string name="pendientes_calendario">Calendario</string>
+    <string name="pendientes_vencidos">Vencidos</string>
+    <string name="pendientes_hoy">Hoy</string>
+    <string name="pendientes_proximos">Próximos</string>
+    <string name="pendientes_realizados">Realizados</string>
+    <string name="pendientes_cancelados">Cancelados</string>
+    <string name="pendientes_ver_cancelados">Ver cancelados</string>
+    <string name="pendientes_vacio">Este paciente no tiene pendientes.</string>
+    <string name="pendientes_sin_resultados">Ningún pendiente de este paciente cumple con los filtros.</string>
+    <string name="pendiente_nuevo">Agregar pendiente</string>
+    <string name="pendiente_editar">Editar pendiente</string>
+    <string name="pendiente_para">Para %1$s</string>
+    <string name="pendiente_fecha">Fecha</string>
+    <string name="pendiente_hora">Hora</string>
+    <string name="pendiente_todo_el_dia">Todo el día</string>
+    <string name="pendiente_fecha_todo_el_dia">%1$s, todo el día</string>
+    <string name="pendiente_lugar">Lugar</string>
+    <string name="pendiente_estado_pendiente">Pendiente</string>
+    <string name="pendiente_estado_realizado">Realizado</string>
+    <string name="pendiente_estado_cancelado">Cancelado</string>
+    <string name="pendiente_marcar_realizado">Marcar como realizado</string>
+    <string name="pendiente_reprogramar">Reprogramar</string>
+    <string name="pendiente_realizado_titulo">¿Marcar como realizado?</string>
+    <string name="pendiente_sin_recordatorios">El pendiente quedó guardado, pero sin recordatorios. Ábrelo para activarlos.</string>
+    <string name="pendiente_error_cargar">No se pudo leer la información. Vuelve a abrir esta pantalla.</string>
+    <string name="calendario_anterior">Mes anterior</string>
+    <string name="calendario_siguiente">Mes siguiente</string>
+    <string name="calendario_hoy">hoy</string>
+    <string name="calendario_dia_vacio">No hay nada por hacer este día.</string>
+
+    <!-- Recordatorios -->
+    <string name="recordatorios_titulo">Recordatorios en este celular</string>
+    <string name="recordatorio_un_dia">Un día antes</string>
+    <string name="recordatorio_dos_horas">Dos horas antes</string>
+    <string name="recordatorio_a_la_hora">A la hora del pendiente</string>
+    <string name="recordatorio_dia_anterior">El día anterior a las 6:00 p. m.</string>
+    <string name="recordatorio_mismo_dia">Ese día a las 7:00 a. m.</string>
+    <string name="recordatorios_tambien_hora">Si activas alguno, también te avisamos a la hora del pendiente.</string>
+    <string name="recordatorios_tambien_dia">Si lo activas, también te avisamos ese día a las 7:00 a. m.</string>
+    <string name="recordatorios_sin_fecha">Ponle una fecha al pendiente para activar recordatorios.</string>
+    <string name="recordatorios_ya_paso">La hora de los avisos ya pasó. Para activar recordatorios, el pendiente debe tener una fecha futura.</string>
+    <string name="recordatorios_sin_permiso">Las notificaciones de Yarumo están apagadas, así que no te podemos avisar.</string>
+    <string name="recordatorios_abrir_ajustes">Abrir ajustes del celular</string>
+    <string name="permiso_avisos_titulo">Permite las notificaciones</string>
+    <string name="permiso_avisos_texto">Yarumo las usa solo para recordarte tus pendientes. El aviso nunca dice de qué se trata: eso se ve al abrir la app.</string>
+    <string name="aviso_texto">Tienes un pendiente de salud</string>
+    <string name="aviso_ya_lo_hice">Ya lo hice</string>
+    <string name="aviso_canal">Recordatorios</string>
+    <string name="aviso_canal_detalle">Avisos de tus pendientes, sin detalles.</string>
+    <string name="ajustes_recordatorios">Recordatorios</string>
+    <string name="ajustes_recordar_ajenos">Recordarme los pendientes que agreguen otros</string>
+    <string name="ajustes_recordar_ajenos_detalle">Te avisaremos un día antes, dos horas antes y a la hora. Va a funcionar cuando la app se sincronice con tu familia.</string>
+    <string name="ajustes_puntuales">Recordatorios puntuales</string>
+    <string name="ajustes_puntuales_detalle">Sin esto, el celular puede retrasar un aviso para ahorrar batería.</string>
+    <string name="permiso_alarmas_titulo">Permite las alarmas exactas</string>
+    <string name="permiso_alarmas_texto">Yarumo las usa solo para que tus recordatorios lleguen a la hora exacta. Gastan un poco más de batería. Si no las permites, los avisos siguen llegando, pero pueden tardar.</string>
+    <string name="guia_titulo">Ayuda a que los recordatorios lleguen</string>
+    <string name="guia_texto">Este celular puede detener los avisos de Yarumo para ahorrar batería, sobre todo después de reiniciarlo.</string>
+    <string name="guia_pasos_xiaomi">1. Activa Yarumo en «Inicio automático».\n2. En la información de la app, entra a «Ahorro de batería» y elige «Sin restricciones».</string>
+    <string name="guia_pasos_otro">En la información de la app:\n1. Entra a «Batería» y elige «Sin restricciones».\n2. Si aparece «Inicio automático», actívalo.</string>
+    <string name="guia_abrir_inicio">Abrir Inicio automático</string>
+    <string name="guia_abrir_app">Abrir la información de la app</string>
+    <string name="guia_no_volver">No volver a mostrar</string>
+    <string name="guia_despues">Más tarde</string>
+
     <!-- Errores del dominio -->
     <string name="error_documento_no_encontrado">No encontramos este documento.</string>
+    <string name="error_pendiente_no_encontrado">No encontramos este pendiente.</string>
     <string name="error_especialidad_no_encontrada">No encontramos esta especialidad.</string>
     <string name="error_especialidad_obligatoria">Escribe un nombre para la especialidad.</string>
     <string name="error_especialidad_repetida">Ya hay una especialidad con ese nombre. Revisa también las ocultas.</string>

@@ -1,0 +1,1374 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 4,
+    "identityHash": "3746f2357d85bffd9d6ef08bccf3350b",
+    "entities": [
+      {
+        "tableName": "grupos_familiares",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nombre` TEXT NOT NULL, `creado_en` INTEGER NOT NULL, `actualizado_en` INTEGER NOT NULL, `eliminado_en` INTEGER, `version` INTEGER NOT NULL, `seq_servidor` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.actualizadoEn",
+            "columnName": "actualizado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.eliminadoEn",
+            "columnName": "eliminado_en",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.seqServidor",
+            "columnName": "seq_servidor",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_grupos_familiares_eliminado_en",
+            "unique": false,
+            "columnNames": [
+              "eliminado_en"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_grupos_familiares_eliminado_en` ON `${TABLE_NAME}` (`eliminado_en`)"
+          }
+        ]
+      },
+      {
+        "tableName": "personas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `grupo_id` TEXT NOT NULL, `nombres` TEXT NOT NULL, `apellidos` TEXT NOT NULL, `sexo` TEXT NOT NULL, `fecha_nacimiento` TEXT, `fallecido` INTEGER NOT NULL, `fecha_fallecimiento` TEXT, `es_paciente` INTEGER NOT NULL, `notas` TEXT, `creado_en` INTEGER NOT NULL, `actualizado_en` INTEGER NOT NULL, `eliminado_en` INTEGER, `version` INTEGER NOT NULL, `seq_servidor` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "grupoId",
+            "columnName": "grupo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombres",
+            "columnName": "nombres",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "apellidos",
+            "columnName": "apellidos",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sexo",
+            "columnName": "sexo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaNacimiento",
+            "columnName": "fecha_nacimiento",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fallecido",
+            "columnName": "fallecido",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaFallecimiento",
+            "columnName": "fecha_fallecimiento",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "esPaciente",
+            "columnName": "es_paciente",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notas",
+            "columnName": "notas",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sync.creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.actualizadoEn",
+            "columnName": "actualizado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.eliminadoEn",
+            "columnName": "eliminado_en",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.seqServidor",
+            "columnName": "seq_servidor",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_personas_grupo_id",
+            "unique": false,
+            "columnNames": [
+              "grupo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_personas_grupo_id` ON `${TABLE_NAME}` (`grupo_id`)"
+          },
+          {
+            "name": "index_personas_eliminado_en",
+            "unique": false,
+            "columnNames": [
+              "eliminado_en"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_personas_eliminado_en` ON `${TABLE_NAME}` (`eliminado_en`)"
+          }
+        ]
+      },
+      {
+        "tableName": "filiaciones",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `hijo_id` TEXT NOT NULL, `progenitor_id` TEXT NOT NULL, `tipo` TEXT NOT NULL, `creado_en` INTEGER NOT NULL, `actualizado_en` INTEGER NOT NULL, `eliminado_en` INTEGER, `version` INTEGER NOT NULL, `seq_servidor` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hijoId",
+            "columnName": "hijo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "progenitorId",
+            "columnName": "progenitor_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.actualizadoEn",
+            "columnName": "actualizado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.eliminadoEn",
+            "columnName": "eliminado_en",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.seqServidor",
+            "columnName": "seq_servidor",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_filiaciones_hijo_id",
+            "unique": false,
+            "columnNames": [
+              "hijo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_filiaciones_hijo_id` ON `${TABLE_NAME}` (`hijo_id`)"
+          },
+          {
+            "name": "index_filiaciones_progenitor_id",
+            "unique": false,
+            "columnNames": [
+              "progenitor_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_filiaciones_progenitor_id` ON `${TABLE_NAME}` (`progenitor_id`)"
+          },
+          {
+            "name": "index_filiaciones_eliminado_en",
+            "unique": false,
+            "columnNames": [
+              "eliminado_en"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_filiaciones_eliminado_en` ON `${TABLE_NAME}` (`eliminado_en`)"
+          }
+        ]
+      },
+      {
+        "tableName": "parejas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `persona_a_id` TEXT NOT NULL, `persona_b_id` TEXT NOT NULL, `desde` TEXT, `hasta` TEXT, `creado_en` INTEGER NOT NULL, `actualizado_en` INTEGER NOT NULL, `eliminado_en` INTEGER, `version` INTEGER NOT NULL, `seq_servidor` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "personaAId",
+            "columnName": "persona_a_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "personaBId",
+            "columnName": "persona_b_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "desde",
+            "columnName": "desde",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "hasta",
+            "columnName": "hasta",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sync.creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.actualizadoEn",
+            "columnName": "actualizado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.eliminadoEn",
+            "columnName": "eliminado_en",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.seqServidor",
+            "columnName": "seq_servidor",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_parejas_persona_a_id",
+            "unique": false,
+            "columnNames": [
+              "persona_a_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_parejas_persona_a_id` ON `${TABLE_NAME}` (`persona_a_id`)"
+          },
+          {
+            "name": "index_parejas_persona_b_id",
+            "unique": false,
+            "columnNames": [
+              "persona_b_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_parejas_persona_b_id` ON `${TABLE_NAME}` (`persona_b_id`)"
+          },
+          {
+            "name": "index_parejas_eliminado_en",
+            "unique": false,
+            "columnNames": [
+              "eliminado_en"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_parejas_eliminado_en` ON `${TABLE_NAME}` (`eliminado_en`)"
+          }
+        ]
+      },
+      {
+        "tableName": "accesos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `paciente_id` TEXT NOT NULL, `usuario_id` TEXT NOT NULL, `rol` TEXT NOT NULL, `estado` TEXT NOT NULL, `creado_en` INTEGER NOT NULL, `actualizado_en` INTEGER NOT NULL, `eliminado_en` INTEGER, `version` INTEGER NOT NULL, `seq_servidor` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pacienteId",
+            "columnName": "paciente_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usuarioId",
+            "columnName": "usuario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rol",
+            "columnName": "rol",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.actualizadoEn",
+            "columnName": "actualizado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.eliminadoEn",
+            "columnName": "eliminado_en",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.seqServidor",
+            "columnName": "seq_servidor",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_accesos_paciente_id",
+            "unique": false,
+            "columnNames": [
+              "paciente_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_accesos_paciente_id` ON `${TABLE_NAME}` (`paciente_id`)"
+          },
+          {
+            "name": "index_accesos_usuario_id",
+            "unique": false,
+            "columnNames": [
+              "usuario_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_accesos_usuario_id` ON `${TABLE_NAME}` (`usuario_id`)"
+          },
+          {
+            "name": "index_accesos_eliminado_en",
+            "unique": false,
+            "columnNames": [
+              "eliminado_en"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_accesos_eliminado_en` ON `${TABLE_NAME}` (`eliminado_en`)"
+          }
+        ]
+      },
+      {
+        "tableName": "especialidades",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `grupo_id` TEXT, `nombre` TEXT NOT NULL, `orden` INTEGER NOT NULL, `activa` INTEGER NOT NULL, `creado_en` INTEGER NOT NULL, `actualizado_en` INTEGER NOT NULL, `eliminado_en` INTEGER, `version` INTEGER NOT NULL, `seq_servidor` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "grupoId",
+            "columnName": "grupo_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "orden",
+            "columnName": "orden",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activa",
+            "columnName": "activa",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.actualizadoEn",
+            "columnName": "actualizado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.eliminadoEn",
+            "columnName": "eliminado_en",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.seqServidor",
+            "columnName": "seq_servidor",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_especialidades_eliminado_en",
+            "unique": false,
+            "columnNames": [
+              "eliminado_en"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_especialidades_eliminado_en` ON `${TABLE_NAME}` (`eliminado_en`)"
+          }
+        ]
+      },
+      {
+        "tableName": "ajustes_especialidad",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `grupo_id` TEXT NOT NULL, `especialidad_id` TEXT NOT NULL, `nombre_visible` TEXT, `orden` INTEGER, `activa` INTEGER NOT NULL, `creado_en` INTEGER NOT NULL, `actualizado_en` INTEGER NOT NULL, `eliminado_en` INTEGER, `version` INTEGER NOT NULL, `seq_servidor` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "grupoId",
+            "columnName": "grupo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "especialidadId",
+            "columnName": "especialidad_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombreVisible",
+            "columnName": "nombre_visible",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "orden",
+            "columnName": "orden",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "activa",
+            "columnName": "activa",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.actualizadoEn",
+            "columnName": "actualizado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.eliminadoEn",
+            "columnName": "eliminado_en",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.seqServidor",
+            "columnName": "seq_servidor",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_ajustes_especialidad_grupo_id_especialidad_id",
+            "unique": true,
+            "columnNames": [
+              "grupo_id",
+              "especialidad_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_ajustes_especialidad_grupo_id_especialidad_id` ON `${TABLE_NAME}` (`grupo_id`, `especialidad_id`)"
+          },
+          {
+            "name": "index_ajustes_especialidad_eliminado_en",
+            "unique": false,
+            "columnNames": [
+              "eliminado_en"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ajustes_especialidad_eliminado_en` ON `${TABLE_NAME}` (`eliminado_en`)"
+          }
+        ]
+      },
+      {
+        "tableName": "tipos_documento",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nombre` TEXT NOT NULL, `es_imagen_diagnostica` INTEGER NOT NULL, `creado_en` INTEGER NOT NULL, `actualizado_en` INTEGER NOT NULL, `eliminado_en` INTEGER, `version` INTEGER NOT NULL, `seq_servidor` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "esImagenDiagnostica",
+            "columnName": "es_imagen_diagnostica",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.actualizadoEn",
+            "columnName": "actualizado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.eliminadoEn",
+            "columnName": "eliminado_en",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.seqServidor",
+            "columnName": "seq_servidor",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_tipos_documento_eliminado_en",
+            "unique": false,
+            "columnNames": [
+              "eliminado_en"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_tipos_documento_eliminado_en` ON `${TABLE_NAME}` (`eliminado_en`)"
+          }
+        ]
+      },
+      {
+        "tableName": "documentos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `paciente_id` TEXT NOT NULL, `especialidad_id` TEXT NOT NULL, `tipo_id` TEXT NOT NULL, `titulo` TEXT NOT NULL, `fecha_documento` TEXT, `parte_cuerpo` TEXT, `ruta_archivo` TEXT NOT NULL, `mime` TEXT NOT NULL, `tamano_bytes` INTEGER NOT NULL, `sha256` TEXT NOT NULL, `texto_extraido` TEXT, `privado` INTEGER NOT NULL, `estado_proceso` TEXT NOT NULL, `creado_por` TEXT NOT NULL, `creado_en` INTEGER NOT NULL, `actualizado_en` INTEGER NOT NULL, `eliminado_en` INTEGER, `version` INTEGER NOT NULL, `seq_servidor` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pacienteId",
+            "columnName": "paciente_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "especialidadId",
+            "columnName": "especialidad_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipoId",
+            "columnName": "tipo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titulo",
+            "columnName": "titulo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaDocumento",
+            "columnName": "fecha_documento",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "parteCuerpo",
+            "columnName": "parte_cuerpo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "rutaArchivo",
+            "columnName": "ruta_archivo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mime",
+            "columnName": "mime",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tamanoBytes",
+            "columnName": "tamano_bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sha256",
+            "columnName": "sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "textoExtraido",
+            "columnName": "texto_extraido",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "privado",
+            "columnName": "privado",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estadoProceso",
+            "columnName": "estado_proceso",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creadoPor",
+            "columnName": "creado_por",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.actualizadoEn",
+            "columnName": "actualizado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.eliminadoEn",
+            "columnName": "eliminado_en",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.seqServidor",
+            "columnName": "seq_servidor",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_documentos_paciente_id",
+            "unique": false,
+            "columnNames": [
+              "paciente_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_documentos_paciente_id` ON `${TABLE_NAME}` (`paciente_id`)"
+          },
+          {
+            "name": "index_documentos_especialidad_id",
+            "unique": false,
+            "columnNames": [
+              "especialidad_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_documentos_especialidad_id` ON `${TABLE_NAME}` (`especialidad_id`)"
+          },
+          {
+            "name": "index_documentos_fecha_documento",
+            "unique": false,
+            "columnNames": [
+              "fecha_documento"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_documentos_fecha_documento` ON `${TABLE_NAME}` (`fecha_documento`)"
+          },
+          {
+            "name": "index_documentos_eliminado_en",
+            "unique": false,
+            "columnNames": [
+              "eliminado_en"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_documentos_eliminado_en` ON `${TABLE_NAME}` (`eliminado_en`)"
+          }
+        ]
+      },
+      {
+        "tableName": "documentos_fts",
+        "createSql": "CREATE VIRTUAL TABLE IF NOT EXISTS `${TABLE_NAME}` USING FTS4(`titulo` TEXT NOT NULL, `texto_extraido` TEXT, tokenize=unicode61, content=`documentos`)",
+        "fields": [
+          {
+            "fieldPath": "titulo",
+            "columnName": "titulo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "textoExtraido",
+            "columnName": "texto_extraido",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": []
+        },
+        "ftsVersion": "FTS4",
+        "ftsOptions": {
+          "tokenizer": "unicode61",
+          "tokenizerArgs": [],
+          "contentTable": "documentos",
+          "languageIdColumnName": "",
+          "matchInfo": "FTS4",
+          "notIndexedColumns": [],
+          "prefixSizes": [],
+          "preferredOrder": "ASC"
+        },
+        "contentSyncTriggers": [
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_documentos_fts_BEFORE_UPDATE BEFORE UPDATE ON `documentos` BEGIN DELETE FROM `documentos_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_documentos_fts_BEFORE_DELETE BEFORE DELETE ON `documentos` BEGIN DELETE FROM `documentos_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_documentos_fts_AFTER_UPDATE AFTER UPDATE ON `documentos` BEGIN INSERT INTO `documentos_fts`(`docid`, `titulo`, `texto_extraido`) VALUES (NEW.`rowid`, NEW.`titulo`, NEW.`texto_extraido`); END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_documentos_fts_AFTER_INSERT AFTER INSERT ON `documentos` BEGIN INSERT INTO `documentos_fts`(`docid`, `titulo`, `texto_extraido`) VALUES (NEW.`rowid`, NEW.`titulo`, NEW.`texto_extraido`); END"
+        ]
+      },
+      {
+        "tableName": "pendientes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `paciente_id` TEXT NOT NULL, `especialidad_id` TEXT NOT NULL, `tipo` TEXT NOT NULL, `titulo` TEXT NOT NULL, `fecha_hora` INTEGER, `lugar` TEXT, `notas` TEXT, `estado` TEXT NOT NULL, `extraccion_id` TEXT, `documento_origen_id` TEXT, `todo_el_dia` INTEGER NOT NULL DEFAULT 0, `creado_en` INTEGER NOT NULL, `actualizado_en` INTEGER NOT NULL, `eliminado_en` INTEGER, `version` INTEGER NOT NULL, `seq_servidor` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pacienteId",
+            "columnName": "paciente_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "especialidadId",
+            "columnName": "especialidad_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titulo",
+            "columnName": "titulo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaHora",
+            "columnName": "fecha_hora",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lugar",
+            "columnName": "lugar",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "notas",
+            "columnName": "notas",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extraccionId",
+            "columnName": "extraccion_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "documentoOrigenId",
+            "columnName": "documento_origen_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "todoElDia",
+            "columnName": "todo_el_dia",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "sync.creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.actualizadoEn",
+            "columnName": "actualizado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.eliminadoEn",
+            "columnName": "eliminado_en",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.seqServidor",
+            "columnName": "seq_servidor",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_pendientes_paciente_id",
+            "unique": false,
+            "columnNames": [
+              "paciente_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_pendientes_paciente_id` ON `${TABLE_NAME}` (`paciente_id`)"
+          },
+          {
+            "name": "index_pendientes_especialidad_id",
+            "unique": false,
+            "columnNames": [
+              "especialidad_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_pendientes_especialidad_id` ON `${TABLE_NAME}` (`especialidad_id`)"
+          },
+          {
+            "name": "index_pendientes_fecha_hora",
+            "unique": false,
+            "columnNames": [
+              "fecha_hora"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_pendientes_fecha_hora` ON `${TABLE_NAME}` (`fecha_hora`)"
+          },
+          {
+            "name": "index_pendientes_eliminado_en",
+            "unique": false,
+            "columnNames": [
+              "eliminado_en"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_pendientes_eliminado_en` ON `${TABLE_NAME}` (`eliminado_en`)"
+          }
+        ]
+      },
+      {
+        "tableName": "antecedentes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `persona_id` TEXT NOT NULL, `condicion` TEXT NOT NULL, `cie10` TEXT, `edad_diagnostico` INTEGER, `especialidad_id` TEXT NOT NULL, `causa_muerte` INTEGER NOT NULL, `fuente` TEXT NOT NULL, `documento_id` TEXT, `privado` INTEGER NOT NULL, `notas` TEXT, `creado_en` INTEGER NOT NULL, `actualizado_en` INTEGER NOT NULL, `eliminado_en` INTEGER, `version` INTEGER NOT NULL, `seq_servidor` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "personaId",
+            "columnName": "persona_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "condicion",
+            "columnName": "condicion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cie10",
+            "columnName": "cie10",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "edadDiagnostico",
+            "columnName": "edad_diagnostico",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "especialidadId",
+            "columnName": "especialidad_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "causaMuerte",
+            "columnName": "causa_muerte",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fuente",
+            "columnName": "fuente",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "documentoId",
+            "columnName": "documento_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "privado",
+            "columnName": "privado",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notas",
+            "columnName": "notas",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sync.creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.actualizadoEn",
+            "columnName": "actualizado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.eliminadoEn",
+            "columnName": "eliminado_en",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.seqServidor",
+            "columnName": "seq_servidor",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_antecedentes_persona_id",
+            "unique": false,
+            "columnNames": [
+              "persona_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_antecedentes_persona_id` ON `${TABLE_NAME}` (`persona_id`)"
+          },
+          {
+            "name": "index_antecedentes_especialidad_id",
+            "unique": false,
+            "columnNames": [
+              "especialidad_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_antecedentes_especialidad_id` ON `${TABLE_NAME}` (`especialidad_id`)"
+          },
+          {
+            "name": "index_antecedentes_eliminado_en",
+            "unique": false,
+            "columnNames": [
+              "eliminado_en"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_antecedentes_eliminado_en` ON `${TABLE_NAME}` (`eliminado_en`)"
+          }
+        ]
+      },
+      {
+        "tableName": "outbox",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `tabla` TEXT NOT NULL, `registro_id` TEXT NOT NULL, `operacion` TEXT NOT NULL, `carga_json` TEXT NOT NULL, `creado_en` INTEGER NOT NULL, `intentos` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tabla",
+            "columnName": "tabla",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "registroId",
+            "columnName": "registro_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "operacion",
+            "columnName": "operacion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cargaJson",
+            "columnName": "carga_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creadoEn",
+            "columnName": "creado_en",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "intentos",
+            "columnName": "intentos",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "cursores_sync",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`tabla` TEXT NOT NULL, `ultimo_seq` INTEGER NOT NULL, PRIMARY KEY(`tabla`))",
+        "fields": [
+          {
+            "fieldPath": "tabla",
+            "columnName": "tabla",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ultimoSeq",
+            "columnName": "ultimo_seq",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "tabla"
+          ]
+        }
+      },
+      {
+        "tableName": "auditoria_por_enviar",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `usuario_id` TEXT NOT NULL, `accion` TEXT NOT NULL, `entidad` TEXT NOT NULL, `entidad_id` TEXT NOT NULL, `en` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usuarioId",
+            "columnName": "usuario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accion",
+            "columnName": "accion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entidad",
+            "columnName": "entidad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entidadId",
+            "columnName": "entidad_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "en",
+            "columnName": "en",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "recordatorios",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`pendiente_id` TEXT NOT NULL, `un_dia_antes` INTEGER NOT NULL, `dos_horas_antes` INTEGER NOT NULL, `a_la_hora` INTEGER NOT NULL, `atendido_hasta` INTEGER NOT NULL, PRIMARY KEY(`pendiente_id`))",
+        "fields": [
+          {
+            "fieldPath": "pendienteId",
+            "columnName": "pendiente_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unDiaAntes",
+            "columnName": "un_dia_antes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dosHorasAntes",
+            "columnName": "dos_horas_antes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aLaHora",
+            "columnName": "a_la_hora",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "atendidoHasta",
+            "columnName": "atendido_hasta",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "pendiente_id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '3746f2357d85bffd9d6ef08bccf3350b')"
+    ]
+  }
+}

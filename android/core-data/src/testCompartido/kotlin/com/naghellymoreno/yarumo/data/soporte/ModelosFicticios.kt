@@ -98,6 +98,7 @@ object ModelosFicticios {
         notas = "Nota ficticia",
         estado = EstadoPendiente.REALIZADO,
         documentoOrigenId = documento.id,
+        todoElDia = true,
     )
     val antecedente = Antecedente(
         id = AntecedenteId(id(80)),

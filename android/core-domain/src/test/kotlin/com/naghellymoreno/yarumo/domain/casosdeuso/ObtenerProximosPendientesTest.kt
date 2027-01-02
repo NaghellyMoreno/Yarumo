@@ -34,6 +34,14 @@ class ObtenerProximosPendientesTest {
     }
 
     @Test
+    fun `uno de todo el dia cuenta hasta que termina el dia`() = runTest {
+        // Son las 10:00 en Bogotá.
+        val deHoy = enHoras(1, -3).copy(todoElDia = true)
+        guardar(enHoras(2, 1), deHoy, enHoras(3, -24).copy(todoElDia = true))
+        assertEquals(listOf(deHoy, enHoras(2, 1)), obtener(pacienteId).first())
+    }
+
+    @Test
     fun `omite vencidos y sin fecha`() = runTest {
         guardar(enHoras(1, -1), pendienteFicticio(2, pacienteId))
         assertTrue(obtener(pacienteId).first().isEmpty())

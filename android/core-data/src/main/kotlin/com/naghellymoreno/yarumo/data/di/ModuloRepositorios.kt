@@ -8,6 +8,7 @@ import com.naghellymoreno.yarumo.data.repositorio.RepositorioEspecialidadesRoom
 import com.naghellymoreno.yarumo.data.repositorio.RepositorioFiliacionesRoom
 import com.naghellymoreno.yarumo.data.repositorio.RepositorioPendientesRoom
 import com.naghellymoreno.yarumo.data.repositorio.RepositorioPersonasRoom
+import com.naghellymoreno.yarumo.data.repositorio.RepositorioRecordatoriosRoom
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAccesos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAntecedentes
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAuditoria
@@ -16,6 +17,7 @@ import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioFiliaciones
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPendientes
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPersonas
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioRecordatorios
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -41,6 +43,9 @@ internal interface ModuloRepositorios {
 
     @Binds
     fun pendientes(implementacion: RepositorioPendientesRoom): RepositorioPendientes
+
+    @Binds
+    fun recordatorios(implementacion: RepositorioRecordatoriosRoom): RepositorioRecordatorios
 
     @Binds
     fun antecedentes(implementacion: RepositorioAntecedentesRoom): RepositorioAntecedentes

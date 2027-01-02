@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -48,6 +49,7 @@ import com.naghellymoreno.yarumo.feature.documentos.rememberLanzadores
 import com.naghellymoreno.yarumo.feature.grupo.CrearGrupoScreen
 import com.naghellymoreno.yarumo.feature.grupo.GrupoViewModel
 import com.naghellymoreno.yarumo.feature.pacientes.PacientesViewModel
+import com.naghellymoreno.yarumo.feature.recordatorios.AbrirPendienteViewModel
 import com.naghellymoreno.yarumo.ui.components.LogoYarumo
 import kotlinx.coroutines.launch
 
@@ -67,6 +69,7 @@ fun YarumoApp(grupo: GrupoViewModel = hiltViewModel()) {
 private fun AppConGrupo(
     agregar: AgregarViewModel = hiltViewModel(),
     pacientes: PacientesViewModel = hiltViewModel(),
+    abrirPendiente: AbrirPendienteViewModel = viewModel(),
 ) {
     val navController = rememberNavController()
     val entradaActual by navController.currentBackStackEntryAsState()
@@ -74,10 +77,12 @@ private fun AppConGrupo(
     val enFormulario = destino?.hasRoute<Ruta.FormularioDocumento>() == true
     val estadoPacientes by pacientes.estado.collectAsStateWithLifecycle()
     val recibido by agregar.recibido.collectAsStateWithLifecycle()
+    val porAbrir by abrirPendiente.solicitud.collectAsStateWithLifecycle()
     val avisos = remember { SnackbarHostState() }
     val alcance = rememberCoroutineScope()
     val sinApp = stringResource(R.string.agregar_sin_app)
     val guardado = stringResource(R.string.documento_guardado)
+    val sinRecordatorios = stringResource(R.string.pendiente_sin_recordatorios)
     var eligiendo by remember { mutableStateOf(false) }
 
     fun abrirFormulario(id: DocumentoId, origen: String?, recuperado: Boolean = false) =
@@ -98,6 +103,15 @@ private fun AppConGrupo(
             agregar.alAbrirRecibido()
             abrirFormulario(agregar.nuevoId(), it)
         }
+    }
+
+    // Lo que se tocó en la notificación. Espera si hay un documento sin guardar.
+    LaunchedEffect(destino != null, enFormulario, porAbrir) {
+        val solicitud = porAbrir
+        if (destino == null || enFormulario || solicitud == null) return@LaunchedEffect
+        abrirPendiente.alAbrir()
+        // Sin launchSingleTop: puede estar abierto el detalle de otro pendiente.
+        navController.navigate(Ruta.DetallePendiente(solicitud.id.valor.toString(), solicitud.accion.name))
     }
 
     Scaffold(
@@ -130,6 +144,7 @@ private fun AppConGrupo(
         YarumoNavHost(
             navController = navController,
             onDocumentoGuardado = { alcance.launch { avisos.showSnackbar(guardado) } },
+            onSinRecordatorios = { alcance.launch { avisos.showSnackbar(sinRecordatorios) } },
             modifier = Modifier
                 .padding(margenes)
                 .consumeWindowInsets(margenes),

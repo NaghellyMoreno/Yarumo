@@ -1,6 +1,7 @@
 package com.naghellymoreno.yarumo.feature.depuracion
 
 import com.naghellymoreno.yarumo.domain.falsos.AlmacenArchivosEnMemoria
+import com.naghellymoreno.yarumo.domain.falsos.EntornoRecordatorios
 import com.naghellymoreno.yarumo.domain.falsos.GRUPO
 import com.naghellymoreno.yarumo.domain.falsos.RepositorioAntecedentesEnMemoria
 import com.naghellymoreno.yarumo.domain.falsos.RepositorioDocumentosEnMemoria
@@ -41,6 +42,7 @@ class CargadorDatosEjemploTest {
                 ): T = usar("file://ficticio/$titulo")
             },
             familia.reloj,
+            EntornoRecordatorios(pendientes, familia.reloj).actualizar,
         )
 
         suspend fun personas() = familia.personas.observarDelGrupo(GRUPO.id).first()

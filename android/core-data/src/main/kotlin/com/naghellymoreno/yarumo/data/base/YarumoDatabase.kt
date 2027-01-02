@@ -19,6 +19,7 @@ import com.naghellymoreno.yarumo.data.dao.OutboxDao
 import com.naghellymoreno.yarumo.data.dao.ParejaDao
 import com.naghellymoreno.yarumo.data.dao.PendienteDao
 import com.naghellymoreno.yarumo.data.dao.PersonaDao
+import com.naghellymoreno.yarumo.data.dao.RecordatorioDao
 import com.naghellymoreno.yarumo.data.dao.TipoDocumentoDao
 import com.naghellymoreno.yarumo.data.entidad.AccesoEntidad
 import com.naghellymoreno.yarumo.data.entidad.AjusteEspecialidadEntidad
@@ -34,6 +35,7 @@ import com.naghellymoreno.yarumo.data.entidad.OutboxEntidad
 import com.naghellymoreno.yarumo.data.entidad.ParejaEntidad
 import com.naghellymoreno.yarumo.data.entidad.PendienteEntidad
 import com.naghellymoreno.yarumo.data.entidad.PersonaEntidad
+import com.naghellymoreno.yarumo.data.entidad.RecordatorioEntidad
 import com.naghellymoreno.yarumo.data.entidad.TipoDocumentoEntidad
 
 /**
@@ -43,7 +45,7 @@ import com.naghellymoreno.yarumo.data.entidad.TipoDocumentoEntidad
  * tablas bajan por separado (sección 8.2). Las referencias las validan los casos de uso.
  */
 @Database(
-    version = 3,
+    version = 4,
     exportSchema = true,
     entities = [
         GrupoFamiliarEntidad::class,
@@ -61,6 +63,7 @@ import com.naghellymoreno.yarumo.data.entidad.TipoDocumentoEntidad
         OutboxEntidad::class,
         CursorSyncEntidad::class,
         EventoAuditoriaEntidad::class,
+        RecordatorioEntidad::class,
     ],
 )
 @TypeConverters(
@@ -97,6 +100,8 @@ abstract class YarumoDatabase : RoomDatabase() {
 
     abstract fun auditoriaDao(): AuditoriaDao
 
+    abstract fun recordatorioDao(): RecordatorioDao
+
     companion object {
         /**
          * Toda versión nueva agrega aquí su migración. Nunca se edita una ya publicada.
@@ -104,6 +109,6 @@ abstract class YarumoDatabase : RoomDatabase() {
          * No se usa fallbackToDestructiveMigration: si falta una migración o falla, la app se
          * detiene con un error y los datos se conservan (RNF-06).
          */
-        val MIGRACIONES: Array<Migration> = arrayOf(MIGRACION_1_2, MIGRACION_2_3)
+        val MIGRACIONES: Array<Migration> = arrayOf(MIGRACION_1_2, MIGRACION_2_3, MIGRACION_3_4)
     }
 }

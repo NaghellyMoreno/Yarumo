@@ -28,17 +28,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naghellymoreno.yarumo.R
 import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.Pendiente
-import com.naghellymoreno.yarumo.domain.modelo.TipoPendiente
 import com.naghellymoreno.yarumo.feature.documentos.FilaDocumento
 import com.naghellymoreno.yarumo.feature.especialidades.DetalleEspecialidadViewModel.AntecedenteResumen
+import com.naghellymoreno.yarumo.feature.pendientes.cuando
+import com.naghellymoreno.yarumo.feature.pendientes.texto
 import com.naghellymoreno.yarumo.feature.personas.textoEdad
 import com.naghellymoreno.yarumo.ui.components.TarjetaYarumo
 import com.naghellymoreno.yarumo.ui.components.TituloPantalla
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
 
 private enum class Pestana(@param:StringRes val titulo: Int) {
     RESUMEN(R.string.especialidad_resumen),
@@ -141,7 +137,7 @@ private fun FilaPendiente(pendiente: Pendiente) = Fila(
         stringResource(
             R.string.persona_datos_unidos,
             stringResource(pendiente.tipo.texto),
-            pendiente.fechaHora?.enTexto() ?: stringResource(R.string.documento_sin_fecha),
+            pendiente.cuando(),
         ),
         pendiente.lugar,
     ),
@@ -173,18 +169,3 @@ private fun Fila(titulo: String, detalles: List<String>) {
         }
     }
 }
-
-@get:StringRes
-private val TipoPendiente.texto: Int
-    get() = when (this) {
-        TipoPendiente.EXAMEN -> R.string.pendiente_examen
-        TipoPendiente.CONSULTA -> R.string.pendiente_consulta
-        TipoPendiente.CITA -> R.string.pendiente_cita
-        TipoPendiente.PROCEDIMIENTO -> R.string.pendiente_procedimiento
-        TipoPendiente.MEDICAMENTO_POR_RECLAMAR -> R.string.pendiente_medicamento
-    }
-
-private fun Instant.enTexto(): String = atZone(ZoneId.systemDefault()).format(
-    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.LONG, FormatStyle.SHORT)
-        .withLocale(Locale.forLanguageTag("es-CO")),
-)

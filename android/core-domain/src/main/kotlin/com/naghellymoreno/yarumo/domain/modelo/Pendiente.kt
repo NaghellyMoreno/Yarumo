@@ -16,6 +16,7 @@ data class Pendiente(
     val lugar: String?,
     val notas: String?,
     val estado: EstadoPendiente,
-    /** Pedido por RF-06. La tabla de 7.1 aún no tiene esta columna. */
     val documentoOrigenId: DocumentoId?,
+    /** Sin hora: de [fechaHora] solo cuenta el día. */
+    val todoElDia: Boolean = false,
 )

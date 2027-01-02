@@ -117,6 +117,7 @@ fun pendiente(id: UUID, pacienteId: UUID = id(10), fechaHora: Instant? = DESPUES
     estado = EstadoPendiente.PENDIENTE,
     extraccionId = null,
     documentoOrigenId = null,
+    todoElDia = false,
     sync = sync(),
 )
 

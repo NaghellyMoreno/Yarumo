@@ -111,7 +111,7 @@ Cada especialidad muestra su resumen, sus documentos, sus pendientes y sus antec
 
 ### RF-06 Pendientes
 - Tipos: examen, consulta, cita, procedimiento, medicamento por reclamar.
-- Campos: título, tipo, especialidad, fecha y hora, lugar, notas, estado (`pendiente`, `realizado`, `cancelado`), documento de origen.
+- Campos: título, tipo, especialidad, fecha y hora (la hora es opcional, ADR 011), lugar, notas, estado (`pendiente`, `realizado`, `cancelado`), documento de origen.
 - Recordatorios locales que funcionan sin internet.
 - Pueden crearse a mano o proponerse desde una extracción de IA (requiere confirmación).
 
@@ -238,6 +238,7 @@ En el procesador Python se aplica lo mismo: `dominio`, `aplicacion` (casos de us
 | 008 | Pocos módulos Gradle al inicio | El Mac de 8 GB compila más rápido; se separan módulos cuando duela |
 | 009 | *Reservado: modelos de IA (T-07)* | |
 | 010 | Especialidades por grupo: globales de solo lectura, propias y ajustes | Cada familia adapta su catálogo sin afectar a las demás |
+| 011 | Pendientes de todo el día y recordatorios por celular | La hora es opcional; cada familiar elige sus avisos |
 
 ---
 
@@ -337,8 +338,8 @@ extracciones      (id, paciente_id, origen_tipo [documento|grabacion],
 procedimientos    (id, paciente_id, especialidad_id, nombre, fecha,
                    lugar, resultado, extraccion_id, documento_id)
 pendientes        (id, paciente_id, especialidad_id, tipo, titulo,
-                   fecha_hora, lugar, notas, estado, extraccion_id,
-                   documento_origen_id → documentos)
+                   fecha_hora, todo_el_dia bool, lugar, notas, estado,
+                   extraccion_id, documento_origen_id → documentos)
 antecedentes      (id, persona_id, condicion, cie10, edad_diagnostico,
                    especialidad_id, causa_muerte bool,
                    fuente [documento|relato_familiar], documento_id,

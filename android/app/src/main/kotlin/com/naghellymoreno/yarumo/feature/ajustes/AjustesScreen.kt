@@ -43,10 +43,11 @@ import com.naghellymoreno.yarumo.feature.bloqueo.AvisoHuella
 import com.naghellymoreno.yarumo.feature.bloqueo.PantallaSobreTodo
 import com.naghellymoreno.yarumo.feature.bloqueo.pedirHuella
 import com.naghellymoreno.yarumo.feature.depuracion.HerramientasDepuracion
+import com.naghellymoreno.yarumo.feature.recordatorios.AjustesRecordatorios
 import com.naghellymoreno.yarumo.ui.components.Interruptor
 import com.naghellymoreno.yarumo.ui.components.Opcion
 
-/** Por ahora solo la sección de bloqueo; las demás llegan con sus tareas. */
+/** Por ahora solo el bloqueo y los recordatorios; las demás secciones llegan con sus tareas. */
 @Composable
 fun AjustesScreen(
     viewModel: AjustesViewModel = hiltViewModel(),
@@ -132,6 +133,7 @@ fun AjustesScreen(
             habilitado = true,
             onCambio = viewModel::permitirCapturas,
         )
+        AjustesRecordatorios()
         // Vacío en release: cada tipo de compilación tiene su propia versión.
         HerramientasDepuracion()
     }

@@ -8,18 +8,34 @@ import coil3.SingletonImageLoader
 import coil3.memory.MemoryCache
 import coil3.request.allowRgb565
 import com.naghellymoreno.yarumo.feature.bloqueo.ControlBloqueo
+import com.naghellymoreno.yarumo.feature.recordatorios.CelularDesbloqueado
+import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 
 @HiltAndroidApp
 class YarumoApplication : Application(), SingletonImageLoader.Factory {
     @Inject
-    lateinit var controlBloqueo: ControlBloqueo
+    lateinit var controlBloqueo: Lazy<ControlBloqueo>
+
+    @Inject
+    lateinit var celularDesbloqueado: CelularDesbloqueado
+
+    private var bloqueoPreparado = false
 
     override fun onCreate() {
         super.onCreate()
-        ProcessLifecycleOwner.get().lifecycle.addObserver(controlBloqueo)
-        controlBloqueo.iniciar()
+        // Un recordatorio puede crear el proceso antes del primer desbloqueo del celular. Si se leyera entonces
+        // la configuración de seguridad, fallaría y la app quedaría bloqueada hasta cerrarla.
+        if (celularDesbloqueado()) prepararBloqueo()
+    }
+
+    /** [MainActivity] la llama siempre: solo se puede abrir con el celular ya desbloqueado. */
+    fun prepararBloqueo() {
+        if (bloqueoPreparado) return
+        bloqueoPreparado = true
+        ProcessLifecycleOwner.get().lifecycle.addObserver(controlBloqueo.get())
+        controlBloqueo.get().iniciar()
     }
 
     /**

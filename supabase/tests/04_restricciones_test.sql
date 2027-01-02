@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(33);
+select plan(35);
 
 -- Datos ficticios mínimos. No dependen de seed.sql.
 insert into auth.users (id, email) values ('00000000-0000-7000-8000-0000000f0009', 'prueba-restricciones@example.com');
@@ -152,6 +152,16 @@ select throws_ok(
 select throws_ok(
   $$insert into pendientes (id, paciente_id, especialidad_id, tipo, titulo, estado) values (gen_random_uuid(), '00000000-0000-7000-8000-0000000f0002', '00000000-0000-7000-8000-000000000104', 'cita', 'Ficticio', 'aplazado')$$,
   '23514', null, 'Rechaza un estado de pendiente desconocido'
+);
+
+select throws_ok(
+  $$insert into pendientes (id, paciente_id, especialidad_id, tipo, titulo, estado, todo_el_dia) values (gen_random_uuid(), '00000000-0000-7000-8000-0000000f0002', '00000000-0000-7000-8000-000000000104', 'cita', 'Ficticio', 'pendiente', true)$$,
+  '23514', null, 'Rechaza un pendiente de todo el día sin fecha'
+);
+
+select lives_ok(
+  $$insert into pendientes (id, paciente_id, especialidad_id, tipo, titulo, estado, fecha_hora, todo_el_dia) values (gen_random_uuid(), '00000000-0000-7000-8000-0000000f0002', '00000000-0000-7000-8000-000000000104', 'cita', 'Ficticio', 'pendiente', '2027-02-10T12:00:00-05:00', true)$$,
+  'Acepta un pendiente de todo el día con fecha'
 );
 
 select throws_ok(

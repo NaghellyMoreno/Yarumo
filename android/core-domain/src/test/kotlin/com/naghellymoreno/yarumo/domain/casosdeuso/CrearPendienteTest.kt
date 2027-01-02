@@ -5,6 +5,7 @@ import com.naghellymoreno.yarumo.domain.falsos.CARDIOLOGIA
 import com.naghellymoreno.yarumo.domain.falsos.COLABORADOR
 import com.naghellymoreno.yarumo.domain.falsos.GeneradorIdSecuencial
 import com.naghellymoreno.yarumo.domain.falsos.LECTOR
+import com.naghellymoreno.yarumo.domain.falsos.RelojFijo
 import com.naghellymoreno.yarumo.domain.falsos.RepositorioDocumentosEnMemoria
 import com.naghellymoreno.yarumo.domain.falsos.RepositorioEspecialidadesEnMemoria
 import com.naghellymoreno.yarumo.domain.falsos.RepositorioPendientesEnMemoria
@@ -21,8 +22,10 @@ import com.naghellymoreno.yarumo.domain.modelo.TipoPendiente
 import com.naghellymoreno.yarumo.domain.resultado.Campo
 import com.naghellymoreno.yarumo.domain.resultado.Entidad
 import com.naghellymoreno.yarumo.domain.resultado.ErrorDominio
+import java.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -37,6 +40,7 @@ class CrearPendienteTest {
         RepositorioEspecialidadesEnMemoria(),
         documentos,
         GeneradorIdSecuencial(),
+        RelojFijo(),
     )
     private val paciente = personaFicticia(1, esPaciente = true)
     private val datos = CrearPendiente.Datos(paciente.id, CARDIOLOGIA, TipoPendiente.EXAMEN, "Ecocardiograma")
@@ -69,6 +73,17 @@ class CrearPendienteTest {
     fun `la fecha es opcional`() = runTest {
         personas.guardar(paciente)
         assertNull(crear(ADMINISTRADOR, datos).valorExitoso().fechaHora)
+    }
+
+    @Test
+    fun `de todo el dia guarda el mediodia y sin fecha no aplica`() = runTest {
+        personas.guardar(paciente)
+        val conHora = datos.copy(fechaHora = Instant.parse("2026-06-20T03:00:00Z"), todoElDia = true)
+        val creado = crear(ADMINISTRADOR, conHora).valorExitoso()
+        // Las 3:00 UTC del 20 son todavía el 19 en Bogotá.
+        assertEquals(Instant.parse("2026-06-19T17:00:00Z"), creado.fechaHora)
+        assertTrue(creado.todoElDia)
+        assertFalse(crear(ADMINISTRADOR, datos.copy(todoElDia = true)).valorExitoso().todoElDia)
     }
 
     @Test

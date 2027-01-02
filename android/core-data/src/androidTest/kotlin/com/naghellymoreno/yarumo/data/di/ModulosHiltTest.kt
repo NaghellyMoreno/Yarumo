@@ -4,6 +4,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.naghellymoreno.yarumo.data.base.YarumoDatabase
 import com.naghellymoreno.yarumo.data.soporte.ModelosFicticios
 import com.naghellymoreno.yarumo.domain.modelo.ESPECIALIDADES_INICIALES
+import com.naghellymoreno.yarumo.domain.preferencias.AlmacenPreferencias
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAccesos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAntecedentes
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAuditoria
@@ -12,6 +13,7 @@ import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioFiliaciones
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPendientes
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPersonas
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioRecordatorios
 import com.naghellymoreno.yarumo.domain.soporte.GeneradorId
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -42,6 +44,8 @@ class ModulosHiltTest {
     @Inject lateinit var pendientes: RepositorioPendientes
     @Inject lateinit var antecedentes: RepositorioAntecedentes
     @Inject lateinit var auditoria: RepositorioAuditoria
+    @Inject lateinit var recordatorios: RepositorioRecordatorios
+    @Inject lateinit var preferencias: AlmacenPreferencias
     @Inject lateinit var generadorId: GeneradorId
 
     private val carpeta = InstrumentationRegistry.getInstrumentation().targetContext.noBackupFilesDir

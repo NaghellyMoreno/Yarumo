@@ -1,5 +1,6 @@
 package com.naghellymoreno.yarumo.feature.depuracion
 
+import com.naghellymoreno.yarumo.domain.casosdeuso.ActualizarRecordatorios
 import com.naghellymoreno.yarumo.domain.casosdeuso.AgregarDocumento
 import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarEstadoPendiente
 import com.naghellymoreno.yarumo.domain.casosdeuso.CrearPendiente
@@ -59,6 +60,7 @@ class CargadorDatosEjemplo @Inject constructor(
     private val archivos: AlmacenArchivos,
     private val ejemplos: ArchivosEjemplo,
     private val reloj: Reloj,
+    private val actualizarRecordatorios: ActualizarRecordatorios,
 ) {
     /** Devuelve `false` si ya estaban: entonces solo elige al paciente. */
     suspend fun cargar(): Boolean {
@@ -246,7 +248,7 @@ class CargadorDatosEjemplo @Inject constructor(
 
         private suspend fun crearPendientes(paciente: PersonaId) {
             pendiente(paciente, "realizado", TipoPendiente.EXAMEN, "Examen ya realizado FICTICIO", "Cardiología", -30)
-            CambiarEstadoPendiente(pendientes)(
+            CambiarEstadoPendiente(pendientes, actualizarRecordatorios)(
                 actor, PendienteId(id("realizado")), EstadoPendiente.REALIZADO,
             ).exigir()
             pendiente(paciente, "vencido", TipoPendiente.EXAMEN, "Holter vencido FICTICIO", "Cardiología", -3)
@@ -262,7 +264,7 @@ class CargadorDatosEjemplo @Inject constructor(
             especialidad: String,
             enDias: Long?,
         ) {
-            CrearPendiente(pendientes, personas, especialidades, documentos, ids(dato))(
+            CrearPendiente(pendientes, personas, especialidades, documentos, ids(dato), reloj)(
                 actor,
                 CrearPendiente.Datos(
                     pacienteId = paciente,

@@ -122,6 +122,7 @@ internal object CargaJson {
             put("estado", convertidores.estadoPendienteATexto(fila.estado))
             put("extraccion_id", fila.extraccionId?.toString())
             put("documento_origen_id", fila.documentoOrigenId?.toString())
+            put("todo_el_dia", fila.todoElDia)
         }
         is AntecedenteEntidad -> {
             put("persona_id", fila.personaId.toString())

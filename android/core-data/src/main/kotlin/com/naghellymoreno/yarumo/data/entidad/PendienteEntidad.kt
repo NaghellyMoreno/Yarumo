@@ -32,5 +32,6 @@ data class PendienteEntidad(
     /** Extracción de IA que lo propuso (etapa 4). El dominio aún no la usa. */
     @ColumnInfo(name = "extraccion_id") val extraccionId: UUID?,
     @ColumnInfo(name = "documento_origen_id") val documentoOrigenId: UUID?,
+    @ColumnInfo(name = "todo_el_dia", defaultValue = "0") val todoElDia: Boolean,
     @Embedded override val sync: ColumnasSync,
 ) : FilaSincronizable

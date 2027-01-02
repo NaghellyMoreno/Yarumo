@@ -22,3 +22,4 @@ Archivo `NNNN-titulo-corto.md` con: estado, fecha, referencia, **Contexto**,
 | [0008](0008-pocos-modulos-gradle.md) | Pocos módulos Gradle al inicio |
 | 0009 | Reservado para la decisión de modelos de IA (T-07) |
 | [0010](0010-especialidades-por-grupo.md) | Especialidades por grupo |
+| [0011](0011-pendientes-de-todo-el-dia.md) | Pendientes de todo el día y recordatorios por celular |

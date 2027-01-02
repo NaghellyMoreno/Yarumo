@@ -13,6 +13,7 @@ internal fun ErrorDominio.texto(): Int = when (this) {
     is ErrorDominio.NoEncontrado -> when (entidad) {
         Entidad.DOCUMENTO -> R.string.error_documento_no_encontrado
         Entidad.ESPECIALIDAD -> R.string.error_especialidad_no_encontrada
+        Entidad.PENDIENTE -> R.string.error_pendiente_no_encontrado
         else -> R.string.error_no_encontrado
     }
     is ErrorDominio.CampoObligatorio -> when (campo) {
@@ -20,6 +21,7 @@ internal fun ErrorDominio.texto(): Int = when (this) {
         Campo.NOMBRE_GRUPO -> R.string.error_grupo_obligatorio
         Campo.NOMBRE_ESPECIALIDAD -> R.string.error_especialidad_obligatoria
         Campo.TITULO -> R.string.error_titulo_obligatorio
+        Campo.FECHA_PENDIENTE -> R.string.recordatorios_sin_fecha
         else -> R.string.error_guardar
     }
     is ErrorDominio.FechaFutura -> R.string.error_fecha_futura

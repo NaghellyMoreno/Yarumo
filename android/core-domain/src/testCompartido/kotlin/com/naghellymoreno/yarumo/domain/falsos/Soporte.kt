@@ -16,6 +16,8 @@ class RelojFijo(
 
     override fun hoy(): LocalDate = instante.atZone(zona).toLocalDate()
 
+    override fun zona(): ZoneId = zona
+
     override fun tiempoDesdeArranque(): Duration = Duration.ZERO
 
     override fun marcaDeArranque(): Long = 1
