@@ -10,6 +10,7 @@ import com.naghellymoreno.yarumo.domain.resultado.ErrorDominio
 import com.naghellymoreno.yarumo.domain.resultado.Resultado
 import com.naghellymoreno.yarumo.domain.soporte.ArchivoPreparado
 import java.io.File
+import java.io.IOException
 import java.io.RandomAccessFile
 import java.security.MessageDigest
 import java.util.UUID
@@ -94,7 +95,7 @@ class AlmacenArchivosAndroidTest {
         val otro = nuevoAlmacen()
         assertEquals(listOf(id), otro.listar())
         assertEquals(listOf(id.valor.toString()), File(archivos, "borradores").list()?.toList())
-        origen.delete()
+        assertTrue(origen.delete())
         assertEquals(antes.sha256, preparar(otro).sha256)
     }
 
@@ -112,6 +113,24 @@ class AlmacenArchivosAndroidTest {
         val captura = File(almacen.nuevaCaptura(id)).apply { writeText("resto") }
         almacen.confirmar(id)
         assertFalse(captura.exists())
+    }
+
+    @Test
+    fun alAbrirBorraLaOriginalDeUnaFotoYaProcesada() = runTest {
+        ImagenesFicticias.pdf(origen)
+        preparar()
+        val captura = File(almacen.nuevaCaptura(id)).apply { writeText("resto") }
+        assertEquals(listOf(id), nuevoAlmacen().listar())
+        assertFalse(captura.exists())
+        assertTrue("El borrador se conserva", File(archivos, "borradores/${id.valor}").exists())
+    }
+
+    @Test
+    fun descartarAvisaSiElArchivoNoSePudoBorrar() = runTest {
+        // Una carpeta con contenido no se puede borrar: simula el fallo.
+        File(archivos, "borradores/${id.valor}/dentro").mkdirs()
+        val fallo = runCatching { almacen.descartar(id) }.exceptionOrNull()
+        assertTrue("Falló con $fallo", fallo is IOException)
     }
 
     @Test

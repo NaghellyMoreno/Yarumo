@@ -37,7 +37,7 @@ internal class GeneradorMiniaturas(private val carpeta: File) {
             // Un PDF dañado puede fallar al abrir o al dibujar la página. El original no se toca.
             null
         } finally {
-            parcial.delete()
+            parcial.borrarSobrante()
         }
     }
 

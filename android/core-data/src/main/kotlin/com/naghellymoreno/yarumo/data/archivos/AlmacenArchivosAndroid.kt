@@ -76,21 +76,22 @@ class AlmacenArchivosAndroid(
             mover(borradores.archivo(id), definitivo)
         }
         // Queda si la app se cerró justo después de procesarla, y aún lleva la ubicación.
-        capturas.archivo(id).delete()
+        capturas.archivo(id).borrarSobrante()
         definitivo.relativeTo(archivos).path
     }
 
     override suspend fun descartar(id: DocumentoId) = enTurno {
-        listOf(capturas, borradores, documentos).forEach { it.archivo(id).delete() }
-        miniaturas.archivoDe(id.valor.toString()).delete()
-        Unit
+        listOf(capturas, borradores, documentos).forEach { it.archivo(id).borrar() }
+        miniaturas.archivoDe(id.valor.toString()).borrar()
     }
 
     override suspend fun listar(): List<DocumentoId> = enTurno {
         // Si hay un .tmp, su copia se interrumpió y está incompleta. El origen sigue en su lugar.
-        borradores.listFiles()?.filter { it.extension == TEMPORAL }?.forEach(File::delete)
-        // La cámara deja el archivo vacío si se canceló.
-        capturas.listFiles()?.filter { it.length() == 0L }?.forEach(File::delete)
+        borradores.listFiles()?.filter { it.extension == TEMPORAL }?.forEach(File::borrarSobrante)
+        // La cámara deja el archivo vacío si se canceló. Y si la foto ya se procesó, la original sobra.
+        capturas.listFiles()
+            ?.filter { it.length() == 0L || File(borradores, it.name).exists() || File(documentos, it.name).exists() }
+            ?.forEach(File::borrarSobrante)
         listOf(capturas, borradores, documentos)
             .flatMap { it.list().orEmpty().toList() }
             .mapNotNull { nombre -> runCatching { DocumentoId(UUID.fromString(nombre)) }.getOrNull() }
@@ -111,7 +112,7 @@ class AlmacenArchivosAndroid(
         ReglasArchivo.errorAntesDeCopiar(null, espacioLibre())?.let { return Resultado.Fallo(it) }
         val resultado = procesarFoto(id, captura)
         // La foto procesada ya está completa en el disco: la original no hace falta.
-        if (resultado is Resultado.Exito) captura.delete()
+        if (resultado is Resultado.Exito) captura.borrarSobrante()
         return resultado
     }
 
@@ -136,7 +137,7 @@ class AlmacenArchivosAndroid(
                 ArchivoPreparado(id, FormatoArchivo.PDF, datos.tamanoBytes, datos.sha256, titulo),
             )
         } finally {
-            copia.delete()
+            copia.borrarSobrante()
         }
     }
 
@@ -148,7 +149,7 @@ class AlmacenArchivosAndroid(
             if (!ProcesadorFotos.procesar(foto, parcial)) return Resultado.Fallo(ErrorDominio.FormatoNoPermitido)
             mover(parcial, borradores.archivo(id))
         } finally {
-            parcial.delete()
+            parcial.borrarSobrante()
         }
         return Resultado.Exito(describir(id, borradores.archivo(id)))
     }

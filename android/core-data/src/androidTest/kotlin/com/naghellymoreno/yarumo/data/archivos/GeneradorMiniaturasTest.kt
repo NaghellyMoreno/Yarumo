@@ -43,9 +43,9 @@ class GeneradorMiniaturasTest {
     fun laReutilizaYLaRecreaSiSeBorra() {
         ImagenesFicticias.bicolor(original, 2000, 1000)
         val primera = generador.obtener(original, "a")!!
-        primera.setLastModified(1_000_000)
+        assertTrue(primera.setLastModified(1_000_000))
         assertEquals(1_000_000, generador.obtener(original, "a")!!.lastModified())
-        primera.delete()
+        assertTrue(primera.delete())
         assertNotNull(generador.obtener(original, "a"))
     }
 
