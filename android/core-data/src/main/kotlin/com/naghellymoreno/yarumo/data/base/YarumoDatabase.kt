@@ -9,6 +9,7 @@ import androidx.room.migration.Migration
 import com.naghellymoreno.yarumo.data.dao.AccesoDao
 import com.naghellymoreno.yarumo.data.dao.AjusteEspecialidadDao
 import com.naghellymoreno.yarumo.data.dao.AntecedenteDao
+import com.naghellymoreno.yarumo.data.dao.AuditoriaDao
 import com.naghellymoreno.yarumo.data.dao.CursorSyncDao
 import com.naghellymoreno.yarumo.data.dao.DocumentoDao
 import com.naghellymoreno.yarumo.data.dao.EspecialidadDao
@@ -24,7 +25,9 @@ import com.naghellymoreno.yarumo.data.entidad.AjusteEspecialidadEntidad
 import com.naghellymoreno.yarumo.data.entidad.AntecedenteEntidad
 import com.naghellymoreno.yarumo.data.entidad.CursorSyncEntidad
 import com.naghellymoreno.yarumo.data.entidad.DocumentoEntidad
+import com.naghellymoreno.yarumo.data.entidad.DocumentoFts
 import com.naghellymoreno.yarumo.data.entidad.EspecialidadEntidad
+import com.naghellymoreno.yarumo.data.entidad.EventoAuditoriaEntidad
 import com.naghellymoreno.yarumo.data.entidad.FiliacionEntidad
 import com.naghellymoreno.yarumo.data.entidad.GrupoFamiliarEntidad
 import com.naghellymoreno.yarumo.data.entidad.OutboxEntidad
@@ -40,7 +43,7 @@ import com.naghellymoreno.yarumo.data.entidad.TipoDocumentoEntidad
  * tablas bajan por separado (sección 8.2). Las referencias las validan los casos de uso.
  */
 @Database(
-    version = 2,
+    version = 3,
     exportSchema = true,
     entities = [
         GrupoFamiliarEntidad::class,
@@ -52,10 +55,12 @@ import com.naghellymoreno.yarumo.data.entidad.TipoDocumentoEntidad
         AjusteEspecialidadEntidad::class,
         TipoDocumentoEntidad::class,
         DocumentoEntidad::class,
+        DocumentoFts::class,
         PendienteEntidad::class,
         AntecedenteEntidad::class,
         OutboxEntidad::class,
         CursorSyncEntidad::class,
+        EventoAuditoriaEntidad::class,
     ],
 )
 @TypeConverters(
@@ -90,6 +95,8 @@ abstract class YarumoDatabase : RoomDatabase() {
 
     abstract fun cursorSyncDao(): CursorSyncDao
 
+    abstract fun auditoriaDao(): AuditoriaDao
+
     companion object {
         /**
          * Toda versión nueva agrega aquí su migración. Nunca se edita una ya publicada.
@@ -97,6 +104,6 @@ abstract class YarumoDatabase : RoomDatabase() {
          * No se usa fallbackToDestructiveMigration: si falta una migración o falla, la app se
          * detiene con un error y los datos se conservan (RNF-06).
          */
-        val MIGRACIONES: Array<Migration> = arrayOf(MIGRACION_1_2)
+        val MIGRACIONES: Array<Migration> = arrayOf(MIGRACION_1_2, MIGRACION_2_3)
     }
 }

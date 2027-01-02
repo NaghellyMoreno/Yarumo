@@ -106,7 +106,8 @@ private fun AppConGrupo(
             BarraSuperior(conMenu = !enFormulario, onDestino = { navController.irADestinoDeMenu(it.ruta) })
         },
         bottomBar = {
-            if (!enFormulario) {
+            // El visor usa toda la altura para el documento.
+            if (!enFormulario && destino?.hasRoute<Ruta.VisorDocumento>() != true) {
                 BarraInferior(
                     destinoActual = destino,
                     onDestino = { navController.irADestinoPrincipal(it.ruta) },

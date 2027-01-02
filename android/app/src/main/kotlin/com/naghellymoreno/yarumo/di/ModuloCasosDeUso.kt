@@ -5,8 +5,10 @@ import com.naghellymoreno.yarumo.domain.casosdeuso.ActivarHuella
 import com.naghellymoreno.yarumo.domain.casosdeuso.ActualizarMetadatosDocumento
 import com.naghellymoreno.yarumo.domain.casosdeuso.AgregarDocumento
 import com.naghellymoreno.yarumo.domain.casosdeuso.BuscarBorrador
+import com.naghellymoreno.yarumo.domain.casosdeuso.BuscarDocumentos
 import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.CambiarTiempoBloqueo
+import com.naghellymoreno.yarumo.domain.casosdeuso.CompartirDocumento
 import com.naghellymoreno.yarumo.domain.casosdeuso.ConfigurarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.ConsultarEspera
 import com.naghellymoreno.yarumo.domain.casosdeuso.CrearEspecialidad
@@ -17,6 +19,7 @@ import com.naghellymoreno.yarumo.domain.casosdeuso.DescartarBorrador
 import com.naghellymoreno.yarumo.domain.casosdeuso.EditarPersona
 import com.naghellymoreno.yarumo.domain.casosdeuso.ElegirPaciente
 import com.naghellymoreno.yarumo.domain.casosdeuso.ListarAntecedentesPorEspecialidad
+import com.naghellymoreno.yarumo.domain.casosdeuso.ListarPartesCuerpo
 import com.naghellymoreno.yarumo.domain.casosdeuso.MarcarComoPaciente
 import com.naghellymoreno.yarumo.domain.casosdeuso.MoverEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.PermitirCapturas
@@ -26,6 +29,7 @@ import com.naghellymoreno.yarumo.domain.casosdeuso.RenombrarEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.VerificarPin
 import com.naghellymoreno.yarumo.domain.casosdeuso.VincularProgenitor
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAntecedentes
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAuditoria
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioDocumentos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioFiliaciones
@@ -150,6 +154,21 @@ object ModuloCasosDeUso {
         especialidades: RepositorioEspecialidades,
         reloj: Reloj,
     ) = ActualizarMetadatosDocumento(documentos, especialidades, reloj)
+
+    @Provides
+    fun buscarDocumentos(documentos: RepositorioDocumentos) = BuscarDocumentos(documentos)
+
+    @Provides
+    fun listarPartesCuerpo(documentos: RepositorioDocumentos) = ListarPartesCuerpo(documentos)
+
+    @Provides
+    fun compartirDocumento(
+        documentos: RepositorioDocumentos,
+        archivos: AlmacenArchivos,
+        auditoria: RepositorioAuditoria,
+        ids: GeneradorId,
+        reloj: Reloj,
+    ) = CompartirDocumento(documentos, archivos, auditoria, ids, reloj)
 
     @Provides
     fun listarAntecedentesPorEspecialidad(antecedentes: RepositorioAntecedentes) =

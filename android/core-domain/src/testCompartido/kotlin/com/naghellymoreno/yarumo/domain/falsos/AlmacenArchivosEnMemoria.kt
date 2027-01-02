@@ -36,5 +36,7 @@ class AlmacenArchivosEnMemoria : AlmacenArchivos {
 
     override suspend fun listar(): List<DocumentoId> = (borradores + confirmados).toList()
 
+    override suspend fun original(id: DocumentoId): String? = "/ficticio/${id.valor}".takeIf { id in confirmados }
+
     override suspend fun miniatura(id: DocumentoId): String? = null
 }

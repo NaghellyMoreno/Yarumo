@@ -7,11 +7,15 @@ import androidx.room.migration.Migration
 import androidx.room.testing.MigrationTestHelper
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.platform.app.InstrumentationRegistry
+import com.naghellymoreno.yarumo.data.dao.ConsultaDocumentos
+import com.naghellymoreno.yarumo.data.dao.PalabraBuscada
 import com.naghellymoreno.yarumo.data.soporte.CARDIOLOGIA
 import com.naghellymoreno.yarumo.data.soporte.GRUPO
 import com.naghellymoreno.yarumo.data.soporte.LABORATORIO
+import com.naghellymoreno.yarumo.data.soporte.documento
 import com.naghellymoreno.yarumo.data.soporte.id
 import com.naghellymoreno.yarumo.domain.modelo.ESPECIALIDADES_INICIALES
+import java.util.UUID
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -75,6 +79,56 @@ class MigracionesTest {
                 it.moveToFirst()
                 assertEquals(ESPECIALIDADES_INICIALES.size, it.getInt(0))
             }
+        }
+    }
+
+    @Test
+    fun de2a3DejaElEsquemaEsperadoEIndexaLoQueYaExiste() {
+        crearVersion1()
+        ayudante.runMigrationsAndValidate(NOMBRE, 2, true, MIGRACION_1_2).close()
+        ayudante.runMigrationsAndValidate(NOMBRE, 3, true, MIGRACION_2_3).use(::comprobarIndiceYAuditoria)
+    }
+
+    @Test
+    fun de1a3DejaElEsquemaEsperadoEIndexaLoQueYaExiste() {
+        crearVersion1()
+        ayudante.runMigrationsAndValidate(NOMBRE, 3, true, *YarumoDatabase.MIGRACIONES)
+            .use(::comprobarIndiceYAuditoria)
+    }
+
+    private fun comprobarIndiceYAuditoria(db: SupportSQLiteDatabase) {
+        db.query(
+            "SELECT d.id FROM documentos d JOIN documentos_fts f ON f.docid = d.rowid " +
+                "WHERE documentos_fts MATCH 'ficti*'",
+        ).use {
+            assertEquals(1, it.count)
+            it.moveToFirst()
+            assertEquals(DOCUMENTO.toString(), it.getString(0))
+        }
+        db.query("SELECT COUNT(*) FROM auditoria_por_enviar").use {
+            it.moveToFirst()
+            assertEquals(0, it.getInt(0))
+        }
+    }
+
+    /** Los triggers los crea Room al abrir, no la migración. */
+    @Test
+    fun trasMigrarElIndiceSigueLosCambios() = runTest {
+        crearVersion1()
+        val base = abrir(*YarumoDatabase.MIGRACIONES)
+        try {
+            val dao = base.documentoDao()
+            dao.insertar(documento(id(61), pacienteId = id(10)).copy(titulo = "Agregado despues"))
+            dao.actualizar(dao.obtenerConEliminadas(DOCUMENTO)!!.copy(titulo = "Renombrado"))
+            suspend fun buscar(palabra: String) = dao.buscar(
+                ConsultaDocumentos(id(10), conPrivados = true, palabras = listOf(PalabraBuscada(palabra, emptyList()))),
+            ).first().map { it.id }
+
+            assertEquals(listOf(id(61)), buscar("agregado"))
+            assertEquals(listOf(DOCUMENTO), buscar("renombrado"))
+            assertEquals(emptyList<UUID>(), buscar("ficticio"))
+        } finally {
+            base.close()
         }
     }
 

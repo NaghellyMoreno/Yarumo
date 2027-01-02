@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,6 +23,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -45,6 +47,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naghellymoreno.yarumo.R
 import com.naghellymoreno.yarumo.domain.modelo.FormatoArchivo
+import com.naghellymoreno.yarumo.domain.modelo.claveDeTexto
 import com.naghellymoreno.yarumo.domain.resultado.Campo
 import com.naghellymoreno.yarumo.feature.personas.CampoFecha
 import com.naghellymoreno.yarumo.feature.personas.enTexto
@@ -225,6 +228,9 @@ private fun Datos(
         nombre = { it.nombre },
         onElegir = { onCambio(campos.copy(tipoId = it.id)) },
     )
+    if (estado.pideParteCuerpo) {
+        CampoParteCuerpo(campos.parteCuerpo, opciones.partesCuerpo) { onCambio(campos.copy(parteCuerpo = it)) }
+    }
     CampoFecha(
         titulo = R.string.documento_fecha,
         fecha = campos.fecha,
@@ -248,6 +254,35 @@ private fun Datos(
         )
     }
 }
+
+/** Texto libre y opcional. Las sugerencias evitan escribir la misma parte de varias formas. */
+@Composable
+private fun CampoParteCuerpo(valor: String, usadas: List<String>, onCambio: (String) -> Unit) {
+    OutlinedTextField(
+        value = valor,
+        onValueChange = onCambio,
+        modifier = Modifier.padding(horizontal = 24.dp).fillMaxWidth(),
+        label = { Text(stringResource(R.string.documento_parte_cuerpo)) },
+        supportingText = { Text(stringResource(R.string.documento_parte_cuerpo_ayuda)) },
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+        singleLine = true,
+    )
+    val clave = valor.claveDeTexto()
+    val sugeridas = usadas.filter { it != valor && it.claveDeTexto().startsWith(clave) }.take(MAXIMO_SUGERENCIAS)
+    if (sugeridas.isNotEmpty()) {
+        FlowRow(Modifier.padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            sugeridas.forEach {
+                SuggestionChip(
+                    onClick = { onCambio(it) },
+                    label = { Text(it) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                )
+            }
+        }
+    }
+}
+
+private const val MAXIMO_SUGERENCIAS = 6
 
 /** Muestra la opción elegida y, al tocarla, la lista de las demás. */
 @Composable

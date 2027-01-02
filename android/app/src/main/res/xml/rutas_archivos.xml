@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Solo la carpeta donde escribe la cámara. Los documentos nunca se exponen a otras apps. -->
+<!--
+    Las únicas carpetas que la app puede entregar a otras, de a un archivo y con permiso temporal:
+    - capturas/: donde la cámara escribe la foto.
+    - documentos/: un documento que el usuario confirmó compartir, solo para leerlo.
+    Nunca agregues la raíz de files/, la base, su clave, los borradores ni la caché de miniaturas.
+-->
 <paths>
     <files-path name="capturas" path="capturas/" />
+    <files-path name="documentos" path="documentos/" />
 </paths>

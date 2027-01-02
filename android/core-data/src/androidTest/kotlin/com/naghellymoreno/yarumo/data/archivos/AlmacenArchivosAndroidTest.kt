@@ -64,7 +64,10 @@ class AlmacenArchivosAndroidTest {
         assertEquals(sha256(origen), preparado.sha256)
         assertNotNull(almacen.miniatura(id))
 
+        assertNull("Un borrador no se abre ni se comparte", almacen.original(id))
+
         val ruta = almacen.confirmar(id)
+        assertEquals(File(archivos, ruta).path, almacen.original(id))
         assertEquals("documentos/${id.valor}", ruta)
         assertArrayEquals(origen.readBytes(), File(archivos, ruta).readBytes())
         assertEquals("Confirmar se puede repetir", ruta, almacen.confirmar(id))

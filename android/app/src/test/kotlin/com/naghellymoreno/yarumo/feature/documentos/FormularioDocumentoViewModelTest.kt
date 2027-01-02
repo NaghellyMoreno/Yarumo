@@ -2,6 +2,8 @@ package com.naghellymoreno.yarumo.feature.documentos
 
 import com.naghellymoreno.yarumo.R
 import com.naghellymoreno.yarumo.domain.falsos.ADMINISTRADOR
+import com.naghellymoreno.yarumo.domain.falsos.LABORATORIO
+import com.naghellymoreno.yarumo.domain.falsos.documentoFicticio
 import com.naghellymoreno.yarumo.domain.modelo.ESPECIALIDAD_GENERAL
 import com.naghellymoreno.yarumo.domain.modelo.EstadoProceso
 import com.naghellymoreno.yarumo.domain.modelo.TIPOS_DOCUMENTO_INICIALES
@@ -131,5 +133,28 @@ class FormularioDocumentoViewModelTest {
         vm.guardar("Título")
         vm.descartar()
         assertEquals(setOf(id), archivos.confirmados)
+    }
+
+    @Test
+    fun `la parte del cuerpo solo se pide y se guarda en imágenes diagnósticas`() = probarDocumentos {
+        val anterior = documentoFicticio(10, paciente.id)
+        documentos.agregar(anterior.copy(metadatos = anterior.metadatos.copy(parteCuerpo = "Tórax")))
+        val radiografia = TIPOS_DOCUMENTO_INICIALES.first { it.esImagenDiagnostica }.id
+        val viewModel = formulario()
+        assertEquals(listOf("Tórax"), viewModel.estado.value.opciones.partesCuerpo)
+        assertFalse(viewModel.estado.value.pideParteCuerpo)
+
+        viewModel.cambiar(viewModel.estado.value.campos.copy(tipoId = radiografia, parteCuerpo = " Rodilla "))
+        assertTrue(viewModel.estado.value.pideParteCuerpo)
+        viewModel.guardar("Uno")
+        assertEquals("Rodilla", documentos.todos.single { it.id == id }.metadatos.parteCuerpo)
+    }
+
+    @Test
+    fun `si se cambia a otro tipo no guarda la parte del cuerpo ya escrita`() = probarDocumentos {
+        val viewModel = formulario()
+        viewModel.cambiar(viewModel.estado.value.campos.copy(tipoId = LABORATORIO, parteCuerpo = "Rodilla"))
+        viewModel.guardar("Uno")
+        assertEquals(null, documentos.todos.single().metadatos.parteCuerpo)
     }
 }

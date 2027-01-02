@@ -30,7 +30,7 @@ class ActualizarMetadatosDocumento(
             ?: return Resultado.Fallo(ErrorDominio.NoEncontrado(Entidad.DOCUMENTO))
         validador.validar(actor, metadatos)?.let { return Resultado.Fallo(it) }
 
-        val nuevos = metadatos.copy(titulo = metadatos.titulo.trim())
+        val nuevos = metadatos.recortados()
         documentos.actualizarMetadatos(documentoId, nuevos)
         return Resultado.Exito(documento.copy(metadatos = nuevos))
     }

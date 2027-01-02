@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.naghellymoreno.yarumo.R
 import com.naghellymoreno.yarumo.domain.casosdeuso.AgregarDocumento
 import com.naghellymoreno.yarumo.domain.casosdeuso.DescartarBorrador
+import com.naghellymoreno.yarumo.domain.casosdeuso.ListarPartesCuerpo
 import com.naghellymoreno.yarumo.domain.casosdeuso.PrepararArchivo
 import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.ESPECIALIDAD_GENERAL
@@ -42,7 +43,10 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -58,6 +62,7 @@ class FormularioDocumentoViewModel @Inject constructor(
     private val prepararArchivo: PrepararArchivo,
     private val agregarDocumento: AgregarDocumento,
     private val descartarBorrador: DescartarBorrador,
+    private val listarPartesCuerpo: ListarPartesCuerpo,
     reloj: Reloj,
 ) : ViewModel() {
     data class Campos(
@@ -67,6 +72,8 @@ class FormularioDocumentoViewModel @Inject constructor(
         val tipoId: TipoDocumentoId = TIPO_DOCUMENTO_OTRO,
         val especialidadId: EspecialidadId = ESPECIALIDAD_GENERAL,
         val fecha: LocalDate? = null,
+        /** Solo se pide y se guarda en los tipos que son imágenes diagnósticas. */
+        val parteCuerpo: String = "",
         val privado: Boolean = false,
     )
 
@@ -75,6 +82,8 @@ class FormularioDocumentoViewModel @Inject constructor(
         val tipos: List<TipoDocumento> = emptyList(),
         val especialidades: List<Especialidad> = emptyList(),
         val puedeSerPrivado: Boolean = false,
+        /** Las que ya se usaron con el paciente elegido. */
+        val partesCuerpo: List<String> = emptyList(),
     )
 
     data class ErrorFormulario(@StringRes val texto: Int, val campo: Campo? = null)
@@ -93,6 +102,9 @@ class FormularioDocumentoViewModel @Inject constructor(
         val ocupado: Boolean = false,
         val cierre: Cierre? = null,
     ) {
+        val pideParteCuerpo: Boolean
+            get() = opciones.tipos.find { it.id == campos.tipoId }?.esImagenDiagnostica == true
+
         val puedeGuardar: Boolean get() = archivo != null && campos.pacienteId != null && !ocupado && cierre == null
     }
 
@@ -115,6 +127,7 @@ class FormularioDocumentoViewModel @Inject constructor(
     init {
         viewModelScope.launch { cargarOpciones(reloj.hoy()) }
         preparacion = viewModelScope.launch { preparar() }
+        viewModelScope.launch { sugerirPartesCuerpo() }
     }
 
     /** Por ejemplo, después de liberar espacio. */
@@ -140,7 +153,8 @@ class FormularioDocumentoViewModel @Inject constructor(
                     checkNotNull(almacen.sesion.first()).actor,
                     pacienteId,
                     MetadatosDocumento(
-                        campos.especialidadId, campos.tipoId, titulo, campos.fecha, privado = campos.privado,
+                        campos.especialidadId, campos.tipoId, titulo, campos.fecha,
+                        campos.parteCuerpo.takeIf { actual.pideParteCuerpo }, campos.privado,
                     ),
                     archivo,
                 )
@@ -183,8 +197,18 @@ class FormularioDocumentoViewModel @Inject constructor(
                 puedeSerPrivado = PoliticaAcceso.puedeVerPrivados(sesion.actor.rol),
             )
             val actual = pacientes.find { it.id == sesion.ultimoPacienteId }?.id
-            _estado.update { it.copy(opciones = opciones, campos = it.campos.copy(pacienteId = actual)) }
+            _estado.update { it.copy(opciones = opciones.copy(partesCuerpo = it.opciones.partesCuerpo), campos = it.campos.copy(pacienteId = actual)) }
         } ?: _estado.update { it.copy(error = ErrorFormulario(R.string.documento_error_opciones)) }
+    }
+
+    /** Son una ayuda: si no se pueden leer, el campo queda sin sugerencias. */
+    private suspend fun sugerirPartesCuerpo() {
+        _estado.map { it.campos.pacienteId }.distinctUntilChanged().collectLatest { pacienteId ->
+            val partes = pacienteId?.let {
+                siSePuede { listarPartesCuerpo(checkNotNull(almacen.sesion.first()).actor, it).first() }
+            }.orEmpty()
+            _estado.update { it.copy(opciones = it.opciones.copy(partesCuerpo = partes)) }
+        }
     }
 
     private suspend fun preparar() {

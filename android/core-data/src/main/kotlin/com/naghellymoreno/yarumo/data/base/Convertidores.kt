@@ -2,6 +2,7 @@ package com.naghellymoreno.yarumo.data.base
 
 import androidx.room.TypeConverter
 import com.naghellymoreno.yarumo.data.entidad.OperacionOutbox
+import com.naghellymoreno.yarumo.domain.modelo.AccionAuditoria
 import com.naghellymoreno.yarumo.domain.modelo.EstadoAcceso
 import com.naghellymoreno.yarumo.domain.modelo.EstadoPendiente
 import com.naghellymoreno.yarumo.domain.modelo.EstadoProceso
@@ -90,6 +91,12 @@ class Convertidores {
 
     @TypeConverter
     fun textoATipoPendiente(texto: String): TipoPendiente = texto.aEnum()
+
+    @TypeConverter
+    fun accionAuditoriaATexto(valor: AccionAuditoria): String = valor.aTexto()
+
+    @TypeConverter
+    fun textoAAccionAuditoria(texto: String): AccionAuditoria = texto.aEnum()
 
     @TypeConverter
     fun operacionOutboxATexto(valor: OperacionOutbox): String = valor.aTexto()

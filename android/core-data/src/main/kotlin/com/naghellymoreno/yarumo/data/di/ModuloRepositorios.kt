@@ -2,6 +2,7 @@ package com.naghellymoreno.yarumo.data.di
 
 import com.naghellymoreno.yarumo.data.repositorio.RepositorioAccesosRoom
 import com.naghellymoreno.yarumo.data.repositorio.RepositorioAntecedentesRoom
+import com.naghellymoreno.yarumo.data.repositorio.RepositorioAuditoriaRoom
 import com.naghellymoreno.yarumo.data.repositorio.RepositorioDocumentosRoom
 import com.naghellymoreno.yarumo.data.repositorio.RepositorioEspecialidadesRoom
 import com.naghellymoreno.yarumo.data.repositorio.RepositorioFiliacionesRoom
@@ -9,6 +10,7 @@ import com.naghellymoreno.yarumo.data.repositorio.RepositorioPendientesRoom
 import com.naghellymoreno.yarumo.data.repositorio.RepositorioPersonasRoom
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAccesos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAntecedentes
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAuditoria
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioDocumentos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioFiliaciones
@@ -42,4 +44,7 @@ internal interface ModuloRepositorios {
 
     @Binds
     fun antecedentes(implementacion: RepositorioAntecedentesRoom): RepositorioAntecedentes
+
+    @Binds
+    fun auditoria(implementacion: RepositorioAuditoriaRoom): RepositorioAuditoria
 }

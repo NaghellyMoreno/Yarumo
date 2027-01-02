@@ -33,8 +33,12 @@ class CargadorDatosEjemploTest {
             antecedentes,
             AlmacenArchivosEnMemoria(),
             object : ArchivosEjemplo {
-                override suspend fun <T> conArchivo(titulo: String, foto: Boolean, usar: suspend (String) -> T): T =
-                    usar("file://ficticio/$titulo")
+                override suspend fun <T> conArchivo(
+                    titulo: String,
+                    foto: Boolean,
+                    paginas: Int,
+                    usar: suspend (String) -> T,
+                ): T = usar("file://ficticio/$titulo")
             },
             familia.reloj,
         )
@@ -92,6 +96,25 @@ class CargadorDatosEjemploTest {
             cargador.cargar()
             assertEquals(existente, personas().single { it.id == existente.id })
             assertTrue(documentos.todos.none { it.pacienteId == existente.id })
+        }
+    }
+
+    @Test
+    fun `los 50 documentos de la galería dicen FICTICIO y cubren los filtros`() = probarFamilia {
+        with(Entorno(this)) {
+            assertTrue(cargador.cargarGaleria())
+            val nuevos = documentos.todos.filter { it.textoExtraido != null }
+            assertEquals(50, nuevos.size)
+            assertTrue(nuevos.all { "FICTICIO" in it.metadatos.titulo && "FICTICIO" in it.textoExtraido.orEmpty() })
+            assertEquals(nuevos.size, nuevos.map { it.metadatos.titulo }.distinct().size)
+            assertEquals(11, nuevos.map { it.metadatos.tipoId }.distinct().size)
+            assertEquals(9, nuevos.map { it.metadatos.especialidadId }.distinct().size)
+            assertTrue(nuevos.any { it.metadatos.privado } && nuevos.any { it.metadatos.fechaDocumento == null })
+            assertTrue(nuevos.mapNotNull { it.metadatos.parteCuerpo }.containsAll(listOf("Tórax", "torax")))
+
+            val antes = documentos.todos
+            assertFalse(cargador.cargarGaleria())
+            assertEquals(antes, documentos.todos)
         }
     }
 }

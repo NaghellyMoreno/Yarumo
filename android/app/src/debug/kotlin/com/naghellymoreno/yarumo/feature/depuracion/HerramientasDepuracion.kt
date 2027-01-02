@@ -64,6 +64,13 @@ internal fun HerramientasDepuracion(viewModel: DepuracionViewModel = hiltViewMod
             habilitado = !actual.carga.ocupada,
         )
         Text(stringResource(R.string.depuracion_ejemplo_detalle), style = MaterialTheme.typography.bodyMedium)
+        BotonYarumo(
+            texto = stringResource(R.string.depuracion_galeria),
+            onClick = viewModel::cargarGaleria,
+            modifier = Modifier.fillMaxWidth(),
+            habilitado = !actual.carga.ocupada,
+        )
+        Text(stringResource(R.string.depuracion_galeria_detalle), style = MaterialTheme.typography.bodyMedium)
         actual.carga.aviso?.let {
             Text(
                 text = stringResource(it),

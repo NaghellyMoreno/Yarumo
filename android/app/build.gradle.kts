@@ -91,6 +91,9 @@ dependencies {
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.lifecycle.process)
 
+    // Miniaturas y visor de fotos (T-17). Sin módulo de red: solo lee archivos de la app.
+    implementation(libs.coil.compose)
+
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 

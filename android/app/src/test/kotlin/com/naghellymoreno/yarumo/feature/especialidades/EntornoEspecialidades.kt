@@ -3,6 +3,7 @@ package com.naghellymoreno.yarumo.feature.especialidades
 import androidx.lifecycle.SavedStateHandle
 import com.naghellymoreno.yarumo.domain.casosdeuso.ActivarEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.ActualizarMetadatosDocumento
+import com.naghellymoreno.yarumo.domain.casosdeuso.CompartirDocumento
 import com.naghellymoreno.yarumo.domain.casosdeuso.CrearEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.ListarAntecedentesPorEspecialidad
 import com.naghellymoreno.yarumo.domain.casosdeuso.MoverEspecialidad
@@ -11,6 +12,7 @@ import com.naghellymoreno.yarumo.domain.falsos.AlmacenArchivosEnMemoria
 import com.naghellymoreno.yarumo.domain.falsos.CARDIOLOGIA
 import com.naghellymoreno.yarumo.domain.falsos.GeneradorIdSecuencial
 import com.naghellymoreno.yarumo.domain.falsos.RepositorioAntecedentesEnMemoria
+import com.naghellymoreno.yarumo.domain.falsos.RepositorioAuditoriaEnMemoria
 import com.naghellymoreno.yarumo.domain.falsos.RepositorioDocumentosEnMemoria
 import com.naghellymoreno.yarumo.domain.falsos.RepositorioEspecialidadesEnMemoria
 import com.naghellymoreno.yarumo.domain.falsos.RepositorioPendientesEnMemoria
@@ -31,7 +33,8 @@ class EntornoEspecialidades(private val familia: EntornoFamilia) {
     val documentos = RepositorioDocumentosEnMemoria()
     val pendientes = RepositorioPendientesEnMemoria()
     val antecedentes = RepositorioAntecedentesEnMemoria(familia.personas)
-    private val archivos = AlmacenArchivosEnMemoria()
+    val archivos = AlmacenArchivosEnMemoria()
+    val auditoria = RepositorioAuditoriaEnMemoria()
     private val almacen = familia.almacen
 
     fun lista() = with(familia) {
@@ -71,6 +74,7 @@ class EntornoEspecialidades(private val familia: EntornoFamilia) {
             especialidades,
             archivos,
             ActualizarMetadatosDocumento(documentos, especialidades, reloj),
+            CompartirDocumento(documentos, archivos, auditoria, GeneradorIdSecuencial(), reloj),
         ).alTerminarCerrar()
     }
 

@@ -203,6 +203,10 @@
     <string name="estado_error">Con error</string>
 
     <string name="documento_estado">Estado</string>
+    <string name="documento_parte_cuerpo">Parte del cuerpo</string>
+    <string name="documento_parte_cuerpo_ayuda">Opcional. Por ejemplo: tórax o rodilla.</string>
+    <string name="documento_abrir">Abrir</string>
+    <string name="documento_compartir">Compartir</string>
     <string name="documento_cambiar_especialidad">Cambiar especialidad</string>
 
     <!-- Especialidades -->
@@ -263,6 +267,7 @@
     <string name="error_archivo_vacio">El archivo está vacío.</string>
     <string name="error_archivo_muy_grande">El archivo pesa más de 50 MB, que es el máximo permitido.</string>
     <string name="error_espacio_insuficiente">No hay suficiente espacio en el celular. Libera un poco e intenta de nuevo.</string>
+    <string name="error_archivo_no_disponible">El archivo de este documento no está en este celular.</string>
     <string name="error_archivo_ilegible">No se pudo leer el archivo. Vuelve a elegirlo o a compartirlo.</string>
     <string name="error_guardar">No se pudo guardar. Intenta de nuevo.</string>
     <string name="error_sin_permiso">No tienes permiso para hacer este cambio.</string>
@@ -278,4 +283,39 @@
     <string name="error_ciclo">Esta persona es su descendiente, así que no puede ser también su progenitor.</string>
     <string name="error_progenitor_no_es_mayor">El progenitor debe haber nacido antes que su hijo. Revisa las fechas de nacimiento.</string>
     <string name="error_pareja_repetida">Ya están registrados como pareja.</string>
+
+    <!-- Galería -->
+    <string name="galeria_buscar">Buscar por título, tipo o texto</string>
+    <string name="galeria_borrar_busqueda">Borrar la búsqueda</string>
+    <string name="galeria_filtros">Filtros</string>
+    <string name="galeria_imagenes_diagnosticas">Imágenes diagnósticas</string>
+    <string name="galeria_quitar_filtro">Quitar este filtro</string>
+    <string name="galeria_quitar_filtros">Quitar filtros</string>
+    <string name="galeria_desde">Desde</string>
+    <string name="galeria_hasta">Hasta</string>
+    <string name="galeria_desde_fecha">Desde el %1$s</string>
+    <string name="galeria_hasta_fecha">Hasta el %1$s</string>
+    <string name="galeria_rango_al_reves">Esta fecha es anterior a la de Desde, así que no va a aparecer ningún documento.</string>
+    <string name="galeria_sin_resultados">Ningún documento de este paciente cumple con la búsqueda y los filtros.</string>
+    <plurals name="galeria_ver">
+        <item quantity="one">Ver %d documento</item>
+        <item quantity="many">Ver %d documentos</item>
+        <item quantity="other">Ver %d documentos</item>
+    </plurals>
+
+    <!-- Visor -->
+    <string name="visor_anterior">Página anterior</string>
+    <string name="visor_siguiente">Página siguiente</string>
+    <string name="visor_pagina">Página %1$d de %2$d</string>
+    <string name="visor_imagen_pagina">Página %1$d de %2$s</string>
+    <string name="visor_con_contrasena">Este PDF pide contraseña y la app no lo puede mostrar. El archivo sigue guardado: puedes compartirlo para abrirlo con otra app.</string>
+    <string name="visor_ilegible">No se pudo mostrar este archivo. Sigue guardado: puedes compartirlo para abrirlo con otra app.</string>
+    <string name="visor_pagina_ilegible">No se pudo mostrar esta página.</string>
+
+    <!-- Compartir -->
+    <string name="compartir_titulo">¿Compartir este documento?</string>
+    <string name="compartir_texto">Tiene información médica. La app que elijas va a recibir una copia con el título como nombre, y Yarumo ya no podrá controlar quién la ve.</string>
+    <string name="compartir_privado">Está marcado como privado: en Yarumo solo lo ven los administradores de este paciente.</string>
+    <string name="compartir_continuar">Elegir la app</string>
+    <string name="compartir_error">No se pudo compartir. Intenta de nuevo.</string>
 </resources>

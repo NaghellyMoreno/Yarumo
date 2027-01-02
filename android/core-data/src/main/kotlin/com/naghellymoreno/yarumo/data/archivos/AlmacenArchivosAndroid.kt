@@ -98,6 +98,10 @@ class AlmacenArchivosAndroid(
             .distinct()
     }
 
+    /** Solo mira `documentos/`: un borrador todavía no es de ningún documento. */
+    override suspend fun original(id: DocumentoId): String? =
+        withContext(Dispatchers.IO) { documentos.archivo(id).takeIf { it.length() > 0 }?.path }
+
     override suspend fun miniatura(id: DocumentoId): String? = enTurno {
         try {
             ubicar(id)?.let { miniaturas.obtener(it, id.valor.toString())?.path }

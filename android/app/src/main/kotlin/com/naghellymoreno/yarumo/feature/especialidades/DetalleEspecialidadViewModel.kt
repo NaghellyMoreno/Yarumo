@@ -15,7 +15,7 @@ import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPersonas
 import com.naghellymoreno.yarumo.domain.sesion.AlmacenSesion
 import com.naghellymoreno.yarumo.domain.sesion.SesionLocal
 import com.naghellymoreno.yarumo.domain.soporte.AlmacenArchivos
-import com.naghellymoreno.yarumo.feature.documentos.DocumentosViewModel.DocumentoResumen
+import com.naghellymoreno.yarumo.feature.documentos.DocumentoResumen
 import com.naghellymoreno.yarumo.feature.documentos.miniaturaSiSePuede
 import com.naghellymoreno.yarumo.feature.documentos.resumen
 import com.naghellymoreno.yarumo.feature.documentos.visiblesPara

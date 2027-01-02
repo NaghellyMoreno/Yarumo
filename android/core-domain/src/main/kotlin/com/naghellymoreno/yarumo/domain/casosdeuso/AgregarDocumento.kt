@@ -48,7 +48,7 @@ class AgregarDocumento(
         val documento = Documento(
             id = archivo.id,
             pacienteId = pacienteId,
-            metadatos = metadatos.copy(titulo = metadatos.titulo.trim()),
+            metadatos = metadatos.recortados(),
             rutaArchivo = archivos.confirmar(archivo.id),
             formato = archivo.formato,
             tamanoBytes = archivo.tamanoBytes,

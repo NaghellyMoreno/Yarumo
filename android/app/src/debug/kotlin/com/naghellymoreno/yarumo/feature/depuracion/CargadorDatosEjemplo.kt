@@ -10,10 +10,12 @@ import com.naghellymoreno.yarumo.domain.casosdeuso.PrepararArchivo
 import com.naghellymoreno.yarumo.domain.casosdeuso.RegistrarAntecedente
 import com.naghellymoreno.yarumo.domain.casosdeuso.VincularProgenitor
 import com.naghellymoreno.yarumo.domain.modelo.Actor
+import com.naghellymoreno.yarumo.domain.modelo.Documento
 import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.ESPECIALIDADES_INICIALES
 import com.naghellymoreno.yarumo.domain.modelo.EspecialidadId
 import com.naghellymoreno.yarumo.domain.modelo.EstadoPendiente
+import com.naghellymoreno.yarumo.domain.modelo.EstadoProceso
 import com.naghellymoreno.yarumo.domain.modelo.FuenteAntecedente
 import com.naghellymoreno.yarumo.domain.modelo.GrupoId
 import com.naghellymoreno.yarumo.domain.modelo.MetadatosDocumento
@@ -65,6 +67,12 @@ class CargadorDatosEjemplo @Inject constructor(
         return Carga(Actor(sesion.usuarioId, Rol.ADMINISTRADOR), sesion.grupoId).cargar()
     }
 
+    /** Lo mismo que [cargar] y, además, [DOCUMENTOS_GALERIA] documentos. `false` si ya estaban todos. */
+    suspend fun cargarGaleria(): Boolean {
+        val sesion = checkNotNull(almacen.sesion.first()) { "No hay grupo familiar" }
+        return Carga(Actor(sesion.usuarioId, Rol.ADMINISTRADOR), sesion.grupoId).cargarGaleria()
+    }
+
     private inner class Carga(private val actor: Actor, private val grupoId: GrupoId) {
         /** Siempre el mismo para el mismo dato del grupo: repetir la carga no duplica nada. */
         private fun id(dato: String): UUID = UUID.nameUUIDFromBytes("ejemplo/${grupoId.valor}/$dato".toByteArray())
@@ -88,6 +96,50 @@ class CargadorDatosEjemplo @Inject constructor(
             }
             ElegirPaciente(almacen, personas)(paciente).exigir()
             return !completa
+        }
+
+        suspend fun cargarGaleria(): Boolean {
+            cargar()
+            val paciente = PersonaId(id(PACIENTE))
+            return (1..DOCUMENTOS_GALERIA).map { documentoDeGaleria(paciente, it) }.any { it }
+        }
+
+        /**
+         * Combina tipos, especialidades, fechas y partes del cuerpo. Se guarda sin pasar por
+         * AgregarDocumento porque lleva texto extraído, que en la app solo escribirá el procesador (T-50).
+         */
+        private suspend fun documentoDeGaleria(paciente: PersonaId, numero: Int): Boolean {
+            val documentoId = DocumentoId(id("galeria/$numero"))
+            if (documentos.estaRegistrado(documentoId)) return false
+            val tipo = TIPOS_DOCUMENTO_INICIALES[numero % TIPOS_DOCUMENTO_INICIALES.size]
+            val parte = PARTES[numero % PARTES.size].takeIf { tipo.esImagenDiagnostica }
+            val titulo = "%s FICTICIO %02d".format(listOfNotNull(tipo.nombre, parte?.lowercase()).joinToString(" "), numero)
+            val archivo = ejemplos.conArchivo(titulo, foto = numero % 3 == 0, paginas = 1 + numero % 4) { origen ->
+                PrepararArchivo(archivos)(actor, documentoId, origen).exigir()
+            }
+            documentos.agregar(
+                Documento(
+                    id = documentoId,
+                    pacienteId = paciente,
+                    metadatos = MetadatosDocumento(
+                        especialidadId = ESPECIALIDADES_INICIALES[numero % ESPECIALIDADES_INICIALES.size].id,
+                        tipoId = tipo.id,
+                        titulo = titulo,
+                        // Uno de cada diez queda sin fecha.
+                        fechaDocumento = reloj.hoy().minusDays(numero * 15L).takeIf { numero % 10 != 0 },
+                        parteCuerpo = parte,
+                        privado = numero % 12 == 0,
+                    ),
+                    rutaArchivo = archivos.confirmar(documentoId),
+                    formato = archivo.formato,
+                    tamanoBytes = archivo.tamanoBytes,
+                    sha256 = archivo.sha256,
+                    textoExtraido = "Texto FICTICIO. ${HALLAZGOS[numero % HALLAZGOS.size]}",
+                    estadoProceso = EstadoProceso.GUARDADO_LOCAL,
+                    creadoPor = actor.usuarioId,
+                ),
+            )
+            return true
         }
 
         private suspend fun crearFamilia() {
@@ -231,10 +283,19 @@ class CargadorDatosEjemplo @Inject constructor(
         is Resultado.Fallo -> error("No se pudo crear el ejemplo: $error")
     }
 
-    private companion object {
-        const val PACIENTE = "paciente"
-        const val PADRE = "padre"
-        const val MADRE = "madre"
-        const val ULTIMO = "ultimo"
+    companion object {
+        const val DOCUMENTOS_GALERIA = 50
+
+        /** "Tórax" y "torax" a propósito: la app debe mostrarlas como una sola. */
+        private val PARTES = listOf("Tórax", "Rodilla", "torax", "Cabeza", "Abdomen")
+        private val HALLAZGOS = listOf(
+            "Hemoglobina inventada.",
+            "Sin hallazgos, valor inventado.",
+            "Control inventado en seis meses.",
+        )
+        private const val PACIENTE = "paciente"
+        private const val PADRE = "padre"
+        private const val MADRE = "madre"
+        private const val ULTIMO = "ultimo"
     }
 }

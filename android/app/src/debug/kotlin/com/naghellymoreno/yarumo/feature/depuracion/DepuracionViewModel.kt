@@ -34,11 +34,15 @@ class DepuracionViewModel @Inject constructor(
         viewModelScope.launch { rolElegido.elegir(rol) }
     }
 
-    fun cargarEjemplo() {
+    fun cargarEjemplo() = cargar { cargador.cargar() }
+
+    fun cargarGaleria() = cargar { cargador.cargarGaleria() }
+
+    private fun cargar(crear: suspend () -> Boolean) {
         if (carga.value.ocupada) return
         carga.value = Carga(ocupada = true)
         viewModelScope.launch {
-            val nuevos = siSePuede { cargador.cargar() }
+            val nuevos = siSePuede(crear)
             carga.update {
                 Carga(
                     aviso = when (nuevos) {
