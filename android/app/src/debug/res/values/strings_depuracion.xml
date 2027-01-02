@@ -8,6 +8,8 @@
     <string name="depuracion_lector">Lector</string>
     <string name="depuracion_ejemplo">Cargar datos de ejemplo</string>
     <string name="depuracion_ejemplo_detalle">Crea un paciente FICTICIO con documentos, pendientes y antecedentes, y lo deja elegido. Para quitarlo hay que borrar los datos de la app.</string>
+    <string name="depuracion_galeria">Cargar 50 documentos</string>
+    <string name="depuracion_galeria_detalle">Agrega al paciente FICTICIO 50 documentos inventados, para probar la galería. Puede tardar un minuto.</string>
     <string name="depuracion_ejemplo_listo">Listo: se creó el paciente FICTICIO y quedó elegido.</string>
     <string name="depuracion_ejemplo_repetido">Los datos de ejemplo ya estaban cargados. El paciente FICTICIO quedó elegido.</string>
     <string name="depuracion_ejemplo_error">No se pudieron cargar los datos de ejemplo. Intenta de nuevo.</string>

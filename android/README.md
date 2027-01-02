@@ -3,7 +3,7 @@
 App Android de Yarumo, en Kotlin con Jetpack Compose y Material 3.
 Por ahora tiene la navegación (T-10), el dominio (T-11), la base local cifrada (T-12), el bloqueo con
 PIN y huella (T-13), las personas, los pacientes y sus filiaciones (T-14), los documentos en PDF y
-fotos (T-15), y las especialidades con su detalle (T-16). Las demás pantallas siguen vacías.
+fotos (T-15), las especialidades con su detalle (T-16), y la galería con filtros, búsqueda y visor (T-17). Las demás pantallas siguen vacías.
 
 ## Estructura
 
@@ -50,7 +50,7 @@ hay que aceptar la instalación en la pantalla:
 ./gradlew :core-data:connectedDebugAndroidTest
 ```
 
-Las pruebas de los formularios de persona y de documento también necesitan el celular. Estos comandos no desinstalan la app
+Las pruebas de los formularios, del visor de PDF y del `FileProvider` también necesitan el celular. Estos comandos no desinstalan la app
 ni borran sus datos, a diferencia de `:app:connectedDebugAndroidTest`:
 
 ```bash
@@ -98,6 +98,7 @@ Todas están en `gradle/libs.versions.toml`. Conviene subirlas juntas y con cuid
   (AGP hasta 9.3.1, de la que 9.3.3 es un parche, y Gradle hasta 9.7.0).
 - **Room 2.8.5**, no 3.0: Room 3 ya no usa `SupportSQLite`, la integración clásica de SQLCipher.
 - **Compose BOM 2026.09.00**: los siguientes exigen compilar con el SDK 37.1.
+- **Coil 3.6.3**, no 3.7.0: esa trae Compose 1.13, que también exige el SDK 37.1.
 
 ## Base local
 
@@ -159,6 +160,31 @@ celular y luego:
 ~/Library/Android/sdk/platform-tools/adb logcat -d -s T-15
 ```
 
+## Galería, búsqueda y visor
+
+- La búsqueda usa `documentos_fts`, un índice FTS4 sobre el título y el texto extraído, dentro de la misma
+  base cifrada. No distingue tildes ni mayúsculas y busca por el comienzo de cada palabra. El nombre del tipo
+  se compara aparte. Room mantiene el índice al día con triggers. Si algún día se usa `VACUUM`, después hay que
+  reconstruirlo, porque se une por `rowid`.
+- `texto_extraido` lo escribirá el procesador (T-50). Hasta entonces solo lo tienen los documentos de ejemplo.
+- Los privados se excluyen en la consulta, también de las sugerencias de parte del cuerpo.
+- La parte del cuerpo es opcional, solo se pide en imágenes diagnósticas y se guarda recortada. "Tórax" y
+  "torax" cuentan como la misma.
+- No se usa Paging: se esperan pocos cientos de documentos, la consulta no trae el texto extraído y la
+  cuadrícula solo carga las miniaturas visibles.
+- Coil solo lee archivos de la app: no lleva módulo de red ni caché en disco.
+- El visor dibuja una página de PDF a la vez, del tamaño de la pantalla, y la vuelve a dibujar nítida al acercar.
+
+## Compartir un documento
+
+- Siempre pide confirmación. La otra app recibe permiso para leer solo ese archivo, y Android lo retira
+  cuando ella se cierra.
+- `res/xml/rutas_archivos.xml` solo permite `capturas/` y `documentos/`. `ProveedorArchivosTest` comprueba que
+  la base, su clave, los borradores y las miniaturas no se puedan pedir.
+- Al confirmar se guarda en `auditoria_por_enviar` quién compartió qué documento y cuándo, sin su contenido. Si
+  no se puede registrar, no se comparte. T-36 debe enviar esa tabla. No va en la outbox porque el servidor aún
+  no acepta eventos de la app, y uno rechazado detendría los demás cambios.
+
 ## Especialidades
 
 - El catálogo combina las especialidades globales, los ajustes del grupo y las propias (ADR 0010). Solo un
@@ -173,6 +199,7 @@ vacío, y `:app:testReleaseUnitTest` comprueba que no existan y que el rol siemp
 - **Ver la app como:** cambia el rol del usuario local.
 - **Cargar datos de ejemplo:** crea un paciente FICTICIO con sus parientes, documentos, pendientes y
   antecedentes, y lo deja elegido. Repetirlo no duplica nada. Para quitarlo hay que borrar los datos de la app.
+- **Cargar 50 documentos:** agrega a ese paciente 50 documentos FICTICIO, para probar la galería.
 
 ## Identidad visual
 

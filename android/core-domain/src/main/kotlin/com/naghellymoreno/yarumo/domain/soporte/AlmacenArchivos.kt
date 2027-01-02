@@ -37,6 +37,9 @@ interface AlmacenArchivos {
     /** Ids de todos los archivos guardados, incluidos los borradores y las fotos sin procesar. */
     suspend fun listar(): List<DocumentoId>
 
+    /** Ruta del archivo de un documento ya guardado, para leerlo. `null` si no está en el celular. */
+    suspend fun original(id: DocumentoId): String?
+
     /** Ruta de la miniatura, que se crea si hace falta. `null` si el archivo no se puede mostrar. */
     suspend fun miniatura(id: DocumentoId): String?
 }

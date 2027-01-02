@@ -6,6 +6,7 @@ import com.naghellymoreno.yarumo.data.soporte.ModelosFicticios
 import com.naghellymoreno.yarumo.domain.modelo.ESPECIALIDADES_INICIALES
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAccesos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAntecedentes
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAuditoria
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioDocumentos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioFiliaciones
@@ -40,6 +41,7 @@ class ModulosHiltTest {
     @Inject lateinit var documentos: RepositorioDocumentos
     @Inject lateinit var pendientes: RepositorioPendientes
     @Inject lateinit var antecedentes: RepositorioAntecedentes
+    @Inject lateinit var auditoria: RepositorioAuditoria
     @Inject lateinit var generadorId: GeneradorId
 
     private val carpeta = InstrumentationRegistry.getInstrumentation().targetContext.noBackupFilesDir

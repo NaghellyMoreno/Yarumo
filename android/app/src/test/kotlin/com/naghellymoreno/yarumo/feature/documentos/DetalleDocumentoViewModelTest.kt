@@ -22,12 +22,14 @@ class DetalleDocumentoViewModelTest {
 
     @Test
     fun `cambia la especialidad y conserva los demás datos`() = probarEspecialidades {
-        val original = documentoFicticio(10, paciente.id)
+        val base = documentoFicticio(10, paciente.id)
+        val original = base.copy(metadatos = base.metadatos.copy(parteCuerpo = "Tórax"))
         documentos.agregar(original)
         val viewModel = documento(original.id)
         viewModel.estado.test {
             val antes = expectMostRecentItem() as Estado.Detalle
             assertEquals("Cardiología", antes.especialidad)
+            assertEquals(original.metadatos.parteCuerpo, antes.parteCuerpo)
             assertFalse(antes.opciones.any { it.id == CARDIOLOGIA })
 
             viewModel.cambiarEspecialidad(NEUROLOGIA)
@@ -69,6 +71,35 @@ class DetalleDocumentoViewModelTest {
             assertTrue(expectMostRecentItem() is Estado.Detalle)
             cambiarRol(Rol.COLABORADOR)
             assertEquals(Estado.NoExiste, expectMostRecentItem())
+        }
+    }
+
+    @Test
+    fun `compartir entrega el archivo una sola vez y lo registra`() = probarEspecialidades {
+        val original = documentoFicticio(10, paciente.id)
+        documentos.agregar(original)
+        archivos.confirmar(original.id)
+        val viewModel = documento(original.id)
+        assertEquals(null, viewModel.porCompartir.value)
+
+        viewModel.compartir()
+        assertEquals("Documento 10", viewModel.porCompartir.value?.titulo)
+        assertEquals(original.id, auditoria.eventos.single().documentoId)
+        viewModel.alCompartir()
+        assertEquals(null, viewModel.porCompartir.value)
+    }
+
+    @Test
+    fun `si no se puede registrar avisa y no entrega nada`() = probarEspecialidades {
+        val original = documentoFicticio(10, paciente.id)
+        documentos.agregar(original)
+        archivos.confirmar(original.id)
+        auditoria.fallar = true
+        val viewModel = documento(original.id)
+        viewModel.estado.test {
+            viewModel.compartir()
+            assertEquals(R.string.compartir_error, (expectMostRecentItem() as Estado.Detalle).error)
+            assertEquals(null, viewModel.porCompartir.value)
         }
     }
 }

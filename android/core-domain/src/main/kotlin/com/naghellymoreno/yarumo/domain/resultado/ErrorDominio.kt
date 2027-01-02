@@ -49,6 +49,9 @@ sealed interface ErrorDominio {
 
     data object ArchivoIlegible : ErrorDominio
 
+    /** El archivo del documento no está en este celular. */
+    data object ArchivoNoDisponible : ErrorDominio
+
     data object DocumentoDeOtroPaciente : ErrorDominio
 
     // Especialidades

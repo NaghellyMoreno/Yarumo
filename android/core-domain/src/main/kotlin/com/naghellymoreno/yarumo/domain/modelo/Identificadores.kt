@@ -34,3 +34,6 @@ value class PendienteId(val valor: UUID)
 
 @JvmInline
 value class AntecedenteId(val valor: UUID)
+
+@JvmInline
+value class EventoAuditoriaId(val valor: UUID)

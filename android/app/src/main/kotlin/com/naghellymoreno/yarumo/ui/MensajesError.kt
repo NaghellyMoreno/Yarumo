@@ -37,6 +37,7 @@ internal fun ErrorDominio.texto(): Int = when (this) {
     ErrorDominio.ArchivoVacio -> R.string.error_archivo_vacio
     is ErrorDominio.ArchivoMuyGrande -> R.string.error_archivo_muy_grande
     ErrorDominio.EspacioInsuficiente -> R.string.error_espacio_insuficiente
+    ErrorDominio.ArchivoNoDisponible -> R.string.error_archivo_no_disponible
     ErrorDominio.ArchivoIlegible -> R.string.error_archivo_ilegible
     else -> R.string.error_guardar
 }

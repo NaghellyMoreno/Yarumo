@@ -16,7 +16,12 @@ import kotlinx.coroutines.withContext
 /** Da los archivos de ejemplo. Es una interfaz para probar la carga sin Android. */
 interface ArchivosEjemplo {
     /** Crea un archivo temporal, da su dirección a [usar] y lo borra al terminar. */
-    suspend fun <T> conArchivo(titulo: String, foto: Boolean, usar: suspend (origen: String) -> T): T
+    suspend fun <T> conArchivo(
+        titulo: String,
+        foto: Boolean,
+        paginas: Int = 1,
+        usar: suspend (origen: String) -> T,
+    ): T
 }
 
 /** Dibuja en el celular los archivos de ejemplo: así no hay ninguno en el APK ni en el repositorio. */
@@ -24,10 +29,15 @@ class ArchivosEjemploDibujados @Inject constructor(
     @ApplicationContext private val contexto: Context,
 ) : ArchivosEjemplo {
 
-    override suspend fun <T> conArchivo(titulo: String, foto: Boolean, usar: suspend (origen: String) -> T): T {
+    override suspend fun <T> conArchivo(
+        titulo: String,
+        foto: Boolean,
+        paginas: Int,
+        usar: suspend (origen: String) -> T,
+    ): T {
         val archivo = withContext(Dispatchers.IO) {
             File.createTempFile("ejemplo", if (foto) ".jpg" else ".pdf", contexto.cacheDir).also {
-                if (foto) escribirFoto(it, titulo) else escribirPdf(it, titulo)
+                if (foto) escribirFoto(it, titulo) else escribirPdf(it, titulo, paginas)
             }
         }
         return try {
@@ -38,12 +48,14 @@ class ArchivosEjemploDibujados @Inject constructor(
         }
     }
 
-    private fun escribirPdf(archivo: File, titulo: String) {
+    private fun escribirPdf(archivo: File, titulo: String, paginas: Int) {
         val pdf = PdfDocument()
         try {
-            val pagina = pdf.startPage(PdfDocument.PageInfo.Builder(ANCHO, ALTO, 1).create())
-            dibujar(pagina.canvas, titulo)
-            pdf.finishPage(pagina)
+            for (numero in 1..paginas) {
+                val pagina = pdf.startPage(PdfDocument.PageInfo.Builder(ANCHO, ALTO, numero).create())
+                dibujar(pagina.canvas, if (paginas == 1) titulo else "$titulo · página $numero")
+                pdf.finishPage(pagina)
+            }
             archivo.outputStream().use(pdf::writeTo)
         } finally {
             pdf.close()

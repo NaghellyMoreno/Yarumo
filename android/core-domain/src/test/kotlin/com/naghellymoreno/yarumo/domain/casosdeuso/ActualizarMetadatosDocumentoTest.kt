@@ -96,4 +96,13 @@ class ActualizarMetadatosDocumentoTest {
         }
         assertEquals(listOf(documento), documentos.todos)
     }
+
+    @Test
+    fun `recorta la parte del cuerpo y no guarda una en blanco`() = runTest {
+        documentos.agregar(documento)
+        suspend fun guardada(parte: String) =
+            actualizar(ADMINISTRADOR, documento.id, nuevos.copy(parteCuerpo = parte)).valorExitoso().metadatos.parteCuerpo
+        assertEquals("Tórax", guardada("  Tórax "))
+        assertEquals(null, guardada("   "))
+    }
 }

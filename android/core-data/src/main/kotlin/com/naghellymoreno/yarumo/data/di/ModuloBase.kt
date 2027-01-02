@@ -10,6 +10,7 @@ import com.naghellymoreno.yarumo.data.cifrado.FabricaBaseCifrada
 import com.naghellymoreno.yarumo.data.dao.AccesoDao
 import com.naghellymoreno.yarumo.data.dao.AjusteEspecialidadDao
 import com.naghellymoreno.yarumo.data.dao.AntecedenteDao
+import com.naghellymoreno.yarumo.data.dao.AuditoriaDao
 import com.naghellymoreno.yarumo.data.dao.CursorSyncDao
 import com.naghellymoreno.yarumo.data.dao.DocumentoDao
 import com.naghellymoreno.yarumo.data.dao.EspecialidadDao
@@ -89,4 +90,7 @@ internal object ModuloBase {
 
     @Provides
     fun cursorSyncDao(base: YarumoDatabase): CursorSyncDao = base.cursorSyncDao()
+
+    @Provides
+    fun auditoriaDao(base: YarumoDatabase): AuditoriaDao = base.auditoriaDao()
 }

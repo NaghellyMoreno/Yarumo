@@ -1,5 +1,6 @@
 package com.naghellymoreno.yarumo.data.mapeador
 
+import com.naghellymoreno.yarumo.data.dao.DocumentoEnListaFila
 import com.naghellymoreno.yarumo.data.dao.EspecialidadDelGrupo
 import com.naghellymoreno.yarumo.data.entidad.AntecedenteEntidad
 import com.naghellymoreno.yarumo.data.entidad.ColumnasSync
@@ -10,6 +11,7 @@ import com.naghellymoreno.yarumo.data.entidad.TipoDocumentoEntidad
 import com.naghellymoreno.yarumo.domain.modelo.Antecedente
 import com.naghellymoreno.yarumo.domain.modelo.AntecedenteId
 import com.naghellymoreno.yarumo.domain.modelo.Documento
+import com.naghellymoreno.yarumo.domain.modelo.DocumentoEnLista
 import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.Especialidad
 import com.naghellymoreno.yarumo.domain.modelo.EspecialidadId
@@ -125,13 +127,26 @@ internal fun DocumentoEntidad.aDominio() = Documento(
         privado = privado,
     ),
     rutaArchivo = rutaArchivo,
-    formato = requireNotNull(FormatoArchivo.desdeMime(mime)) { "Formato no soportado: $mime" },
+    formato = formatoDe(mime),
     tamanoBytes = tamanoBytes,
     sha256 = sha256,
     textoExtraido = textoExtraido,
     estadoProceso = estadoProceso,
     creadoPor = UsuarioId(creadoPor),
 )
+
+internal fun DocumentoEnListaFila.aDominio() = DocumentoEnLista(
+    id = DocumentoId(id),
+    tipoId = TipoDocumentoId(tipoId),
+    titulo = titulo,
+    fecha = fechaDocumento,
+    privado = privado,
+    formato = formatoDe(mime),
+    estadoProceso = estadoProceso,
+)
+
+private fun formatoDe(mime: String) =
+    requireNotNull(FormatoArchivo.desdeMime(mime)) { "Formato no soportado: $mime" }
 
 internal fun Documento.aEntidad(sync: ColumnasSync) = DocumentoEntidad(
     id = id.valor,

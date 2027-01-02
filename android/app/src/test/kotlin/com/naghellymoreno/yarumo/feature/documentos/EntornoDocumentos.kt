@@ -3,7 +3,9 @@ package com.naghellymoreno.yarumo.feature.documentos
 import androidx.lifecycle.SavedStateHandle
 import com.naghellymoreno.yarumo.domain.casosdeuso.AgregarDocumento
 import com.naghellymoreno.yarumo.domain.casosdeuso.BuscarBorrador
+import com.naghellymoreno.yarumo.domain.casosdeuso.BuscarDocumentos
 import com.naghellymoreno.yarumo.domain.casosdeuso.DescartarBorrador
+import com.naghellymoreno.yarumo.domain.casosdeuso.ListarPartesCuerpo
 import com.naghellymoreno.yarumo.domain.casosdeuso.PrepararArchivo
 import com.naghellymoreno.yarumo.domain.falsos.AlmacenArchivosEnMemoria
 import com.naghellymoreno.yarumo.domain.falsos.GeneradorIdSecuencial
@@ -13,8 +15,11 @@ import com.naghellymoreno.yarumo.domain.falsos.personaFicticia
 import com.naghellymoreno.yarumo.domain.falsos.uuidFicticio
 import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.Persona
+import com.naghellymoreno.yarumo.domain.modelo.Rol
+import com.naghellymoreno.yarumo.feature.archivos.GaleriaViewModel
 import com.naghellymoreno.yarumo.feature.personas.EntornoFamilia
 import com.naghellymoreno.yarumo.feature.personas.probarFamilia
+import com.naghellymoreno.yarumo.feature.visor.VisorViewModel
 
 /** Dos pacientes ficticios, el primero elegido, y los archivos en memoria. */
 class EntornoDocumentos(private val familia: EntornoFamilia) {
@@ -39,6 +44,7 @@ class EntornoDocumentos(private val familia: EntornoFamilia) {
             PrepararArchivo(archivos),
             AgregarDocumento(documentos, personas, RepositorioEspecialidadesEnMemoria(), archivos, reloj),
             DescartarBorrador(documentos, archivos),
+            ListarPartesCuerpo(documentos),
             reloj,
         ).alTerminarCerrar()
     }
@@ -48,7 +54,25 @@ class EntornoDocumentos(private val familia: EntornoFamilia) {
             .alTerminarCerrar()
     }
 
-    fun lista() = with(familia) { DocumentosViewModel(almacen, documentos, archivos).alTerminarCerrar() }
+    fun galeria() = with(familia) {
+        GaleriaViewModel(
+            almacen,
+            documentos,
+            RepositorioEspecialidadesEnMemoria(),
+            BuscarDocumentos(documentos),
+            ListarPartesCuerpo(documentos),
+            archivos,
+        ).alTerminarCerrar()
+    }
+
+    fun visor() = with(familia) {
+        VisorViewModel(SavedStateHandle(mapOf("documentoId" to id.valor.toString())), almacen, documentos, archivos)
+            .alTerminarCerrar()
+    }
+
+    suspend fun cambiarRol(rol: Rol) {
+        almacen.actualizar { checkNotNull(it).copy(rol = rol) }
+    }
 
     suspend fun elegir(paciente: Persona) {
         familia.elegirPaciente(paciente.id)

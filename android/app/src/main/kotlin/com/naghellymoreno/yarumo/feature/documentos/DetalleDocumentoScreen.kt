@@ -14,12 +14,15 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -34,11 +37,20 @@ import com.naghellymoreno.yarumo.domain.modelo.EspecialidadId
 import com.naghellymoreno.yarumo.feature.personas.Dato
 import com.naghellymoreno.yarumo.feature.personas.enTexto
 import com.naghellymoreno.yarumo.ui.components.BotonDiscreto
+import com.naghellymoreno.yarumo.ui.components.BotonYarumo
 import com.naghellymoreno.yarumo.ui.components.TarjetaYarumo
 import com.naghellymoreno.yarumo.ui.components.TituloPantalla
 
 @Composable
-fun DetalleDocumentoScreen(viewModel: DetalleDocumentoViewModel = hiltViewModel()) {
+fun DetalleDocumentoScreen(onAbrir: (DocumentoId) -> Unit, viewModel: DetalleDocumentoViewModel = hiltViewModel()) {
+    val contexto = LocalContext.current
+    val porCompartir by viewModel.porCompartir.collectAsStateWithLifecycle()
+    LaunchedEffect(porCompartir) {
+        porCompartir?.let {
+            viewModel.alCompartir()
+            contexto.compartir(it)
+        }
+    }
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     when (val actual = estado) {
         DetalleDocumentoViewModel.Estado.Cargando -> Unit
@@ -48,7 +60,9 @@ fun DetalleDocumentoScreen(viewModel: DetalleDocumentoViewModel = hiltViewModel(
             style = MaterialTheme.typography.bodyLarge,
         )
         is DetalleDocumentoViewModel.Estado.Detalle ->
-            DetalleDocumentoContenido(actual, viewModel::miniatura, viewModel::cambiarEspecialidad)
+            DetalleDocumentoContenido(
+                actual, viewModel::miniatura, onAbrir, viewModel::compartir, viewModel::cambiarEspecialidad,
+            )
     }
 }
 
@@ -56,6 +70,8 @@ fun DetalleDocumentoScreen(viewModel: DetalleDocumentoViewModel = hiltViewModel(
 internal fun DetalleDocumentoContenido(
     detalle: DetalleDocumentoViewModel.Estado.Detalle,
     miniatura: suspend (DocumentoId) -> String?,
+    onAbrir: (DocumentoId) -> Unit,
+    onCompartir: () -> Unit,
     onEspecialidad: (EspecialidadId) -> Unit,
 ) {
     val documento = detalle.documento
@@ -66,11 +82,12 @@ internal fun DetalleDocumentoContenido(
     ) {
         TituloPantalla(documento.titulo)
         Miniatura(ruta, documento.formato, Modifier.size(160.dp))
-        Acciones(detalle, onEspecialidad)
+        Acciones(detalle, { onAbrir(documento.id) }, onCompartir, onEspecialidad)
         TarjetaYarumo {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Dato(R.string.documento_especialidad, detalle.especialidad)
                 Dato(R.string.documento_tipo, documento.tipo)
+                detalle.parteCuerpo?.let { Dato(R.string.documento_parte_cuerpo, it) }
                 Dato(
                     R.string.documento_fecha,
                     documento.fecha?.enTexto() ?: stringResource(R.string.documento_sin_fecha),
@@ -84,11 +101,29 @@ internal fun DetalleDocumentoContenido(
     }
 }
 
-/** Lo que se puede hacer con el documento. T-17 agrega aquí Abrir. */
+/** Lo que se puede hacer con el documento. */
 @Composable
-private fun Acciones(detalle: DetalleDocumentoViewModel.Estado.Detalle, onEspecialidad: (EspecialidadId) -> Unit) {
+private fun Acciones(
+    detalle: DetalleDocumentoViewModel.Estado.Detalle,
+    onAbrir: () -> Unit,
+    onCompartir: () -> Unit,
+    onEspecialidad: (EspecialidadId) -> Unit,
+) {
+    var confirmando by rememberSaveable { mutableStateOf(false) }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        BotonYarumo(stringResource(R.string.documento_abrir), onAbrir)
+        BotonDiscreto(stringResource(R.string.documento_compartir), { confirmando = true })
         if (detalle.opciones.isNotEmpty()) CambiarEspecialidad(detalle.opciones, onEspecialidad)
+    }
+    if (confirmando) {
+        ConfirmarCompartir(
+            privado = detalle.documento.privado,
+            onConfirmar = {
+                confirmando = false
+                onCompartir()
+            },
+            onCancelar = { confirmando = false },
+        )
     }
     detalle.error?.let {
         Text(

@@ -34,9 +34,9 @@
             </intent-filter>
         </activity>
 
-        <!-- Da a la cámara permiso para escribir una sola foto. -->
+        <!-- Da a la cámara permiso para escribir una foto, y a otra app para leer un documento compartido. -->
         <provider
-            android:name="androidx.core.content.FileProvider"
+            android:name=".feature.documentos.ProveedorArchivos"
             android:authorities="${applicationId}.archivos"
             android:exported="false"
             android:grantUriPermissions="true">

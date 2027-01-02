@@ -7,8 +7,12 @@ import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import com.naghellymoreno.yarumo.data.base.SemillaCatalogos
 import com.naghellymoreno.yarumo.data.base.YarumoDatabase
+import com.naghellymoreno.yarumo.data.dao.ConsultaDocumentos
+import com.naghellymoreno.yarumo.data.dao.PalabraBuscada
 import com.naghellymoreno.yarumo.data.soporte.GRUPO
+import com.naghellymoreno.yarumo.data.soporte.documento
 import com.naghellymoreno.yarumo.data.soporte.grupo
+import com.naghellymoreno.yarumo.data.soporte.id
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -51,6 +55,30 @@ class CifradoBaseTest {
             }
         } finally {
             base.close()
+        }
+    }
+
+    /** Las demás pruebas usan el SQLite de Android: esta comprueba el FTS que trae SQLCipher. */
+    @Test
+    fun laBusquedaFuncionaCifradaYNoDejaTextoALaVista() {
+        val base = Room.databaseBuilder(contexto, YarumoDatabase::class.java, archivo.path)
+            .openHelperFactory(FabricaBaseCifrada { clave.copyOf() })
+            .build()
+        try {
+            val encontrados = runBlocking {
+                base.documentoDao().insertar(documento(id(60)).copy(textoExtraido = "Radiografía de tórax ficticia"))
+                base.documentoDao().buscar(
+                    ConsultaDocumentos(
+                        id(10), conPrivados = true, palabras = listOf(PalabraBuscada("torax", emptyList())),
+                    ),
+                ).first()
+            }
+            assertEquals(listOf(id(60)), encontrados.map { it.id })
+        } finally {
+            base.close()
+        }
+        carpeta.listFiles()!!.forEach {
+            assertFalse(it.name, "torax" in it.readBytes().toString(Charsets.ISO_8859_1))
         }
     }
 

@@ -30,6 +30,7 @@ import com.naghellymoreno.yarumo.feature.personas.DetallePersonaScreen
 import com.naghellymoreno.yarumo.feature.personas.DetallePersonaViewModel
 import com.naghellymoreno.yarumo.feature.personas.FormularioPersonaScreen
 import com.naghellymoreno.yarumo.feature.personas.PersonasScreen
+import com.naghellymoreno.yarumo.feature.visor.VisorScreen
 import java.util.UUID
 
 @Composable
@@ -65,7 +66,14 @@ fun YarumoNavHost(
         composable<Ruta.CatalogoEspecialidades> { CatalogoEspecialidadesScreen() }
         composable<Ruta.Pendientes> { PendientesScreen() }
         composable<Ruta.Archivos> { ArchivosScreen(onDocumento = navController::irADocumento) }
-        composable<Ruta.DetalleDocumento> { DetalleDocumentoScreen() }
+        composable<Ruta.DetalleDocumento> {
+            DetalleDocumentoScreen(
+                onAbrir = {
+                    navController.navigate(Ruta.VisorDocumento(it.valor.toString())) { launchSingleTop = true }
+                },
+            )
+        }
+        composable<Ruta.VisorDocumento> { VisorScreen() }
         composable<Ruta.Antecedentes> { AntecedentesScreen() }
         composable<Ruta.Arbol> { ArbolScreen() }
         composable<Ruta.Familia> { FamiliaScreen() }

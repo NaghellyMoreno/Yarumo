@@ -22,7 +22,11 @@ data class MetadatosDocumento(
     val fechaDocumento: LocalDate? = null,
     val parteCuerpo: String? = null,
     val privado: Boolean = false,
-)
+) {
+    /** Como se guarda: sin espacios sobrantes y sin una parte del cuerpo en blanco. */
+    internal fun recortados() =
+        copy(titulo = titulo.trim(), parteCuerpo = parteCuerpo?.trim()?.ifEmpty { null })
+}
 
 /** El archivo es inmutable: ruta, formato, tamaño y sha256 no cambian. */
 data class Documento(

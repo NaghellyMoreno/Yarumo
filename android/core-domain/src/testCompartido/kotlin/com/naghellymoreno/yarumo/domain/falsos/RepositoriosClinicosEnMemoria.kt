@@ -2,10 +2,13 @@ package com.naghellymoreno.yarumo.domain.falsos
 
 import com.naghellymoreno.yarumo.domain.modelo.Antecedente
 import com.naghellymoreno.yarumo.domain.modelo.Documento
+import com.naghellymoreno.yarumo.domain.modelo.DocumentoEnLista
 import com.naghellymoreno.yarumo.domain.modelo.DocumentoId
 import com.naghellymoreno.yarumo.domain.modelo.ESPECIALIDADES_INICIALES
 import com.naghellymoreno.yarumo.domain.modelo.Especialidad
 import com.naghellymoreno.yarumo.domain.modelo.EspecialidadId
+import com.naghellymoreno.yarumo.domain.modelo.EventoAuditoria
+import com.naghellymoreno.yarumo.domain.modelo.FiltroDocumentos
 import com.naghellymoreno.yarumo.domain.modelo.GrupoId
 import com.naghellymoreno.yarumo.domain.modelo.MetadatosDocumento
 import com.naghellymoreno.yarumo.domain.modelo.Pendiente
@@ -13,7 +16,11 @@ import com.naghellymoreno.yarumo.domain.modelo.PendienteId
 import com.naghellymoreno.yarumo.domain.modelo.PersonaId
 import com.naghellymoreno.yarumo.domain.modelo.TIPOS_DOCUMENTO_INICIALES
 import com.naghellymoreno.yarumo.domain.modelo.TipoDocumento
+import com.naghellymoreno.yarumo.domain.modelo.agruparPartesCuerpo
+import com.naghellymoreno.yarumo.domain.modelo.claveDeTexto
+import com.naghellymoreno.yarumo.domain.modelo.palabrasDeBusqueda
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAntecedentes
+import com.naghellymoreno.yarumo.domain.repositorio.RepositorioAuditoria
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioDocumentos
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioEspecialidades
 import com.naghellymoreno.yarumo.domain.repositorio.RepositorioPendientes
@@ -61,6 +68,42 @@ class RepositorioDocumentosEnMemoria : RepositorioDocumentos {
     override fun observarDelPaciente(pacienteId: PersonaId): Flow<List<Documento>> =
         documentos.map { mapa -> mapa.values.filter { it.pacienteId == pacienteId } }
 
+    override fun buscar(
+        pacienteId: PersonaId,
+        filtro: FiltroDocumentos,
+        conPrivados: Boolean,
+    ): Flow<List<DocumentoEnLista>> = documentos.map { mapa ->
+        mapa.values
+            .filter { it.pacienteId == pacienteId && (conPrivados || !it.metadatos.privado) && it.cumple(filtro) }
+            .map {
+                DocumentoEnLista(
+                    it.id, it.metadatos.tipoId, it.metadatos.titulo, it.metadatos.fechaDocumento,
+                    it.metadatos.privado, it.formato, it.estadoProceso,
+                )
+            }
+    }
+
+    private fun Documento.cumple(filtro: FiltroDocumentos): Boolean {
+        val tipo = TIPOS_DOCUMENTO_INICIALES.first { it.id == metadatos.tipoId }
+        val palabras = listOfNotNull(metadatos.titulo, tipo.nombre, textoExtraido)
+            .flatMap { it.palabrasDeBusqueda() }
+        val fecha = metadatos.fechaDocumento
+        return filtro.texto.palabrasDeBusqueda().all { buscada -> palabras.any { it.startsWith(buscada) } } &&
+            (filtro.tipos.isEmpty() || tipo.id in filtro.tipos) &&
+            (filtro.especialidades.isEmpty() || metadatos.especialidadId in filtro.especialidades) &&
+            (filtro.desde?.let { fecha != null && fecha >= it } ?: true) &&
+            (filtro.hasta?.let { fecha != null && fecha <= it } ?: true) &&
+            (filtro.partesCuerpo.isEmpty() ||
+                metadatos.parteCuerpo?.claveDeTexto() in filtro.partesCuerpo.map { it.claveDeTexto() }) &&
+            (!filtro.soloImagenDiagnostica || tipo.esImagenDiagnostica)
+    }
+
+    override fun observarPartesCuerpo(pacienteId: PersonaId, conPrivados: Boolean): Flow<List<String>> =
+        observarDelPaciente(pacienteId).map { lista ->
+            val visibles = lista.filter { conPrivados || !it.metadatos.privado }
+            agruparPartesCuerpo(visibles.mapNotNull { it.metadatos.parteCuerpo }.groupingBy { it }.eachCount())
+        }
+
     override suspend fun estaRegistrado(id: DocumentoId): Boolean = id in documentos.value
 
     override suspend fun agregar(documento: Documento) {
@@ -104,4 +147,14 @@ class RepositorioAntecedentesEnMemoria(
         }
 
     override suspend fun guardar(antecedente: Antecedente) = antecedentes.update { it + antecedente }
+}
+
+class RepositorioAuditoriaEnMemoria : RepositorioAuditoria {
+    var fallar = false
+    val eventos = mutableListOf<EventoAuditoria>()
+
+    override suspend fun registrar(evento: EventoAuditoria) {
+        if (fallar) throw IOException("Fallo simulado")
+        eventos += evento
+    }
 }

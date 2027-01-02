@@ -13,6 +13,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.naghellymoreno.yarumo.R
 import com.naghellymoreno.yarumo.domain.casosdeuso.AgregarDocumento
 import com.naghellymoreno.yarumo.domain.casosdeuso.DescartarBorrador
+import com.naghellymoreno.yarumo.domain.casosdeuso.ListarPartesCuerpo
 import com.naghellymoreno.yarumo.domain.casosdeuso.PrepararArchivo
 import com.naghellymoreno.yarumo.domain.falsos.ADMINISTRADOR
 import com.naghellymoreno.yarumo.domain.falsos.AlmacenArchivosEnMemoria
@@ -62,6 +63,7 @@ class FormularioDocumentoTest {
             PrepararArchivo(archivos),
             AgregarDocumento(documentos, personas, especialidades, archivos, RelojFijo()),
             DescartarBorrador(documentos, archivos),
+            ListarPartesCuerpo(documentos),
             RelojFijo(),
         )
         compose.setContent {
